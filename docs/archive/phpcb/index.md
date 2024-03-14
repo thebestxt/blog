@@ -1,5 +1,5 @@
 ---
-lastUpdated: '2017-12-17'
+lastUpdated: '2017-12-17 00:00:00'
 ---
 
 # PHP 中使用回调函数（callback function）实现业务逻辑
