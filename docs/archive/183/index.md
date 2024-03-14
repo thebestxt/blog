@@ -35,7 +35,7 @@ datetime|2020-04-15 17:05:29
 
 关于这些问题，在github repo的readme里写得也很清楚
 
-![Xnip20200415_174351.png](1)
+![/source/Xnip20200415_174351.png](/source/Xnip20200415_174351.png)
 
 ### 第三阶段
 
@@ -96,9 +96,9 @@ hexo g
 
 从那之后，我再也不用每次push完博客再去`ssh`连接服务器看日志了。每次push完之后，我就安安静静等博客那边自己拉取最新再生成静态页。Actions页面里的记录是这样的：
 
-![Xnip20200415_175450.png](4)
+![/source/Xnip20200415_175450.png](/source/Xnip20200415_175450.png)
 
-![Xnip20200415_175802.png](5)
+![/source/Xnip20200415_175802.png](/source/Xnip20200415_175802.png)
 
 第三阶段终于看上去高端一些了，Github Actions算是跟runner接近一些，可以抛弃笨比Webhook和我的蠢狗脚本。在用了一段时间后，Github Actions的问题又出现了……
 

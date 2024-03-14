@@ -355,7 +355,7 @@ hexo clean && hexo g && hexo s
 
 即可看到效果
 
-![2.png](2)
+![2.png](/source/2.png)
 
 ## 第一次部署到服务器
 
