@@ -2,3 +2,4 @@ node_modules
 .vitepress/cache
 dist
 .DS_Store
+.vitepress/dist.zip

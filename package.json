@@ -6,7 +6,7 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "deploy": "scp -r ./.vitepress/dist/* root@huaweiyun.xt:/data/www/hikari/knowledge_library/"
+    "deploy": "./deploy.sh"
   },
   "dependencies": {
     "markdown-it-mathjax3": "^4.3.2"
