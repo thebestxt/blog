@@ -39,8 +39,6 @@ markdown被广泛用于博客程序，在一些博客引擎中，markdown最终�
 
 markdown被github指定为README专用的文档格式，github中的每一个目录下的`README.md`文件都会被当成是当前目录的解释文件，被显示在详情页上。
 
-![WeChat952c26237293beeef80e2ea3f9577153.png](1)
-
 <font style="color: gray;">图： README.md文件在github上的作用</font>
 
 markdown的语法特别简单，只需要稍作学习，就可以轻松运用。
@@ -224,14 +222,10 @@ markdown文档不需要任何标签，你可以在一个`.md`为后缀名的文�
 
 [百度](http://www.baidu.com)
 
-### 图片
-使用`![图片描述](图片地址)`来表示一个图片。
+### 图
 
+``
 ```
-![](https://www.baidu.com/img/baidu_resultlogo@2.png)
-```
-
-![](https://www.baidu.com/img/baidu_resultlogo@2.png)
 
 ### 表格
 
@@ -319,17 +313,11 @@ markdown文档中是可以插入html标签的，所以如果你会使用html标�
 
 ### typora
 推荐使用[typora](https://www.typora.io/)来作为markdown编辑器。它符合markdown的初衷，简洁、高效。输入好的一段markdown文档，会在你光标切换到下一段的时候直接显示为markdown应该成为的样式。但是缺点也有一些，例如不支持多标签，没有命令行工具。typora支持windows、macOS、Linux平台，官网提供主题下载功能。
-
-![Xnip20190804_131042.jpg](2)
 <span style="color:gray;">图：typeora的界面</span>
-
-![Xnip20190804_131230.jpg](3)
 <span style="color:gray;">图：typeora官网提供的主题下载</span>
 
 ### vscode
 如果你的电脑上有vscode，同样推荐你使用vscode来编写markdown。vscode默认支持markdown解析，并可以将界面分成左右两边显示，左边输入markdown文档，右边显示结果。vscode比typora更多地支持命令行工具，所以在使用一些博客系统的时候会感觉到更舒服一些。
-
-![Xnip20190804_131436.jpg](4)
 <span style="color:gray;">图：在vscode下编辑markdown文档</span>
 
 vscode也有更多的插件可供选择，如果对typora的“马上就能看到结果”不太感兴趣的话，不妨试试vscode。

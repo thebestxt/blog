@@ -318,7 +318,6 @@ axios.post('http://hostname:port/index.php/account/sendSms', {
 
 在控制台输出的结果是
 
-![sendbyaxios.jpg](1)
 在图片上可以看到，`config`是本次请求的配置信心、`headers`是请求头信息，`request`是请求信息，`status`是请求状态，`statusText`是状态信息，只有`data`下是我们接口返回的数据信息，这部分的信息是我们真正需要的，也是我们接下来要编写的程序想要获取到的数据。
 
 接下来编写我们自己的ajax函数。
@@ -392,7 +391,6 @@ this.$post('account/sendSms', {
 
 
 
-![sendbymyajax.jpg](2)
 
 
 
@@ -408,5 +406,3 @@ this.$post('account/sendSms', {
 ## 对于上一篇文章的补充与改正。
 
 上一篇文章[求求你了学一学markdown吧](http://xtzero.me/2019/08/03/pleaseusemarkdown/)中提到markdown是github唯一的说明文档格式。友人[Sliver](https://blog.iret.xyz/)指出，`.rst`在github上也可作为帮助文档被显示在首页。
-
-![pleaseusemarkdown.jpg](3)

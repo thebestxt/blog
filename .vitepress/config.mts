@@ -1,6 +1,9 @@
 import { defineConfig } from 'vitepress'
+
 import frontendSidebar from './sidebar/frontendSidebar'
 import archiveSidebar from './sidebar/archiveSidebar'
+import meetingSidebar from './sidebar/meetingSidebar'
+import photoSidebar from './sidebar/photoSidebar'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -8,10 +11,15 @@ export default defineConfig({
   description: "XT Knowledge Library",
   
   srcDir: './docs',
+  markdown: {
+    math: true
+  },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: '前端学习笔记', link: '/frontend/frontend/', activeMatch: '/frontend/' },
+      { text: '面试笔记', link: '/meeting/meeting/', activeMatch: '/meeting/' },
+      { text: '摄影学习', link: '/photo/photo/', activeMatch: '/photo/' },
       { text: '旧博客归档', link: '/archive/archive/', activeMatch: '/archive/' }
     ],
 
@@ -23,6 +31,14 @@ export default defineConfig({
       '/archive/': {
         base: '/archive/',
         items: archiveSidebar
+      },
+      '/meeting/': {
+        base: '/meeting/',
+        items: meetingSidebar
+      },
+      '/photo/': {
+        base: '/photo/',
+        items: photoSidebar
       }
      },
     socialLinks: [

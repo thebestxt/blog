@@ -1,0 +1,53 @@
+import { DefaultTheme } from "vitepress";
+
+const sidebar: DefaultTheme.SidebarItem[] = [
+    {
+        text: '面试笔记',
+        link: 'meeting/'
+    },
+    {
+        text: '2023-09 裁员后找工作',
+        collapsed: false,
+        items: [
+            {
+                text: '2024-3 阿尔泰克 外派中检 前端',
+                link: 'ccic/'
+            },
+            {
+                text: '2024-3 世纪鲲鹏 前端',
+                link: 'kp_round1/'
+            },
+            {
+                text: '2023-12 长沙 健萌 后端 PHP',
+                link: 'csc_jianmeng/'
+            }
+        ]
+    },
+    {
+        text: '2021-10 换工作',
+        collapsed: false,
+        items: [
+            {
+                text: '毕马威 前端'
+            },
+            {
+                text: '华信 前端',
+            }
+        ]
+    },
+    {
+        text: '2019-04 换工作',
+        collapsed: false,
+        items: [
+            {
+                text: '互联派 PHP 后端'
+            }
+        ]
+    },
+    {
+        text: '2018-07 毕业找工作',
+        link: '2018graduation/'
+    }
+]
+
+export default sidebar

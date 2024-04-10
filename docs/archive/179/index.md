@@ -135,7 +135,6 @@ INFO  Hexo is running at http://localhost:1234 . Press Ctrl+C to stop.
 
 来运行博客。点击命令行中的地址，访问生成好的默认博客。
 
-![1.png](1)
 
 这代表我们已经成功构建了博客。
 
