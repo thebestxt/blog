@@ -3,8 +3,8 @@
 layout: home
 
 hero:
-  name: "XT Knowledge Library"
-  tagline: 学习笔记以及各种记录
+  name: "The Best<br/>XT"
+  tagline: 学习笔记以及各种记录 <br/>目前还在慢慢恢复中
   image:
     src: /homepageLogo.jpg
     alt: XT
@@ -13,15 +13,15 @@ hero:
       text: 前端学习笔记
       link: /frontend/frontend/
     - theme: alt
-      text: 计划：游戏攻略
-      # link: /api-examples
+      text: 关于我：xt
+      link: /pages/about
       
-# features:
-#   - title: Feature A
-#     details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-#   - title: Feature B
-#     details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-#   - title: Feature C
-#     details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+features:
+  - title: ✨ 全新的网站
+    details: 换了域名，弃掉了 Hikari 2，使用 vitepress 轻装上阵。
+  - title: 📃 专注于内容
+    details: 旧博客归档、前端学习笔记、摄影学习
+  - title: 🤡 唾弃一切 PVP
+    details: 好好学技术，PVP 的都叉出去
 ---
 

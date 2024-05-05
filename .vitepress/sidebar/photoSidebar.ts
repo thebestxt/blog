@@ -23,9 +23,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             },
             {
                 text: '2. 【B站 泰罗】学习构图的底层方法论',
-                link: 'struct/2'
+                link: 'struct/2/'
             }
         ]
+    },
+    {
+        text: 'EOS R10 的照片风格预设',
+        link: 'pf2share/'
     }
 ]
 
