@@ -6,6 +6,8 @@ import meetingSidebar from './sidebar/meetingSidebar'
 import photoSidebar from './sidebar/photoSidebar'
 import zSidebar from './sidebar/zSidebar'
 
+import searchConfig from './configs/search.mts'
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "Thebestxt.cc",
@@ -27,7 +29,7 @@ export default defineConfig({
         ]
       },
       // { text: '生活博客', link: '/z/about', activeMatch: '/z/' },
-      { text: '旧博客归档', link: '/archive/archive/', activeMatch: '/archive/' },
+      { text: '旧博客归档', link: '/archive/', activeMatch: '/archive/' },
       { text: '关于', link: '/pages/about', activeMatch: '/pages/about' }
     ],
 
@@ -67,6 +69,7 @@ export default defineConfig({
         timeStyle: 'medium',
         timeZone: 'Asia/Shanghai',
       }
-    }
+    },
+    search: searchConfig
   }
 })

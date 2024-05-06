@@ -16,15 +16,22 @@ const displayDate = computed(() => {
     return ''
   }
   const date = new Date(frontmatter.value.date)
+  console.log(date, typeof date, Object.prototype.toString.call(date))
+  if (isNaN(date.getTime())) {
+    return ''
+  }
   return props.format
           .replaceAll('Y', date.getFullYear())
           .replaceAll('m', date.getMonth() - 0 + 1)
           .replaceAll('d', date.getDate())
+          .replaceAll('H', date.getHours())
+          .replaceAll('i', date.getMinutes())
+          .replaceAll('s', date.getSeconds())
 })
 </script>
 
 <template>
-  <div class="page-date">{{ displayDate }}</div>
+  <div class="page-date" v-if="!!displayDate">{{ displayDate }}</div>
 </template>
 
 <style>

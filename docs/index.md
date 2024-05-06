@@ -18,10 +18,10 @@ hero:
       
 features:
   - title: ✨ 全新的网站
-    details: 换了域名，弃掉了 Hikari 2，使用 vitepress 轻装上阵。
+    details: 换了域名，弃掉了 Hikari 2，使用 VitePress 轻装上阵。
   - title: 📃 专注于内容
     details: 旧博客归档、前端学习笔记、摄影学习
-  - title: 🤡 唾弃一切 PVP
-    details: 好好学技术，PVP 的都叉出去
+  - title: 🐱 为什么是 .cc
+    details: 因为 CC 是我的大白猫啦
 ---
 

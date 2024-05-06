@@ -5,7 +5,184 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '旧博客归档',
         link: '/archive/',
         collapsed: false,
-        items: [{"text":"341: 在 egg.js 中内置一个 vite+vue3项目 并完美支持开发模式和生产部署","link":"341/"},{"text":"339: Editor.md + 七牛云 实现在文本框粘贴图片上传到七牛云，并实时更新上传进度到文本框","link":"339/"},{"text":"338: 标签引入Vue的情况下，递归调用自定义组件","link":"338/"},{"text":"337: 使用docker-compose部署一个egg.js应用","link":"337/"},{"text":"336: 使用docker迁移mysql数据库","link":"336/"},{"text":"333: centos7 安装 php7.4 提示 No package 'openssl' found","link":"333/"},{"text":"322: 搭建一整套服务器","link":"322/"},{"text":"320: 内网搭建yapi接口管理平台","link":"320/"},{"text":"319: 内网搭建yapi接口管理平台","link":"319/"},{"text":"315: 将家里的电脑当成服务器放到公网并允许域名访问","link":"315/"},{"text":"205: MacbookPro安装Windows时出现无法更新计算机的启动配置","link":"205/"},{"text":"204: vue中监听store中值的变化","link":"204/"},{"text":"203: 使用自定义指令完成页面间保留状态","link":"203/"},{"text":"202: 一个刷访问量的前端脚本","link":"202/"},{"text":"201: 整一波ts","link":"201/"},{"text":"200: StatefulVue - 保存状态的自定义指令","link":"200/"},{"text":"199: 使用shell脚本注册一万个用户","link":"199/"},{"text":"198: 给一个Promise套壳","link":"198/"},{"text":"197: 求求你了学一学markdown吧","link":"197/"},{"text":"196: 在easyswoole里内置文档","link":"196/"},{"text":"195: 小程序中使用组件和插槽","link":"195/"},{"text":"194: 做一个在线明信片","link":"194/"},{"text":"193: 搭建jenkins配合gitee实现自动部署","link":"193/"},{"text":"192: iOS14搭配快捷指令在手机上写hexo博客","link":"192/"},{"text":"191: 做一个博客系统","link":"191/"},{"text":"190: centOS7安装Gitlab和Runner","link":"190/"},{"text":"189: 设置hosts让github飞上天","link":"189/"},{"text":"188: 我们做了一个领养平台","link":"188/"},{"text":"186: Effie - 一款简约、冷静、优雅的写作app","link":"186/"},{"text":"185: 如果你有了一个域名…","link":"185/"},{"text":"184: charles 在线破解","link":"184/"},{"text":"183: 跟ci/cd纠缠的日子","link":"183/"},{"text":"182: 一个充满炫酷黑科技的外挂网站","link":"182/"},{"text":"181: composer使用阿里云源","link":"181/"},{"text":"180: MIX3，真香","link":"180/"},{"text":"179: 从头搭建一个个人博客","link":"179/"},{"text":"178: 让git push之后服务器能自动更新代码","link":"178/"},{"text":"177: 使用原生js上传文件","link":"177/"},{"text":"176: 一行代码写一个接口","link":"176/"},{"text":"175: 小程序开发 - 只能使用https接口的解决方法","link":"175/"},{"text":"174: 小程序开发的用户认证机制","link":"174/"},{"text":"173: 有哪些诡异的php代码风格","link":"173/"},{"text":"172: 如何只用一千块钱开发一个像淘宝一样的网站","link":"172/"},{"text":"171: XSS跨站攻击六则","link":"171/"},{"text":"170: PHP 中使用回调函数（callback function）实现业务逻辑","link":"170/"}]
+        items: [
+            {
+                text: '关于：旧博客归档',
+                link: 'about/'
+            },
+            {
+                text: '在 egg.js 中内置一个 vite+vue3 项目 并完美支持开发模式和生产部署',
+                link: 'egg_mix_vue3/'
+            },
+            {
+                text: 'Editor.md + 七牛云 实现在文本框粘贴图片上传到七牛云，并实时更新上传进度到文本框',
+                link: 'editor_qiniu/'
+            },
+            {
+                text: '标签引入 Vue 的情况下，递归调用自定义组件',
+                link: 'loop_vue_component/'
+            },
+            {
+                text: '使用 docker-compose 部署一个 egg.js 应用',
+                link: 'docker_eggjs/'
+            },
+            {
+                text: '使用 docker 迁移 mysql 数据库',
+                link: 'docker_migrate_mysql/'
+            },
+            {
+                text: 'centos7 安装 php7.4 提示 No package \'openssl\' found',
+                link: 'centos_php_bug/'
+            },
+            {
+                text: '搭建一整套服务器',
+                link: 'build_server/'
+            },
+            {
+                text: '将家里的电脑当成服务器放到公网并允许域名访问',
+                link: 'home_server/'
+            },
+            {
+                text: '我们做了一个领养平台',
+                link: 'we_did_cat/'
+            },
+            {
+                text: '使用自定义指令完成页面间保留状态',
+                link: 'v-stateful/'
+            },
+            {
+                text: 'StatefulVue - 保存状态的自定义指令',
+                link: 'stateful_vue/'
+            },
+            {
+                text: 'charles 在线破解',
+                link: 'charles_fuck/'
+            },
+            {
+                text: '小程序中使用组件和插槽',
+                link: 'slot_in_mp/'
+            },
+            {
+                text: '在 easyswoole 里内置文档',
+                link: 'swooledoc/'
+            },
+            {
+                text: 'Effie - 一款简约、冷静、优雅的写作app',
+                link: 'effie/'
+            },
+            {
+                text: 'vue 中监听 store 中值的变化',
+                link: 'vue_watch_store/'
+            },
+            {
+                text: '整一波 ts',
+                link: 'tslearn/'
+            },
+            {
+                text: '做一个博客系统',
+                link: 'hikari1/'
+            },
+            {
+                text: 'iOS14 搭配快捷指令在手机上写 hexo 博客',
+                link: 'ios14_hexo/'
+            },
+            {
+                text: '搭建 jenkins 配合 gitee 实现自动部署',
+                link: 'jenkinsci/'
+            },
+            {
+                text: '跟 ci/cd 纠缠的日子',
+                link: 'cicd/'
+            },
+            {
+                text: 'CentOS7 安装 Gitlab 和 Runner',
+                link: 'centos_runner/'
+            },
+            {
+                text: '一个充满炫酷黑科技的外挂网站',
+                link: 'cheet_dxever/'
+            },
+            {
+                text: '做一个在线明信片',
+                link: 'online_postcard/'
+            },
+            {
+                text: 'MacbookPro 安装 Windows 时出现无法更新计算机的启动配置',
+                link: 'macwindows/'
+            },
+            {
+                text: '设置 hosts 让 github 飞上天',
+                link: 'github_hosts/'
+            },
+            {
+                text: '使用 shell 脚本注册一万个用户',
+                link: 'shell1wuser/'
+            },
+            {
+                text: '内网搭建yapi接口管理平台',
+                link: 'yapi/'
+            },
+            {
+                text: '如果你有了一个域名…',
+                link: 'ifyouhavedomain/'
+            },
+            {
+                text: '给一个 Promise 套壳',
+                link: 'promise/'
+            },
+            {
+                text: 'composer 使用阿里云源',
+                link: 'composeraliyun/'
+            },
+            {
+                text: '求求你了学一学 markdown 吧',
+                link: 'mdplease/'
+            },
+            {
+                text: '从头搭建一个个人博客',
+                link: 'buildblog/'
+            },
+            {
+                text: '让 git push 之后服务器能自动更新代码',
+                link: 'autopush/'
+            },
+            {
+                text: 'MIX3，真香',
+                link: 'mix3good/'
+            },
+            {
+                text: '使用原生 js 上传文件',
+                link: 'jsupload/'
+            },
+            {
+                text: '一行代码写一个接口',
+                link: 'onelineapi/'
+            },
+            {
+                text: '小程序开发的用户认证机制',
+                link: 'mpuser/'
+            },
+            {
+                text: '小程序开发 - 只能使用 https 接口的解决方法',
+                link: 'mphttps/'
+            },
+            {
+                text: '有哪些诡异的 php 代码风格',
+                link: 'surprisephp/'
+            },
+            {
+                text: '如何只用一千块钱开发一个像淘宝一样的网站',
+                link: 'maketb/'
+            },
+            {
+                text: 'XSS 跨站攻击六则',
+                link: 'xss6/'
+            },
+            {
+                text: 'PHP 中使用回调函数（callback function）实现业务逻辑',
+                link: 'phpcb/'
+            }
+        ]
     },
 ]
 
