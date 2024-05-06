@@ -3,25 +3,30 @@
 layout: home
 
 hero:
-  name: "The Best<br/>XT"
-  tagline: 学习笔记以及各种记录 <br/>目前还在慢慢恢复中
+  name: "TheBestXT.cc"
+  tagline: 学习笔记以及各种记录
   image:
     src: /homepageLogo.jpg
     alt: XT
   actions:
     - theme: brand
-      text: 前端学习笔记
+      text: 开始阅读
       link: /frontend/frontend/
     - theme: alt
       text: 关于我：xt
       link: /pages/about
       
 features:
-  - title: ✨ 全新的网站
-    details: 换了域名，弃掉了 Hikari 2，使用 VitePress 轻装上阵。
-  - title: 📃 专注于内容
-    details: 旧博客归档、前端学习笔记、摄影学习
+  - title: ✨ 友情链接
+    details: 这里是<a class="link" href="/pages/friends">友情链接</a><br/>虽然我很菜，但是也希望可以和更多人交换友链。<br/>如果你想和我交换友链，请发送邮件到 <a class="link" href="mailto:xt@thebestxt.cc">xt@thebestxt.cc</a>
+  - title: 📃 作品站
+    details: 这里是我的 <a class="link" href="/pages/children">作品站</a><br/>虽然菜，但还没放弃创造。
   - title: 🐱 为什么是 .cc
     details: 因为 CC 是我的大白猫啦
 ---
 
+<style>
+  .link {
+    color: #1086FA;
+  }
+</style>

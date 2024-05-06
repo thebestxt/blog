@@ -4,14 +4,14 @@ layout: home
 
 hero:
   name: "旧博客<br/>归档"
-  tagline: 整理了 2024 年之前更新的技术博客的内容 <br/> 目前正在缓慢恢复
+  tagline: 整理了 2024 年 4 月之前更新的技术博客的内容
   image:
     src: /homepageLogo.jpg
     alt: XT
   actions:
-    # - theme: brand
-    #   text: 前端学习笔记
-    #   link: /frontend/frontend/
+    - theme: brand
+      text: 开始阅读
+      link: /archive/about/
     - theme: alt
       text: 关于：旧博客归档
       link: /archive/about/

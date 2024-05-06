@@ -57,3 +57,7 @@ github [@xtzero](https://github.com/xtzero)
 mail [xt@thebestxt.cc](mailto:xt@thebestxt.cc)
 
 <!-- 作者还爱写点别的东西，你可以前往 [xtLifeBlog](http://z.xtzero.me)参观，但通常没人进得去。 -->
+
+<a href="/z/" style="color: transparent;">生活博客入口</a>
+
+            

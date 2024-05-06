@@ -1,4 +1,14 @@
-export default {
+import { DefaultTheme } from "vitepress";
+
+type SearchType = {
+  provider: "local";
+  options?: DefaultTheme.LocalSearchOptions | undefined;
+} | {
+  provider: "algolia";
+  options: DefaultTheme.AlgoliaSearchOptions;
+} | undefined
+
+const search: SearchType = {
     provider: 'local',
     options: {
       miniSearch: {
@@ -26,3 +36,5 @@ export default {
       }
     }
   }
+
+  export default search

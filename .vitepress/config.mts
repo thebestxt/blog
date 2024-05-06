@@ -1,16 +1,13 @@
 import { defineConfig } from 'vitepress'
 
-import frontendSidebar from './sidebar/frontendSidebar'
-import archiveSidebar from './sidebar/archiveSidebar'
-import meetingSidebar from './sidebar/meetingSidebar'
-import photoSidebar from './sidebar/photoSidebar'
-import zSidebar from './sidebar/zSidebar'
-
+import sidebarConfig from './sidebar'
 import searchConfig from './configs/search.mts'
+import navConfig from './configs/nav.mts'
+import footerConfig from './configs/footer.mts'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "Thebestxt.cc",
+  title: "TheBestXT.cc",
   description: "thebestxt.cc",
   
   srcDir: './docs',
@@ -19,49 +16,13 @@ export default defineConfig({
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
-    nav: [
-      {
-        text: '文章分类',
-        items: [
-          { text: '前端学习笔记', link: '/frontend/frontend/', activeMatch: '/frontend/' },
-          { text: '面试笔记', link: '/meeting/meeting/', activeMatch: '/meeting/' },
-          { text: '摄影学习', link: '/photo/photo/', activeMatch: '/photo/' },
-        ]
-      },
-      // { text: '生活博客', link: '/z/about', activeMatch: '/z/' },
-      { text: '旧博客归档', link: '/archive/', activeMatch: '/archive/' },
-      { text: '关于', link: '/pages/about', activeMatch: '/pages/about' }
-    ],
+    nav: navConfig,
 
-    sidebar: {
-      '/frontend/': {
-        base: '/frontend/',
-        items: frontendSidebar,
-      },
-      '/archive/': {
-        base: '/archive/',
-        items: archiveSidebar
-      },
-      '/meeting/': {
-        base: '/meeting/',
-        items: meetingSidebar
-      },
-      '/photo/': {
-        base: '/photo/',
-        items: photoSidebar
-      },
-      '/z/': {
-        base: '/z/',
-        items: zSidebar
-      }
-     },
+    sidebar: sidebarConfig,
     socialLinks: [
       { icon: 'github', link: 'https://github.com/xtzero' }
     ],
-    footer: {
-      message: '本站所有文章版权所有，转载请注明出处',
-      copyright: 'Copyright © 2019-present xt'
-    },
+    footer: footerConfig,
     lastUpdated: {
       text: '最后更新于',
       formatOptions: {

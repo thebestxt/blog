@@ -1,0 +1,273 @@
+$primaryColor: #2B8ED3;
+html, body {
+    margin: 0;
+}
+.me-container {
+    width: 100vw;
+    background-color: #efeff5;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    color: #333;
+    overflow: hidden;
+    padding: 20px 0;
+    position: relative;
+    
+    .download-url {
+        position: absolute;
+        right: calc(25% + 20px);
+        top: calc(20px + 20px);
+        color: $primaryColor;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-size: small;
+        &:hover {
+            text-decoration: none;
+            cursor: pointer;
+        }
+        &::before {
+            content: '↓ ';
+        }
+    }
+
+    .container_inner {
+        width: 50%;
+        overflow-x: hidden;
+        background-color: #fff;
+        padding: 100px 50px;
+
+        @media (max-width: 768px) {
+            width: 100%;
+            padding: 100px 20px;
+        }
+
+        .content {
+            font-size: small;
+            font-weight: 300;
+        }
+
+        .namerow {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            .name {
+                display: flex;
+                flex-direction: column;
+                .nametext {
+                    font-size: xx-large;
+                }
+                .position {
+                    margin-top: 10px;
+                    font-size: large;
+                }
+            }
+            .photo {
+                width: 100px;
+            }
+        }
+
+        .profile {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            padding: 2px;
+            @extend .content;
+
+            .profile-item {
+                width: 50%;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+
+                &:nth-child(-n + 4) {
+                    margin-bottom: 10px;
+                }
+
+                &:nth-child(odd) {
+                    .label {
+                        width: 130px;
+                    }
+                    .value {
+                        width: calc(100% - 130px);
+                    }
+                }
+                &:nth-child(even) {
+                    .label {
+                        width: 100px;
+                    }
+                    .value {
+                        width: calc(100% - 100px);
+                    }
+                }
+
+                @media (max-width: 1100px) {
+                    width: 100%;
+                    &:nth-child(-n + 5) {
+                        margin-bottom: 10px;
+                    }
+                    &:nth-child(odd),
+                    &:nth-child(even) {
+                        .label {
+                            width: 40%;
+                        }
+                        .value {
+                            width: 60%;
+                        }
+                    }
+                }
+            }
+        }
+
+        .title {
+            font-size: medium;
+            padding-left: 10px;
+            border-left: solid 10px $primaryColor;
+            margin: 20px 0 10px 0;
+            font-weight: 700;
+        }
+
+        .describe {
+            @extend .content;
+        }
+
+        .works {
+            display: flex;
+            flex-direction: column;
+            .work-item {
+                display: flex;
+                flex-direction: column;
+                @extend .content;
+                margin-bottom: 20px;
+
+                .company {
+                    font-weight: 500;
+                    font-size: medium;
+                    &::before {
+                        content: '# ';
+                        color: $primaryColor;
+                    }
+                }
+                .position {
+                    margin-top: 10px;
+                }
+                .work-content {
+                    margin-top: 10px;
+                }
+                
+            }
+        }
+
+        .projects {
+            @extend .content;
+            .project-item {
+                margin-bottom: 20px;
+                .projectname {
+                    font-size: medium;
+                    font-weight: 500;
+                    &::before {
+                        content: '# ';
+                        color: $primaryColor;
+                    }
+                }
+                .projecturl {
+                    margin-top: 10px;
+                    color: $primaryColor;
+                    text-decoration: none;
+                    display: block;
+                    &::before {
+                        content: "演示链接: ";
+                        color: #333;
+                        font-weight: 500;
+                    }
+
+                    &:hover {
+                        text-decoration: underline;
+                        &::before {
+                            text-decoration: none;    
+                        }
+                    }
+                }
+                .projectdesc {
+                    margin-top: 10px;
+                    &::before {
+                        content: "项目介绍";
+                        font-weight: 500;
+                        display: block
+                    }
+                }
+                .myrole {
+                    margin-top: 10px;
+                    &::before {
+                        content: "担任的角色";
+                        font-weight: 500;
+                        display: block
+                    }
+                }
+                .skills {
+                    margin-top: 10px;
+                    &::before {
+                        content: "使用的技术：";
+                        font-weight: 500;
+                        display: block
+                    }
+                    .skillitem {
+                        margin-right: 10px;
+                    }
+                }
+            }
+        }
+    }
+    .skills {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        .skillgroup {
+            display: flex;
+            flex-direction: column;
+            width: 25%;
+
+            @media (max-width: 1100px) {
+                width: 50%;
+            }
+
+            .skill_group_title {
+                font-size: medium;
+                font-weight: 600;
+                width: 100%;
+                margin-top: 10px;
+            }
+            .skill_group_items {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+
+                .skill_group_item {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    @extend .content;
+                    width: 100%;
+                    margin-bottom: 10px;
+
+                    .skill_item_catrgory {
+                        border: solid $primaryColor 1px;
+                        border-radius: 5px;
+                        padding: 2px 4px;
+                        font-size: smaller;
+                        color: $primaryColor;
+                        text-align: center;
+                        min-width: 40px;
+                        margin-right: 10px;
+                    }
+                    .skill_item_name {
+                        font-size: small;
+                    }
+                }
+            }
+        }
+    }
+}
