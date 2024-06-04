@@ -6,4 +6,4 @@
 # scp ./.vitepress/dist.zip root@huaweiyun.xt:/data/www/hikari/knowledge_library/dist.zip
 # echo "服务器解压"
 # ssh root@huaweiyun.xt "rm -rf /data/www/hikari/knowledge_library/.vitepress && unzip /data/www/hikari/knowledge_library/dist.zip -d /data/www/hikari/knowledge_library/"
-ssh root@huaweiyun.xt "cd /data/www/hikari/knowledge_library && yarn build"
+ssh root@huaweiyun.xt "cd /data/www/hikari/knowledge_library && git pull && yarn build"

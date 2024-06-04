@@ -16,7 +16,6 @@ const displayDate = computed(() => {
     return ''
   }
   const date = new Date(frontmatter.value.date)
-  console.log(date, typeof date, Object.prototype.toString.call(date))
   if (isNaN(date.getTime())) {
     return ''
   }

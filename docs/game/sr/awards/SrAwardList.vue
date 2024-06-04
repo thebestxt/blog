@@ -54,7 +54,6 @@ const saveStr = computed({
         }
     },
     get() {
-        console.log('done.value:', done.value)
         return Object.keys(done.value).filter(k => {
             return done.value[k] && done.value[k] === true
         }).join(',')
