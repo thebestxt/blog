@@ -23,7 +23,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: 'JavaScript',
         collapsed: false,
         items: [
-            { text: 'JS 基础', link: 'basejs/' }
+            { text: 'JS 基础', link: 'basejs/' },
+            { text: 'JS 数组', link: 'jsarray/' }
         ]
     },
     {

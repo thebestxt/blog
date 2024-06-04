@@ -9,6 +9,9 @@
     "deploy": "./deploy.sh"
   },
   "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "element-plus": "^2.7.3",
+    "js-sha256": "^0.11.0",
     "markdown-it-mathjax3": "^4.3.2",
     "sass": "^1.76.0",
     "sass-loader": "^14.2.1"

@@ -17,6 +17,7 @@ let nav: DefaultTheme.NavItem[] = [
     ])
   },
   { text: '摄影站', link: '/photo/', activeMatch: '/photo/' },
+  { text: '游戏房', link: '/game/', activeMatch: '/game/' },
   { text: '友情链接', link: '/pages/friends' },
   { text: '作品站', link: '/pages/children'},
   // { text: '生活博客', link: '/z/', activeMatch: '/z/' },

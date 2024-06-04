@@ -3,6 +3,8 @@ import archiveSidebar from './archiveSidebar'
 import meetingSidebar from './meetingSidebar'
 import photoSidebar from './photoSidebar'
 import zSidebar from './zSidebar'
+import gameSidebar from './gameSidebar'
+
 export default {
     '/frontend/': {
       base: '/frontend/',
@@ -23,5 +25,9 @@ export default {
     '/z/': {
       base: '/z/',
       items: zSidebar
+    },
+    '/game/': {
+      base: '/game/',
+      items: gameSidebar
     }
    }

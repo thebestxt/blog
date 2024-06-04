@@ -10,6 +10,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         collapsed: false,
         items: [
             {
+                text: '2024-5 长亮科技 前端',
+                items: [
+                    { text: '准备', link: 'changliang/pre.md' },
+                    { text: '面试', link: 'changliang/meeting.md' },
+                ]
+            },
+            {
                 text: '2024-3 阿尔泰克 外派中检 前端',
                 link: 'ccic/'
             },
