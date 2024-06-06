@@ -31,7 +31,15 @@ const download = () => {
                     <div class="label">
                         {{ v.title }}
                     </div>
-                    <div class="value">{{ v.value }}</div>
+                    <template v-if="v.type === 'url'">
+                        <a :href="v.value" target="_blank" class="value url">{{ v.value }}</a>
+                    </template>
+                    <template v-else-if="v.type === 'email'">
+                        <a :href="`mailto:${v.value}`" target="_blank" class="value email"> {{ v.value }} </a>
+                    </template>
+                    <template v-else>
+                        <div class="value">{{ v.value }}</div>
+                    </template>
                 </div>
             </div>
 
@@ -49,7 +57,7 @@ const download = () => {
             <div class="works">
                 <div v-for="(v, k) in data.works" :key="k" class="work-item">
                     <div class="company">
-                        {{ v.companyName }}({{ v.during[0][0] }}.{{ v.during[0][1] }}~{{ v.during[1][0]}}.{{ v.during[1][1] }})
+                        {{ v.companyName }}({{ v.during[0][0] }}.{{ v.during[0][1] }}~{{ v.during[1] == 'today' ? '至今' : `${v.during[1][0]}.${v.during[1][1]}` }})
                     </div>
                     <div class="position">工作岗位：{{ v.position.label }}</div>
                     <div class="work-content">工作内容：{{ v.content }}</div>
@@ -62,7 +70,7 @@ const download = () => {
                     <div class="projectname">
                         {{ v.projectName }}
                     </div>
-                    <a v-if="v.urlTitle && v.url" class="projecturl" target='_blank' href="v.url">{{ v.urlTitle }}</a>
+                    <a v-if="v.urlTitle && v.url" class="projecturl" target='_blank' :href="v.url">{{ v.urlTitle }}</a>
                     <div class="projectdesc">{{ v.describe }}</div>
                     <div class="myrole">{{ v.role }}</div>
                     <div class="skills">

@@ -15,7 +15,8 @@ export const profile: Profile = [
     {
         key: 'we',
         title: '个人网站',
-        value: 'https://thebestxt.cc'
+        value: 'https://thebestxt.cc',
+        type: 'url'
     },
     {
         key: 'er',
@@ -25,7 +26,8 @@ export const profile: Profile = [
     {
         key: 'rt',
         title: 'Github',
-        value: 'https://github.com/xtzero.me'
+        value: 'https://github.com/xtzero',
+        type: 'url'
     },
     {
         key: 'ty',
@@ -35,7 +37,8 @@ export const profile: Profile = [
     {
         key: 'yu',
         title: '邮箱',
-        value: 'xt@thebestxt.cc'
+        value: 'xt@thebestxt.cc',
+        type: 'email'
     }
 ]
 
@@ -65,6 +68,12 @@ const workPositions: WorkPositions = [
         label: '前端 Vue.js 开发工程师',
         value: 'vue',
         color: '#2B8ED3'
+    },
+    {
+        key: 'all',
+        label: '全栈开发工程师',
+        value: 'all',
+        color: '#2B8ED3'
     }
 ]
 export const works: WorkItem[] = [
@@ -81,6 +90,13 @@ export const works: WorkItem[] = [
         during: [[2021, 12], [2023, 9]],
         position: findItemFromStack(workPositions, 'vue'),
         content: '作为AMS运维组的前端技术成员，为内外部项目提供前端技术支持。包括但不限于前端技术选型、前端业务开发、前端代码优化等。'
+    },
+    {
+        key: 'se',
+        companyName: '独立创业',
+        during: [[2023, 9], 'today'],
+        position: findItemFromStack(workPositions, 'all'),
+        content: '独立创业阶段，通过朋友介绍以及一些互联网平台，接取完整的项目。完成需求评估、工时评估、开发、调试、交付。'
     }
 ]
 
@@ -233,6 +249,13 @@ const skills: Skills = [
         value: '@m',
         type: SkillType.FRONTEND,
         category: SkillCategory.TOOL
+    },
+    {
+        key: 'anim',
+        label: 'Anime.js',
+        value: 'animejs',
+        type: SkillType.FRONTEND,
+        category: SkillCategory.FRAMEWORK
     },
     // 跨平台
     {
@@ -425,6 +448,22 @@ export const projects: Projects = [
         urlTitle: 'Mooncake 2023',
         url: 'https://mooncake.spca.org.hk/'
     },
+    {
+        key: 'qpsl',
+        projectName: '悦途人 官网',
+        describe: '为悦途人户外开发的官网项目。使用 Anime.js 实现动画效果，使用 Nuxt.js 作为前端框架，完成前端页面的渲染工作。',
+        role: '独立开发',
+        skills: filterItemsFromStack(skills, ['nuxt', '@m', 'animejs']),
+        urlTitle: '悦途人 YTROUTDOOR',
+        url: 'http://ytroutdoor.com/'
+    },
+    {
+        key: 'elecdl',
+        projectName: '国网辽宁大连供电公司法治工作室',
+        describe: '为国家电网大连公司开发的法制工作项目。使用 egg.js 作为后端框架，并同时使用模板渲染前端页面。在主机上部署，并在让房间内其它 5 个大屏通过局域网访问主机上部署的服务，实现智慧屏展示的效果。',
+        role: '独立开发',
+        skills: filterItemsFromStack(skills, ['egg', 'ele']),
+    }
 ]
 
 export const skillList: SkillListGroup = [

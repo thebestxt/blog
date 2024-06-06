@@ -4,7 +4,8 @@ export type ProfileTitle = '毕业院校/学历' | '个人网站' | '出生年�
 export interface ProfileItem {
     key: string,
     title: ProfileTitle,
-    value: string
+    value: string,
+    type?: string
 }
 
 export type Profile = ProfileItem[]
@@ -31,7 +32,7 @@ export interface BaseValueLabelDataItem {
 }
 export interface WorkPositionItem extends BaseValueLabelDataItem {
     key: string,
-    value: 'php' | 'vue',
+    value: 'php' | 'vue' | 'all',
     // label: string,
     color: string
 }
@@ -47,7 +48,7 @@ export interface WorkItem {
     companyName: string,
     during: [
         [number, number],
-        [number, number]
+        [number, number] | 'today'
     ],
     position: WorkPositionItem,
     content: string
