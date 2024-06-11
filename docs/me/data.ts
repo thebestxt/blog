@@ -2,7 +2,7 @@ import { type EduData, type Profile, type WorkItem, type WorkPositions, getEduSt
 
 export const delimiters: string[] = ['zx', 'xc', 'cv', 'vb', 'bn', 'nm']
 export const name: string = '温宇彤'
-export const photo = './photo.jpg'
+export const photo = '/resume_photo.jpg'
 export const position: string = '前端工程师'
 export const downloadUrl: string = 'resume_xt_ow_latest.pdf'
 export const downloadFileName: string = '温宇彤_前端_5年_大连工业大学_2014-2018本科_20231219.pdf'

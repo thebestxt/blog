@@ -2,7 +2,7 @@
 date: 2021-04-25 11:35:34
 ---
 
-<img src="/me/photo.jpg" style="float: right; width: 100px; right: 0; " />
+<img src="/resume_photo.jpg" style="float: right; width: 100px; right: 0; " />
 
 # 温宇彤
 
