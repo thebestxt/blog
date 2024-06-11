@@ -1,5 +1,5 @@
-echo "执行构建"
-yarn build
+# echo "执行构建"
+# yarn build
 echo "压缩 dist"
 zip -r ./.vitepress/dist.zip ./.vitepress/dist/
 echo "dist.zip 上传到服务器"
