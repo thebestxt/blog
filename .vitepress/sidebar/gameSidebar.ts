@@ -15,7 +15,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '茶杯头 Cuphead Wiki',
-        collapsed: false,
+        collapsed: true,
         items: [
             { text: '首页', link: 'cuphead/index/' },
             { text: '写在最开始', link: 'cuphead/about/' },

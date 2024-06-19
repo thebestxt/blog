@@ -6,9 +6,20 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'meeting/'
     },
     {
+        text: '自我介绍',
+        link: 'intro/'
+    },
+    {
         text: '2023-09 裁员后找工作',
         collapsed: false,
         items: [
+            {
+                text: '2024-6 世纪鲲鹏 前端',
+                items: [
+                    { text: '准备', link: 'kp_2/pre.md' },
+                    { text: '面试', link: 'kp_2/prod.md' }
+                ]
+            },
             {
                 text: '2024-5 长亮科技 前端',
                 items: [

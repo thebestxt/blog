@@ -9,29 +9,33 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '前端基础',
         collapsed: false,
         items: [
-            { text: 'HTML、CSS、JavaScript', link: 'hcj/' }
+            { text: 'HTML 基础', link: 'hcj/' }
         ]
     },
     {
         text: 'CSS',
         collapsed: false,
         items: [
-            { text: 'CSS 基础', link: 'basecss/' }
+            { text: 'CSS 基础', link: 'basecss/' },
+            { text: '元素居中', link: 'basecss/css_center' },
         ]
     },
     {
         text: 'JavaScript',
         collapsed: false,
         items: [
-            { text: 'JS 基础', link: 'basejs/' },
-            { text: 'JS 数组', link: 'jsarray/' }
+            { text: 'JavaScript 基础', link: 'basejs/' },
+            { text: 'JavaScript 基础语法', link: 'basejs/base_grammer' },
+            { text: 'JavaScript 常见用途', link: 'basejs/js_usecase' },
+            { text: 'JavaScript 数组', link: 'jsarray/' }
         ]
     },
     {
         text: 'Vue',
         collapsed: false,
         items: [
-            { text: 'Vue 基础 go through', link: 'basevue/' }
+            { text: 'Vue 基础', link: 'basevue/' },
+            { text: 'Vue 组件间传值', link: 'components_params/' }
         ]
     },
     {
