@@ -1296,27 +1296,91 @@ export default [
         "2.2.52"
     ],
     [
-        "<a href=\"/unknown-achievement-29/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"…\" src=\"/img/achievement/unknown-achievement-29_icon_35.webp\" width=\"30\" height=\"35\"></div></a>",
-        "<a href=\"/unknown-achievement-29/?lang=CN\">…</a>",
+        "<a href=\"/go-now-a-sam-achievement/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"去吧，阿…萨姆\" src=\"/img/achievement/go-now-a-sam-achievement_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/go-now-a-sam-achievement/?lang=CN\">去吧，阿…萨姆</a>",
         "&#10060;",
-        "…",
+        "使用我方角色流萤对战卡芙卡并陷入「支配」状态",
         "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
-        "2.2.52"
+        "2.3.0"
     ],
     [
-        "<a href=\"/unknown-achievement-30/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"我将，点燃大海！\" src=\"/img/achievement/unknown-achievement-30_icon_35.webp\" width=\"32\" height=\"35\"></div></a>",
-        "<a href=\"/unknown-achievement-30/?lang=CN\">我将，点燃大海！</a>",
+        "<a href=\"/i-will-set-the-seas-ablaze-achievement/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"我将，点燃大海！\" src=\"/img/achievement/i-will-set-the-seas-ablaze-achievement_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/i-will-set-the-seas-ablaze-achievement/?lang=CN\">我将，点燃大海！</a>",
         "&#10060;",
         "单场战斗中，使用装甲「萨姆」在「完全燃烧」状态结束前施放#1次【火萤Ⅳ型-死星过载】",
         "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
-        "2.2.52"
+        "2.3.0"
     ],
     [
-        "<a href=\"/unknown-achievement-32/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"…\" src=\"/img/achievement/unknown-achievement-32_icon_35.webp\" width=\"32\" height=\"35\"></div></a>",
-        "<a href=\"/unknown-achievement-32/?lang=CN\">…</a>",
+        "<a href=\"/seeing-summer-achievement/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"见过夏天\" src=\"/img/achievement/seeing-summer-achievement_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/seeing-summer-achievement/?lang=CN\">见过夏天</a>",
         "&#10060;",
-        "…",
+        "使用同时包含流萤、开拓者的队伍获得<unbreak>1</unbreak>场战斗的胜利",
         "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
-        "2.2.52"
+        "2.3.0"
+    ],
+    [
+        "<a href=\"/unknown-achievement-30/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"寻剑\" src=\"/img/achievement/unknown-achievement-30_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-30/?lang=CN\">寻剑</a>",
+        "&#10060;",
+        "使用包含云璃的队伍获得#1场对王下一桶的战斗的胜利",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-31/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"...\" src=\"/img/achievement/unknown-achievement-31_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-31/?lang=CN\">...</a>",
+        "&#10060;",
+        "...",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-32/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"对月无言\" src=\"/img/achievement/unknown-achievement-32_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-32/?lang=CN\">对月无言</a>",
+        "&#9989;",
+        "「月狂」倒计时结束前，场上所有敌人已提前解除「月狂」状态",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-33/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"没什么好怕的\" src=\"/img/achievement/unknown-achievement-33_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-33/?lang=CN\">没什么好怕的</a>",
+        "&#9989;",
+        "单场战斗中，我方角色受到的所有来自咆哮灵柩的「恐惧萦绕」状态都被成功解除",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-34/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"科学怪狗\" src=\"/img/achievement/unknown-achievement-34_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-34/?lang=CN\">科学怪狗</a>",
+        "&#9989;",
+        "咆哮灵柩击败一名处于「恐惧」状态下的我方角色",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-35/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"十万个冷知识\" src=\"/img/achievement/unknown-achievement-35_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-35/?lang=CN\">十万个冷知识</a>",
+        "&#10060;",
+        "使用三月七•巡猎对<unbreak>20</unbreak>个不同的角色施放战技「师父，请喝茶！」",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-36/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"就是地道！\" src=\"/img/achievement/unknown-achievement-36_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-36/?lang=CN\">就是地道！</a>",
+        "&#9989;",
+        "单场战斗中，使用三月七•巡猎施放战技「师父，请喝茶！」时，出现苏打豆汁儿",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-37/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"蜜三刀\" src=\"/img/achievement/unknown-achievement-37_icon_35.webp\" width=\"31\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-37/?lang=CN\">蜜三刀</a>",
+        "&#10060;",
+        "单场战斗中，使用云璃触发#1次「勘破·灭」",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
     ]
 ]

@@ -592,27 +592,28 @@ export default [
         "2.2.0"
     ],
     [
-        "<a href=\"/going-dutch-achievement/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"AA制\" src=\"/img/achievement/going-dutch-achievement_icon_35.webp\" width=\"30\" height=\"35\"></div></a>",
-        "<a href=\"/going-dutch-achievement/?lang=CN\">AA制</a>",
+        "<a href=\"/hosts-choice-achievement/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"客随主便\" src=\"/img/achievement/hosts-choice-achievement_icon_35.webp\" width=\"30\" height=\"35\"></div></a>",
+        "<a href=\"/hosts-choice-achievement/?lang=CN\">客随主便</a>",
         "&#10060;",
-        "让波提欧和砂金抢着买单<br/><font color=8790ab>※在同一场战斗中触发砂金「战技•一」语音与波提欧「战斗开始•弱点击破」语音</font >",
+        "在获得{TEXTJOIN#87}所有权之前，在泳池中冲刺玩水并遭到训斥",
         "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
-        "2.2.0"
+        "2.3.0"
     ],
     [
-        "<a href=\"/unknown-achievement-21/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"…\" src=\"/img/achievement/unknown-achievement-21_icon_35.webp\" width=\"32\" height=\"35\"></div></a>",
-        "<a href=\"/unknown-achievement-21/?lang=CN\">…</a>",
+        "<a href=\"/guests-choice-achievement/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"主随客便\" src=\"/img/achievement/guests-choice-achievement_icon_35.webp\" width=\"30\" height=\"35\"></div></a>",
+        "<a href=\"/guests-choice-achievement/?lang=CN\">主随客便</a>",
         "&#10060;",
-        "…",
+        "在获得{TEXTJOIN#87}所有权后，在泳池中冲刺玩水",
         "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
-        "2.2.52"
+        "2.3.0"
     ],
     [
-        "<a href=\"/unknown-achievement-31/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"…\" src=\"/img/achievement/unknown-achievement-31_icon_35.webp\" width=\"32\" height=\"35\"></div></a>",
-        "<a href=\"/unknown-achievement-31/?lang=CN\">…</a>",
+        "<a href=\"/unknown-achievement-38/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"还是门比较硬\" src=\"/img/achievement/unknown-achievement-38_icon_35.webp\" width=\"30\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-38/?lang=CN\">还是门比较硬</a>",
         "&#10060;",
-        "…",
+        "被幽囚狱大门夹到脑袋",
         "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
-        "2.2.52"
+        "2.3.51"
     ]
+    
 ]

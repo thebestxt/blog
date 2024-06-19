@@ -846,5 +846,21 @@ export default [
         "拯救{TEXTJOIN#87}上的迷钟「老大」",
         "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
         "2.2.52"
+    ],
+    [
+        "<a href=\"/unknown-achievement-8/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"青鸟探看\" src=\"/img/achievement/unknown-achievement-8_icon_35.webp\" width=\"32\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-8/?lang=CN\">青鸟探看</a>",
+        "&#9989;",
+        "利用机巧鸟打开隐藏的地下通路",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
+    ],
+    [
+        "<a href=\"/unknown-achievement-9/?lang=CN\"><div class=\"itempic_cont rar_bg_1\"><img loading=\"lazy\" alt=\"隐秘的角落\" src=\"/img/achievement/unknown-achievement-9_icon_35.webp\" width=\"32\" height=\"35\"></div></a>",
+        "<a href=\"/unknown-achievement-9/?lang=CN\">隐秘的角落</a>",
+        "&#9989;",
+        "利用机巧鸟进入隐藏房间",
+        "<a href=\"/stellar-jade-item/?lang=CN\"><div class=\"itempic_cont rar_bg_5\"><img loading=\"lazy\" alt=\"星琼\" src=\"/img/item/stellar-jade-item_icon_35.webp\" width=\"29\" height=\"35\"><span>5</span></div></a>",
+        "2.3.51"
     ]
 ]
