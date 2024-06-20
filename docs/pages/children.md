@@ -9,7 +9,7 @@ datetime|2019-07-06 17:48:24
 
 ## 项目
 
-[我的博客](https://thebesxt.cc) | [生活博客](https://thebestxt.cc/z/)
+[我的博客](https://thebesxt.cc) | 生活博客
 
 [Hikari：一个简洁、高效、可定制的博客框架](https://github.com/xtzero/hikari)
 
