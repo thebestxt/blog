@@ -4,5 +4,5 @@ export default {
         title: 'Starrail | Honey Hunter World',
         url: 'https://starrail.honeyhunterworld.com/i-trailblazer-achievement_series/?lang=CN'
     },
-    lastUpdateAt: '2024年06月19日',
+    lastUpdateAt: '2024年06月20日',
 }
