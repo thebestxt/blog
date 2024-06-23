@@ -13,6 +13,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '2023-09 裁员后找工作',
         collapsed: false,
         items: [
+            { text: '2024-6 医汇科技', link: 'yihui/' },
             {
                 text: '2024-6 世纪鲲鹏 前端',
                 items: [
