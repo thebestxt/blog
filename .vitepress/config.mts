@@ -12,7 +12,8 @@ export default defineConfig({
   
   srcDir: './docs',
   markdown: {
-    math: true
+    math: true,
+    lineNumbers: true
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
