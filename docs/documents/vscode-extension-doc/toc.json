@@ -3,9 +3,9 @@
     "name": "Get Started",
     "area": "get-started",
     "topics": [
-      ["Your First Extension", "/api/get-started/your-first-extension"],
-      ["Extension Anatomy", "/api/get-started/extension-anatomy"],
-      ["Wrapping Up", "/api/get-started/wrapping-up"]
+      ["起步：第一个插件", "/api/get-started/your-first-extension"],
+      ["插件结构解析", "/api/get-started/extension-anatomy"],
+      ["总结", "/api/get-started/wrapping-up"]
     ]
   },
   {

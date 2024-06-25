@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Use Continuous Integration for testing Visual Studio Code extensions (plug-ins).
 ---
 
-# Continuous Integration
+# 持续集成
 
 Extension integration tests can be run on CI services. The [`@vscode/test-electron`](https://github.com/microsoft/vscode-test) library helps you set up extension tests on CI providers and contains a [sample extension](https://github.com/microsoft/vscode-test/tree/main/sample) setup on Azure Pipelines. You can check out the [build pipeline](https://dev.azure.com/vscode/vscode-test/_build?definitionId=15) or jump directly to the [`azure-pipelines.yml` file](https://github.com/microsoft/vscode-test/blob/main/sample/azure-pipelines.yml).
 

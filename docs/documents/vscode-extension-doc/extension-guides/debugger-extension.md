@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Learn how to provide debugger extensions (plug-ins) for Visual Studio Code through a Debug Adapter.
 ---
 
-# 调试器扩展指南
+# 调试器插件指南
 
 Visual Studio Code's debugging architecture allows extension authors to easily integrate existing debuggers into VS Code, while having a common user interface with all of them.
 

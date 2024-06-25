@@ -7,7 +7,7 @@ outline: false
 
 ## 文档导航
 
-[VS Code 扩展开发文档](vscode-extension-doc/index_xt)
+[VS Code 插件开发文档](vscode-extension-doc/index_xt)
 
 ## 概述
 

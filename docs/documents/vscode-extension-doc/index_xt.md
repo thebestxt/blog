@@ -3,7 +3,7 @@ import { VPTeamMembers } from 'vitepress/theme'
 import members from './teamMembers.ts'
 
 </script>
-# 关于：VS Code 扩展开发文档
+# 关于：VS Code 插件开发文档
 
 ## 原文档地址
 

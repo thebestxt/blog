@@ -15,12 +15,12 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: '../',
     },
     {
-        text: '关于：VS Code 扩展开发文档',
-        link: 'index_xt'
+        text: '关于：VS Code 插件开发文档',
+        link: 'index_xt',
     },
     {
-        text: '扩展 API 简介',
-        link: '/'
+        text: '插件 API 简介',
+        link: '/',
     },
     ...toc()
 ]

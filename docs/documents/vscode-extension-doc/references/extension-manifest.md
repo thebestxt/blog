@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: At the core of Visual Studio Code's extensibility model is an extension (plug-in) manifest file where your extension declares its extension type(s), activation rules, and runtime resources.
 ---
 
-# Extension Manifest
+# 插件声明文件 `package.json`
 
 Every Visual Studio Code extension needs a manifest file `package.json` at the root of the extension directory structure.
 
