@@ -1,6 +1,6 @@
 [
   {
-    "name": "Get Started",
+    "name": "开始",
     "area": "get-started",
     "topics": [
       ["起步：第一个插件", "/api/get-started/your-first-extension"],

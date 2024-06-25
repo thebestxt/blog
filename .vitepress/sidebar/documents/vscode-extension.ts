@@ -20,7 +20,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '插件 API 简介',
-        link: '/',
+        link: 'overview.md',
     },
     ...toc()
 ]
