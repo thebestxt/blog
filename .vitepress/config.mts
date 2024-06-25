@@ -15,6 +15,7 @@ export default defineConfig({
     math: true,
     lineNumbers: true
   },
+  ignoreDeadLinks: true,
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: navConfig,

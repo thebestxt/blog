@@ -47,7 +47,7 @@
 <!-- Run the **Hello World** command from the Command Palette (`kb(workbench.action.showCommands)`) in the new window: -->
 
 <video loop muted playsinline controls title="Launch your first VS Code extension video">
-  <source src="/vscode-extension/your-first-extension/launch.mp4" type="video/mp4">
+  <source src="/vscode-extension/launch.mp4" type="video/mp4">
 </video>
 
 如果你看到 `Hello World from HelloWorld` 提示在右下角显示，那么你成功了！
@@ -73,7 +73,7 @@
 <!-- You should see the updated message showing up. -->
 
 <video loop muted playsinline controls title="Reload VS Code extension video">
-  <source src="/vscode-extension/your-first-extension/reload.mp4" type="video/mp4">
+  <source src="/vscode-extension/reload.mp4" type="video/mp4">
 </video>
 
 你可以尝试一下：
@@ -96,7 +96,7 @@ VS Code 内置的调试功能让插件调试工作变得十分简单。你可以
 <!-- VS Code's built-in debugging functionality makes it easy to debug extensions. Set a breakpoint by clicking the gutter next to a line, and VS Code will hit the breakpoint. You can hover over variables in the editor or use the **Run and Debug** view in the left to check a variable's value. The Debug Console allows you to evaluate expressions. -->
 
 <video loop="" muted="" playsinline="" controls="" title="Launch your first VS Code extension video" jm_neat="1294592001">
-  <source src="/vscode-extension/your-first-extension/debug.mp4" type="video/mp4">
+  <source src="/vscode-extension/debug.mp4" type="video/mp4">
 </video>
 
 你可以在 [Node.js 调试主题](https://code.visualstudio.com/docs/nodejs/nodejs-debugging) 中查看更多关于在 VS Code 中调试 Node.js 程序的内容。
