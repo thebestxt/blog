@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Guidelines that showcase best practices for creating Visual Studio Code extensions.
 ---
 
-# UX Guidelines
+# 用户体验指南
 
 These guidelines cover the best practices for creating extensions that seamlessly integrate with VS Code's native interface and patterns. In these guidelines, you can expect to find:
 

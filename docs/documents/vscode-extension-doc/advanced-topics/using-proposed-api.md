@@ -7,7 +7,8 @@ DateApproved: 06/05/2024
 MetaDescription: Use Visual Studio Code's Proposed API
 ---
 
-# Using Proposed API
+# 使用试验性 API
+<!-- # Using Proposed API -->
 
 At Visual Studio Code, we take Extension API compatibility seriously. We give our best effort to avoid breaking API changes, and extension authors could expect published extensions to continue to work. However, this puts great limitation on us: once we introduce an API, we cannot easily change it anymore.
 

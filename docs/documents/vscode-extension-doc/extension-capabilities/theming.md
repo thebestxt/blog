@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Learn how to add custom themes for colors and icons in Visual Studio Code.
 ---
 
-# Theming
+# 主题
 
 In Visual Studio Code, there are three types of themes:
 

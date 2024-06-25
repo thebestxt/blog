@@ -7,7 +7,8 @@ DateApproved: 06/05/2024
 MetaDescription: The Visual Studio Code Extension Host is responsible for managing extensions and ensuring the stability and performance of Visual Studio Code.
 ---
 
-# Extension Host
+# 扩展宿主
+<!-- # Extension Host -->
 
 The **Extension Host** is responsible for running extensions.
 

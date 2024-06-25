@@ -3,7 +3,6 @@ import { DefaultTheme } from "vitepress";
 const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '旧博客归档',
-        link: '/archive/',
         collapsed: false,
         items: [
             {
