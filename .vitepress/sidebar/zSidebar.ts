@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about'
     },
     {
+        text: '睡了又醒',
+        link: 'a_sleep/'
+    },
+    {
         text: '终于',
         link: 'finally2/'
     },
