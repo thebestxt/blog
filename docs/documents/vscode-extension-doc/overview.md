@@ -30,7 +30,7 @@ VS Code 在设计之初就考虑到了插件。从 UI 设计到编辑体验，�
 
 * 使用颜色或图标主题来改变 VS Code 的外观 - [主题](extension-capabilities/theming)。
 <!-- * Change the look of VS Code with a color or file icon theme - [Theming](/api/extension-capabilities/theming) -->
-* 在用户界面上添加定制的组件或视图 - [插件工作区](extension-capabilities/extending-workbench)。
+* 在用户界面上添加定制的组件或视图 - [工作区插件](extension-capabilities/extending-workbench)。
 <!-- * Add custom components & views in the UI - [Extending the Workbench](/api/extension-capabilities/extending-workbench) -->
 * 创建一个 Webview 来展示一个使用 HTML/CSS/JS 开发的页面 - [Webview 指南](extension-guides/webview)。
 <!-- * Create a Webview to display a custom webpage built with HTML/CSS/JS - [Webview Guide](/api/extension-guides/webview) -->

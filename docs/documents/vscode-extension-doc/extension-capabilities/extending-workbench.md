@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Explain how to extend Visual Studio Code's workbench area with custom UI components
 ---
 
-# 插件工作区
+# 工作区插件
 
 "Workbench" refers to the overall Visual Studio Code UI that encompasses the following UI components:
 

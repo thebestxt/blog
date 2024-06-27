@@ -9,10 +9,10 @@
     ]
   },
   {
-    "name": "Extension Capabilities",
+    "name": "插件功能",
     "area": "extension-capabilities",
     "topics": [
-      ["Overview", "/api/extension-capabilities/overview"],
+      ["概览", "/api/extension-capabilities/overview"],
       ["Common Capabilities", "/api/extension-capabilities/common-capabilities"],
       ["Theming", "/api/extension-capabilities/theming"],
       ["Extending Workbench", "/api/extension-capabilities/extending-workbench"]

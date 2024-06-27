@@ -13,7 +13,7 @@ Visual Studio Code provides smart editing features for different programming lan
 
 Language features can be roughly put into two categories:
 
-## Declarative language features
+## 声明式语言功能 {#declarative-language-features}
 
 Declarative language features are defined in configuration files. Examples include [html](https://github.com/microsoft/vscode/tree/main/extensions/html), [css](https://github.com/microsoft/vscode/tree/main/extensions/css) and [typescript-basic](https://github.com/microsoft/vscode/tree/main/extensions/typescript-basics) extensions bundled with VS Code, which offer a subset of the following Declarative Language Features:
 

@@ -7,7 +7,8 @@ DateApproved: 06/05/2024
 MetaDescription: Common capabilities that Visual Studio Code extensions (plug-ins) can take advantage of
 ---
 
-# Common Capabilities
+# 公共功能
+<!-- # Common Capabilities -->
 
 Common Capabilities are important building blocks for your extensions. Almost all extensions use some of these functionalities. Here is how you can take advantage of them.
 

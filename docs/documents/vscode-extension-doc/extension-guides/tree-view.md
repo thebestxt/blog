@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: A guide to using Tree View in Visual Studio Code extension (plug-in).
 ---
 
-# Tree View API
+# 树形结构视图接口
 
 The Tree View API allows extensions to show content in the sidebar in Visual Studio Code. This content is structured as a tree and conforms to the style of the [built-in views](/docs/getstarted/userinterface#_views) of VS Code.
 
