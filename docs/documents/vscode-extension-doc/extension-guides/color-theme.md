@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: A guide to creating Color Theme in Visual Studio Code
 ---
 
-# Color Theme
+# 颜色主题
 
 Colors visible in the Visual Studio Code user interface fall in two categories:
 

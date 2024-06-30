@@ -7,6 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: A guide to creating Product Icon Theme in Visual Studio Code
 ---
 
+# 软件图标主题
 # Product Icon Theme
 
 Visual Studio Code contains a set of built-in icons that are used in views and the editor, but can also be referenced in hovers, the status bar, and even by extensions. Examples are the icons in filter action buttons and view icons, in the status bar, breakpoints, and the folding icons in trees and the editor.
