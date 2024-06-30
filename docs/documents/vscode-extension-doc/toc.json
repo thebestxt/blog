@@ -15,7 +15,7 @@
       ["概览", "/api/extension-capabilities/overview"],
       ["公共功能", "/api/extension-capabilities/common-capabilities"],
       ["主题", "/api/extension-capabilities/theming"],
-      ["Extending Workbench", "/api/extension-capabilities/extending-workbench"]
+      ["扩展工作区", "/api/extension-capabilities/extending-workbench"]
     ]
   },
   {
