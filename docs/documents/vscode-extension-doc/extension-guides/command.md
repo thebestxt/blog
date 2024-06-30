@@ -7,7 +7,8 @@ DateApproved: 06/05/2024
 MetaDescription: A guide to using commands programmatically in Visual Studio Code extensions (plug-ins)
 ---
 
-# Commands
+# 命令
+<!-- # Commands -->
 
 Commands trigger actions in Visual Studio Code. If you have ever [configured a keybinding](/docs/getstarted/keybindings), then you've worked with commands. Commands are also used by extensions to expose functionality to users, bind to actions in VS Code's UI, and implement internal logic.
 

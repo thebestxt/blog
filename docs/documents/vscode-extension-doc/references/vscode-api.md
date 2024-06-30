@@ -12452,13 +12452,15 @@ like &quot;TypeScript&quot;, and an array of extensions, e.g.</p>
 </div>
 </div>
 
+
+### 输出通道 {#OutputChannel}
 ### <a name="OutputChannel"></a><span class="code-item" id=1452>OutputChannel</span>
 
 
 
 <div class="comment"><p>An output channel is a container for readonly textual information.</p>
 <p>To get an instance of an <code>OutputChannel</code> use
-<a href="#window.createOutputChannel">createOutputChannel</a>.</p>
+<a id="window.createOutputChannel" href="#window.createOutputChannel">createOutputChannel</a>.</p>
 </div>
 
 #### Properties
@@ -13055,7 +13057,7 @@ report on how much work finished</p>
 </div>
 </div>
 
-### <a name="ProgressLocation"></a><span class="code-item" id=2177>ProgressLocation</span>
+### <a id="ProgressLocation" name="ProgressLocation"></a><span class="code-item" id=2177>ProgressLocation</span>
 
 
 

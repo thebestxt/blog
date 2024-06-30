@@ -13,13 +13,13 @@
     "area": "extension-capabilities",
     "topics": [
       ["概览", "/api/extension-capabilities/overview"],
-      ["Common Capabilities", "/api/extension-capabilities/common-capabilities"],
+      ["公共功能", "/api/extension-capabilities/common-capabilities"],
       ["Theming", "/api/extension-capabilities/theming"],
       ["Extending Workbench", "/api/extension-capabilities/extending-workbench"]
     ]
   },
   {
-    "name": "Extension Guides",
+    "name": "插件指南",
     "area": "extension-guides",
     "topics": [
       ["Overview", "/api/extension-guides/overview"],

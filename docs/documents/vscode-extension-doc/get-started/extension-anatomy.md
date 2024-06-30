@@ -115,7 +115,7 @@
 > **提示**: 如果你的插件依赖 1.74 版本之前的 VS Code，你需要将 `onCommand:helloworld.helloWorld` 明确地列在 `activationEvents` 中。
 <!-- > **Note**: If your extension targets a VS Code version prior to 1.74, you must explicitly list `onCommand:helloworld.helloWorld` in `activationEvents`. -->
 
-## 插件入口文件
+## 插件入口文件 {#extension-entry-file}
 <!-- ## Extension Entry File -->
 
 插件入口文件导出两个方法，`activate` 和 `deactivate`。`activate` 会在你注册的 **激活事件** 发生时执行。`deactivate` 会在你的插件停止运行之前执行，你可以在这时进行一些清理工作。对于大多数插件来说，清理工作并不是必要的，所以 `deactivate` 可以移除。然而，如果插件需要在 VS Code 关闭或者是插件被禁用时执行一些操作，`deactivate` 则是必要的。
