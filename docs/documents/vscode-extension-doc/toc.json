@@ -22,7 +22,7 @@
     "name": "插件指南",
     "area": "extension-guides",
     "topics": [
-      ["Overview", "/api/extension-guides/overview"],
+      ["概览", "/api/extension-guides/overview"],
       ["Command", "/api/extension-guides/command"],
       ["Color Theme", "/api/extension-guides/color-theme"],
       ["File Icon Theme", "/api/extension-guides/file-icon-theme"],

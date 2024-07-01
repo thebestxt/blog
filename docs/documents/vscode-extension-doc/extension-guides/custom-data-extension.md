@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Learn how to extend Visual Studio Code's HTML and CSS language support.
 ---
 
-# Custom Data Extension
+# 自定义数据插件
 
 [Custom Data format](https://github.com/microsoft/vscode-custom-data) allows extension authors to easily extend VS Code's HTML / CSS language support without having to write code.
 

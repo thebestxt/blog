@@ -7,6 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: A guide for updating Visual Studio Code extensions to support Workspace Trust
 ---
 
+# 信任工作区 插件向导
 # Workspace Trust Extension Guide
 
 ## What is Workspace Trust?

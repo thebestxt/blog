@@ -7,7 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Testing APIs in VS Code allow users to discover and run unit tests in their workspace
 ---
 
-# Testing API
+# 插件测试 API
 
 The Testing API allows Visual Studio Code extensions to discover tests in the workspace and publish results. Users can execute tests in the Test Explorer view, from decorations, and inside commands. With these new APIs, Visual Studio Code supports richer displays of outputs and diffs than was previously possible.
 

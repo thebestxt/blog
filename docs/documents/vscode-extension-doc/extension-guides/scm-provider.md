@@ -7,6 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: A guide illustrating how to use Source Control API.
 ---
 
+# 版本控制 API
 # Source Control API
 
 The Source Control API allows extension authors to define Source Control Management (SCM) features. There is a slim, yet powerful API surface which allows many different SCM systems to be integrated in Visual Studio Code, while having a common user interface with all of them.

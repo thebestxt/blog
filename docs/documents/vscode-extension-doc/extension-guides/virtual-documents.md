@@ -7,6 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: A guide to using Virtual Documents in Visual Studio Code extensions (plug-ins)
 ---
 
+# 虚拟文档
 # Virtual Documents
 
 The text document content provider API allows you to create readonly documents in Visual Studio Code from arbitrary sources. You can find a sample extension with source code at: [https://github.com/microsoft/vscode-extension-samples/blob/main/virtual-document-sample/README.md](https://github.com/microsoft/vscode-extension-samples/blob/main/virtual-document-sample/README.md).

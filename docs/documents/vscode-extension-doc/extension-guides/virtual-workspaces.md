@@ -7,6 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: Learn how to support virtual workspaces in extensions
 ---
 
+# 虚拟工作区
 # Virtual Workspaces
 
 Extensions like the [GitHub Repositories](https://marketplace.visualstudio.com/items?itemName=GitHub.remotehub) extension open VS Code on one or more folders backed by a [file system provider](/api/extension-guides/virtual-documents#file-system-api). When an extension implements a file system provider, workspace resources may not be located on the local disk, but be **virtual**, located on a server or the cloud, and editing operations happen there.
