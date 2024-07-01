@@ -93,7 +93,8 @@ Here is a complete `package.json`
 }
 ```
 
-## Marketplace Presentation Tips
+## 插件市场提交小贴士 {#marketplace-presentation-tips}
+<!-- ## Marketplace Presentation Tips {#marketplace-presentation-tips} -->
 
 Here are some tips and recommendations to make your extension look great when displayed on the [VS Code Marketplace](https://marketplace.visualstudio.com/VSCode).
 
