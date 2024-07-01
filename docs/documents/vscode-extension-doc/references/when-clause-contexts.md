@@ -5,7 +5,8 @@ DateApproved: 06/05/2024
 
 MetaDescription: Visual Studio Code when clause context reference.
 ---
-# when clause contexts
+# when 表达式
+<!-- # when clause contexts -->
 
 Visual Studio Code sets various context keys and specific values depending on what elements are visible and active in the VS Code UI. These contexts can be used to selectively enable or disable extension commands and UI elements, such as menus and views.
 
