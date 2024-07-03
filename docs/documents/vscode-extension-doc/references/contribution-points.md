@@ -722,7 +722,7 @@ Defining that `kbstyle(Ctrl+F1)` under Windows and Linux and `kbstyle(Cmd+F1)` u
 
 ![keybindings extension point example](images/contribution-points/keybindings.png)
 
-## contributes.languages
+## contributes.languages {#contributes.languages}
 
 Contribute definition of a programming language. This will introduce a new language or enrich the knowledge VS Code has about a language.
 

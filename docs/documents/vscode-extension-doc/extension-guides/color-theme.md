@@ -1,12 +1,3 @@
----
-# DO NOT TOUCH — Managed by doc writer
-ContentId: 113b458a-3692-4ccf-a181-048bd572a120
-DateApproved: 06/05/2024
-
-# Summarize the whole topic in less than 300 characters for SEO purpose
-MetaDescription: A guide to creating Color Theme in Visual Studio Code
----
-
 # 颜色主题
 
 在 VS Code 中，可见的颜色可以分为两类：

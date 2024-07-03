@@ -25,7 +25,7 @@
       ["概览", "/api/extension-guides/overview"],
       ["命令", "/api/extension-guides/command"],
       ["颜色主题", "/api/extension-guides/color-theme"],
-      ["File Icon Theme", "/api/extension-guides/file-icon-theme"],
+      ["文件图标主题", "/api/extension-guides/file-icon-theme"],
       ["Product Icon Theme", "/api/extension-guides/product-icon-theme"],
       ["Chat", "/api/extension-guides/chat"],
       ["Language Model", "/api/extension-guides/language-model"],
