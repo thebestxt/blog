@@ -13,7 +13,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '2023-09 裁员后找工作',
         collapsed: false,
         items: [
-            { text: '2024-6 医汇科技 前端', link: 'yihui/' },
+            {
+                text: '2024-7 DeNA web 全栈', link: 'dena/meeting.md'
+            },
             {
                 text: '2024-6 世纪鲲鹏 前端',
                 items: [
