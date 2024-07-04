@@ -60,6 +60,16 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
+        text: '知识点随笔记',
+        collapsed: false,
+        items: [
+            { text: '关于：知识点随笔记', link: 'chip/about'},
+            { text: '动态执行 JS', link: 'chip/active_js' },
+            { text: 'JS 中的引用传递', link: 'chip/pass_params' },
+            { text: 'CSS 下划线动画', link: 'chip/css_dline_anim.md' },
+        ]
+    },
+    {
         text: 'Vue Challenges',
         collapsed: false,
         items: [
