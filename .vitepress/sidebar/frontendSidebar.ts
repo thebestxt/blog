@@ -67,6 +67,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '动态执行 JS', link: 'chip/active_js' },
             { text: 'JS 中的引用传递', link: 'chip/pass_params' },
             { text: 'CSS 下划线动画', link: 'chip/css_dline_anim.md' },
+            { text: '生成随机图片', link: 'chip/rand_img.md' },
+            { text: '深度克隆/深拷贝', link: 'chip/deep_clone.md' },
         ]
     },
     {

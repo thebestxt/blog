@@ -1,8 +1,8 @@
 ---
 # https://vitepress.dev/reference/default-theme-home-page
-layout: page
+layout: home
 # navbar: false
-footer: false
+# footer: false
 
 hero:
   name: "TheBestXT.cc"
@@ -26,15 +26,3 @@ features:
   - title: 🐱 为什么是 .cc
     details: 因为 CC 是我的大白猫啦
 ---
-<script setup>
-
-import HomepageIndex from './index.vue'
-</script>
-
-<HomepageIndex></HomepageIndex>
-<style>
-  .link {
-    color: #1086FA;
-  }
-</style>
-
