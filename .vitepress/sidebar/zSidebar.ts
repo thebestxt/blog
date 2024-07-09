@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about'
     },
     {
+        text: '暑假结束',
+        link: 'gap_year_end/'
+    },
+    {
         text: '睡了又醒',
         link: 'a_sleep/'
     },
