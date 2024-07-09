@@ -3,7 +3,7 @@
 在 VS Code 中，可见的颜色可以分为两类：
 <!-- Colors visible in the Visual Studio Code user interface fall in two categories: -->
 
-- 工作区颜色，包括视图和编辑器中的颜色，以及活动栏和状态栏的颜色。你可以在 [主题颜色参考](/docs/documents/vscode-extension-doc/references/theme-color) 中查询这些颜色的完整列表。
+- 工作区颜色，包括视图和编辑器中的颜色，以及活动栏和状态栏的颜色。你可以在 [主题颜色参考](https://code.visualstudio.com/docs/documents/vscode-extension-doc/references/theme-color) 中查询这些颜色的完整列表。
 <!-- - Workbench colors used in views and editors, from the Activity Bar to the Status Bar. A complete list of all these colors can be found in the [theme color reference](/api/references/theme-color). -->
 - 语法颜色和样式，主要是编辑器中代码的颜色。这些颜色的主题化方式有所不同，因为 VS Code 的代码主题中，着色方式基于 TextMate 语法和 TextMate 主题，同时融入了语义令牌（semantic tokens）的概念。
 <!-- - Syntax colors and styles used for source code in the editor. The theming of these colors is different as syntax colorization is based on TextMate grammars and TextMate themes as well as semantic tokens. -->

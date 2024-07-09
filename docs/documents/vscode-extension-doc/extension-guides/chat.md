@@ -1,68 +1,95 @@
----
-# DO NOT TOUCH — Managed by doc writer
-ContentId: ac3f00c8-78a8-408c-8af6-3e997a482972
-DateApproved: 06/05/2024
+# 聊天插件
 
-# Summarize the whole topic in less than 300 characters for SEO purpose
-MetaDescription: A guide to creating an AI extension in Visual Studio Code
----
+VS Code 的 Copilot 聊天插件架构使插件作者可以集成 [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)。VS Code 的聊天插件通过 VS Code 插件的聊天 API，为用户提供一种 **聊天的交互体验**。
 
-# Chat extensions
+<!-- Visual Studio Code's Copilot Chat architecture enables extension authors to integrate with the [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) experience. A chat extension is a VS Code extension that uses the Chat extension API by contributing a *Chat participant*. -->
 
-Visual Studio Code's Copilot Chat architecture enables extension authors to integrate with the [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) experience. A chat extension is a VS Code extension that uses the Chat extension API by contributing a *Chat participant*.
+聊天参与者（与用户聊天的对方）是各种领域的专家，它可以回答用户提出的任何特定领域的问题，并且可以使用不同的方法处理用户的提问：
+<!-- Chat participants are domain experts that can answer user queries within a specific domain. Participants can use different approaches to process a user query: -->
 
+- 使用 AI 来理解用户的提问并生成回答。比如使用 VS Code 提供的 [语言模型 API](/docs/documents/vscode-extension-doc/api/extension-guides/language-model)
+<!-- - Use AI to interpret the request and generate a response, for example by using the [Language Model API](/api/extension-guides/language-model) -->
+- 将用户请求转发到服务端
+<!-- - Forward the user request to a backend service -->
+- 使用程序和本地资源进行处理
+<!-- - Use procedural logic and local resources -->
 
-Chat participants are domain experts that can answer user queries within a specific domain. Participants can use different approaches to process a user query:
+聊天参与者可以通过多种方式使用语言模型。有的参与者只是使用语言模型来获得输入提示，例如 [sample cat participant](https://github.com/microsoft/vscode-extension-samples/tree/main/chat-sample)。更多的还是像 [autonomous agents](https://learn.microsoft.com/semantic-kernel/agents/)，借助语言模型来提供更多功能。一个很好的例子是内置的 `@workspace`，正如众所周知的那样，你的工作区可以回答你的问题。在 VS Code 的内部，`@workspace` 集成了多方的功能：GitHub 的知识图谱、结合语义搜索、本地代码索引、VS Code 的语言服务。
 
-- Use AI to interpret the request and generate a response, for example by using the [Language Model API](/api/extension-guides/language-model)
-- Forward the user request to a backend service
-- Use procedural logic and local resources
+<!-- Participants can use the language model in a wide range of ways. Some participants only make use of the language model to get answers to custom prompts, for example the [sample cat participant](https://github.com/microsoft/vscode-extension-samples/tree/main/chat-sample). Other participants are more advanced and act like [autonomous agents](https://learn.microsoft.com/semantic-kernel/agents/) that invoke multiple tools with the help of the language model. An example of such an advanced participant is the built-in `@workspace` that knows about your workspace and can answer questions about it. Internally, `@workspace` is powered by multiple tools: GitHub's knowledge graph, combined with semantic search, local code indexes, and VS Code's language services. -->
 
-Participants can use the language model in a wide range of ways. Some participants only make use of the language model to get answers to custom prompts, for example the [sample cat participant](https://github.com/microsoft/vscode-extension-samples/tree/main/chat-sample). Other participants are more advanced and act like [autonomous agents](https://learn.microsoft.com/semantic-kernel/agents/) that invoke multiple tools with the help of the language model. An example of such an advanced participant is the built-in `@workspace` that knows about your workspace and can answer questions about it. Internally, `@workspace` is powered by multiple tools: GitHub's knowledge graph, combined with semantic search, local code indexes, and VS Code's language services.
+当用户在聊天中明确提到 `@participant` 参与者时，用户输入的内容会转发给提供该聊天参与者的插件。此参与者会使用 `ResponseStream` 来回复用户的请求。为了提供顺滑的用户体验，聊天 API 是基于流式传输实现的。一个 `ResponseStream` 包含：
+<!-- When a user explicitly mentions a `@participant` in their chat prompt, that prompt is forwarded to the extension that contributed that specific chat participant. The participant then uses a `ResponseStream` to respond to the request. To provide a smooth user experience, the Chat API is streaming-based. A `ResponseStream` can include: -->
 
-When a user explicitly mentions a `@participant` in their chat prompt, that prompt is forwarded to the extension that contributed that specific chat participant. The participant then uses a `ResponseStream` to respond to the request. To provide a smooth user experience, the Chat API is streaming-based. A `ResponseStream` can include:
+- 使用 Markdown 文本来提供简单的文本和图片回复
+<!-- - Markdown for simple text and image responses -->
+- 使用按钮来调用 VS Code 的命令
+<!-- - Buttons that invoke VS Code commands -->
+- 使用进度来表示长任务的运行
+<!-- - Progress for longer running operations -->
+- URI 或者是编辑器位置的引用
+<!-- - References to URIs or editor locations -->
+- 文件的树形结构（例如当聊天参与者想要创建一个新的工作区时，展示一个工作区的预览）
+<!-- - File trees (for example, to show a workspace preview when a chat participant proposes to create a new workspace) -->
 
-- Markdown for simple text and image responses
-- Buttons that invoke VS Code commands
-- Progress for longer running operations
-- References to URIs or editor locations
-- File trees (for example, to show a workspace preview when a chat participant proposes to create a new workspace)
+为了帮助用户进一步深入对话，参与者可以为每个回复提供后续问题（follow-ups）。这些后续问题会作为建议出现在聊天用户界面中，它们可能会给予用户关于聊天插件功能的灵感，引导他们探索更多可能性，或是深入了解某个话题。
+<!-- To help the user take the conversation further, participants can provide *follow-ups* for each response. Follow-up questions are suggestions that are presented in the chat user interface and might give the user inspiration about the chat extension's capabilities. -->
 
-To help the user take the conversation further, participants can provide *follow-ups* for each response. Follow-up questions are suggestions that are presented in the chat user interface and might give the user inspiration about the chat extension's capabilities.
+聊天参与者同样可以提供 *命令*，这些命令通常是某些功能的缩写，并且以 `/` 符号开头。插件可以稍后可以将该命令提供给语言模型。举例来说，`/explain` 是 `@workspace` 提供者提供的命令，可以让某些语言模型来解释代码。
+<!-- Participants can also contribute *commands*, which are a shorthand notation for common user intents, and are indicated by the `/` symbol. The extension can then use the command to prompt the language model accordingly. For example, `/explain` is a command for the `@workspace` participant that corresponds with the intent that the language model should explain some code. -->
 
-Participants can also contribute *commands*, which are a shorthand notation for common user intents, and are indicated by the `/` symbol. The extension can then use the command to prompt the language model accordingly. For example, `/explain` is a command for the `@workspace` participant that corresponds with the intent that the language model should explain some code.
+> **提示：** 聊天 API 和 [语言模型 API](/docs/documents/vscode-extension-doc/extension-guides/language-model) 在 VS Code 2024 年 7 月发布的稳定版中最终确定。我们建议你在 `package.json` 中使用 `engines` 来指定你的插件所要求的 VS Code 的最低版本，最好是 `1.90.0` 版本及以上。VS Code 稳定版将在聊天 API 最终确定之前，优雅地处理已经使用了聊天 API 的插件。
+<!-- > **Note:** The Chat API and [Language Model API](/api/extension-guides/language-model) are finalized in VS Code Insiders and will be finalized in VS Code Stable release in July 2024. We suggest that you use the `engines` property in your `package.json` to specify that your extension requires VS Code versions greater than or equal to `1.90.0`. VS Code Stable will gracefully handle extensions that use the Language Chat API before it is finalized. -->
 
-> **Note:** The Chat API and [Language Model API](/api/extension-guides/language-model) are finalized in VS Code Insiders and will be finalized in VS Code Stable release in July 2024. We suggest that you use the `engines` property in your `package.json` to specify that your extension requires VS Code versions greater than or equal to `1.90.0`. VS Code Stable will gracefully handle extensions that use the Language Chat API before it is finalized.
+## 通过 GitHub 应用扩展 GitHub Copilot
+<!-- ## Extending GitHub Copilot via GitHub Apps -->
+此标题换言之，也可以是通过创建一个 GitHub 应用程序来扩展 GitHub Copilot，该应用程序在聊天视图中为聊天参与者提供支持。GitHub 应用由其后台程序支持，可以用在所有 GitHub Copilot 应用中，例如 github.com、Visual Studio、VS Code。另一方面，GitHub 应用没有 VS Code API 的全部访问权限。要通过 GitHub 应用来扩展 GitHub Copilot，你需要加入 [Copilot Partner Program](https://github.com/features/preview/copilot-partner-program)。
 
-## Extending GitHub Copilot via GitHub Apps
+<!-- Alternatively, it is possible to extend GitHub Copilot by creating a GitHub App that contributes a chat participant in the Chat view. A GitHub App is backed by a service and works across all GitHub Copilot surfaces, such as github.com, Visual Studio, or VS Code. On the other hand, GitHub Apps do not have full access to the VS Code API. To extend GitHub Copilot through a GitHub App, you should join the [Copilot Partner Program](https://github.com/features/preview/copilot-partner-program). -->
 
-Alternatively, it is possible to extend GitHub Copilot by creating a GitHub App that contributes a chat participant in the Chat view. A GitHub App is backed by a service and works across all GitHub Copilot surfaces, such as github.com, Visual Studio, or VS Code. On the other hand, GitHub Apps do not have full access to the VS Code API. To extend GitHub Copilot through a GitHub App, you should join the [Copilot Partner Program](https://github.com/features/preview/copilot-partner-program).
+## 开发的前置准备
+<!-- ## Prerequisites -->
 
-## Prerequisites
+要开发一个聊天插件，你需要确定：
+<!-- To develop a chat extension make sure to: -->
 
-To develop a chat extension make sure to:
+- 使用 [VS Code 内部预览版](https://code.visualstudio.com/insiders)
+<!-- - Use the [Visual Studio Code Insiders release](https://code.visualstudio.com/insiders) -->
+- 使用 [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) 插件的预发布版本
+<!-- - Use the pre-release version of the [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) extension -->
 
-- Use the [Visual Studio Code Insiders release](https://code.visualstudio.com/insiders)
-- Use the pre-release version of the [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) extension
+## 参考链接
+<!-- ## Links -->
 
-## Links
+- [聊天插件示例](https://github.com/microsoft/vscode-extension-samples/tree/main/chat-sample)
+<!-- - [Chat extension sample](https://github.com/microsoft/vscode-extension-samples/tree/main/chat-sample) -->
 
-- [Chat extension sample](https://github.com/microsoft/vscode-extension-samples/tree/main/chat-sample)
-- [ChatParticipant API](/api/references/vscode-api#chat)
+- [ChatParticipant API](/docs/documents/vscode-extension-doc/references/vscode-api#chat)
+<!-- - [ChatParticipant API](/api/references/vscode-api#chat) -->
+
 - [ChatVariableResolver API](https://github.com/microsoft/vscode/blob/main/src/vscode-dts/vscode.proposed.chatVariableResolver.d.ts)
 
-## Parts of the chat user experience
+## 用户聊天体验
+<!-- ## Parts of the chat user experience -->
 
-The following screenshot shows the different chat concepts in the Visual Studio Code chat experience for the sample extension.
+下面的图片中展示了 VS Code 的示例聊天插件中各式各样的概念。
+<!-- The following screenshot shows the different chat concepts in the Visual Studio Code chat experience for the sample extension. -->
 
 ![Chat concepts explanation](images/chat/chat.png)
 
-1. Use the `@` syntax to invoke the `@cat` chat participant
-1. Use the `/` syntax to call the `/teach` command
-1. User-provided query, also known as the user prompt
-1. Icon and participant `fullName` that indicate that Copilot is using the `@cat` chat participant
-1. Markdown response, provided by `@cat`
-1. Code fragment included in the markdown response
+1. 使用 `@` 唤出 `@cat` 聊天参与者
+<!-- 1. Use the `@` syntax to invoke the `@cat` chat participant -->
+2. 使用 `/` 语法来唤出 `teach` 命令
+<!-- 1. Use the `/` syntax to call the `/teach` command -->
+3. 用户提供的查询语句，也称作用户提示
+<!-- 1. User-provided query, also known as the user prompt -->
+4. 参与者的名字和图标，表示 Copilot 正在使用 `@cat` 聊天参与者
+<!-- 1. Icon and participant `fullName` that indicate that Copilot is using the `@cat` chat participant -->
+5. Markdown 响应，由 `@cat` 提供
+<!-- 1. Markdown response, provided by `@cat` -->
+6. markdown 响应中的代码片段
+<!-- 1. Code fragment included in the markdown response -->
+7. 
 1. Button included in the `@cat` response, the button invokes a VS Code command
 1. Suggested [follow-up questions](#register-follow-up-requests) provided by the chat participant
 1. Chat input field with the placeholder text provided by the chat participant's `description` property

@@ -7,6 +7,7 @@ DateApproved: 06/05/2024
 MetaDescription: A guide to adding AI-powered features to a VS Code extension by using language models and natural language understanding.
 ---
 
+# 语言模型 API
 # Language Model API
 
 The Language Model API enables you to [use the Language Model](/api/references/vscode-api#lm) and integrate AI-powered features and natural language processing in your Visual Studio Code extension.
