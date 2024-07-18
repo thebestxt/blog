@@ -1,4 +1,8 @@
 {
+  "name": "xt-knowledge-library",
+  "author": "xt",
+  "license": "UNLICENSED",
+  "description": "xt's blog project, developed by vitepress",
   "devDependencies": {
     "vitepress": "1.0.0-rc.45"
   },

@@ -72,12 +72,27 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
-        text: 'Vue Challenges',
+        text: '小游戏',
         collapsed: false,
         items: [
-            { text: '关于 Vue Challenges', link: 'vue_challenges/' },
-            { text: '生命周期钩子', link: 'vue_challenges/lifehook' },
-
+            {
+                text: 'Vue Challenges',
+                collapsed: false,
+                items: [
+                    { text: '关于 Vue Challenges', link: 'vue_challenges/' },
+                    { text: '生命周期钩子', link: 'vue_challenges/lifehook' },
+                ]
+            },
+            {
+                text: 'Flexbox Froggy',
+                items: [
+                    { text: '关于：Flexbox Froggy', link: 'flexbox_froggy/' },
+                    { text: '基础部分', link: 'flexbox_froggy/base.md' },
+                    { text: '中等难度', link: 'flexbox_froggy/middle.md' },
+                    { text: '进阶难度', link: 'flexbox_froggy/hard.md' },
+                    { text: 'flexbox 属性表', link: 'flexbox_froggy/flexbox_table.md' }
+                ]
+            }
         ]
     }
 ]
