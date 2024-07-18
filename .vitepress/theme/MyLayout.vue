@@ -15,3 +15,9 @@ import MusicPlayer from '../../components/MusicPlayer.vue'
     </template>
   </Layout>
 </template>
+<style lang="scss">
+.VPImage.image-src {
+    margin: 10px 0;
+    border-radius: 50%;
+}
+</style>
