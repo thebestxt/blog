@@ -1,0 +1,17 @@
+<script setup>
+import DefaultTheme from 'vitepress/theme'
+
+const { Layout } = DefaultTheme
+import MusicPlayer from '../../components/MusicPlayer.vue'
+</script>
+
+<template>
+  <Layout>
+    <!-- <template #nav-bar-content-after>
+      <ElButton type="primary" size="small">登录 thebestxt.cc</ElButton>
+    </template> -->
+    <template #nav-bar-content-after>
+        <MusicPlayer></MusicPlayer>
+    </template>
+  </Layout>
+</template>

@@ -23,6 +23,6 @@ let nav: DefaultTheme.NavItem[] = [
   { text: '作品站', link: '/pages/children'},
   // { text: '生活博客', link: '/z/', activeMatch: '/z/' },
   // 
-  { text: '关于', link: '/pages/about', activeMatch: '/pages/about|/me' }
+  { text: '关于', link: '/pages/about', activeMatch: '/pages/about|/me|/pages/papperhouse' }
 ]
 export default nav

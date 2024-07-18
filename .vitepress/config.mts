@@ -22,7 +22,7 @@ export default defineConfig({
 
     sidebar: sidebarConfig,
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/xtzero' }
+      // { icon: 'github', link: 'https://github.com/xtzero' }
     ],
     footer: footerConfig,
     lastUpdated: {

@@ -169,13 +169,16 @@ const handleJumpRow = id => {
 <template>
     <div class="sr-award-list">
         <h3>存档</h3>
-        <div class="sr-award-tip">虽然本站不会为除了拥有者以外的其它用户保存数据，但你可以保存下方输入框中的存档，下次再进来的时候粘贴进去，这就是你独有的记录啦~</div>
+        <div class="sr-award-tip">本站支持通过 TheBestXT.cc 用户中心登录</div>
         <div class="sr-award-save">
-            <ElInput type="textarea" v-model="saveStr"></ElInput>
+            <div>
+                <ElTag>当前登录用户：</ElTag>
+            </div>
+            <!-- <ElInput type="textarea" v-model="saveStr"></ElInput>
             <div class="btns" style="margin-top: 10px;">
                 <ElButton block @click="clearCopyStr">清空</ElButton>
                 <ElButton type="primary" block @click="copySaveStr">复制</ElButton>
-            </div>
+            </div> -->
         </div>
         <h3>筛选</h3>
         <ElForm class="sr-award-filter" :data="filter" inline>
