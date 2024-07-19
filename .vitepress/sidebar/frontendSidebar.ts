@@ -92,6 +92,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                     { text: '进阶难度', link: 'flexbox_froggy/hard.md' },
                     { text: 'flexbox 属性表', link: 'flexbox_froggy/flexbox_table.md' }
                 ]
+            },
+            {
+                text: 'css-animations.io',
+                items: [
+                    { text: '关于：css-animations.io', link: 'css_animations/index.md' },
+                    { text: 'Tasks', link: 'css_animations/main.md' },
+                ]
             }
         ]
     }

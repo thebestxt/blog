@@ -44,7 +44,7 @@ const handleAbout = () => {
         </div>
     <!-- </Teleport> -->
 </template>
-<style lang="scss">
+<style lang="scss" scoped>
 
 html.dark .music-player-container {
     background-color: #28282c;
