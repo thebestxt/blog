@@ -34,7 +34,7 @@ const handleAbout = () => {
     <!-- <Teleport to="body"> -->
         <div :class="['music-player-container', show ? 'player-show' : 'player-hide']">
             <img :class="['arrow', show ? 'arrowRotate' : '']" src="/arrow-circle.svg" @click="toggleShow"></img>
-            <audio id="audioRef" class="audio" src="/media/papperhouse.m4a"></audio>
+            <audio id="audioRef" class="audio" src="/media/papperhouse.m4a" loop></audio>
             <div class="mask">
                 <ElButton size="small" style="margin-left: 20px;" round type="primary" @click="handlePlay">播放</ElButton>
                 <ElButton size="small" round type="danger" @click="handleStop">暂停</ElButton>

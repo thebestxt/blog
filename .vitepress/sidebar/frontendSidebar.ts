@@ -94,10 +94,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 ]
             },
             {
-                text: 'css-animations.io',
+                text: 'CSS 动画 css-animations.io',
+                collapsed: false,
                 items: [
                     { text: '关于：css-animations.io', link: 'css_animations/index.md' },
-                    { text: 'Tasks', link: 'css_animations/main.md' },
+                    { text: 'CSS 动画 第一部分：创建动画、分配动画、播放次数、方向、延迟', link: 'css_animations/s1.md' },
+                    { text: 'CSS 动画 第二部分：', link: 'css_animations/s2.md' },
+                    { text: '动画属性', link: 'css_animations/animations-prop.md' },
                 ]
             }
         ]
