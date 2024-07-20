@@ -1,0 +1,165 @@
+body,
+html {
+    height: 100%
+}
+
+body {
+    margin: 0
+}
+
+.scientific {
+    background: url(/css_animations/back-3.svg) 0 0
+}
+
+.scientific-world {
+    position: relative;
+    margin: 0;
+    background-color: #30373e;
+    margin-top: 20px;
+}
+
+.scientific-world::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    margin-left: -50%;
+    /* background-image: linear-gradient(to bottom, #d29133 0, #d29133 436px, #30373e 436px); */
+    filter: blur(5px);
+}
+
+.scientific-world>div {
+    position: relative;
+    width: 660px;
+    height: 345px;
+    margin: 0 auto;
+    padding-top: 90px;
+    overflow: hidden;
+    background: #fcb040 url(/css_animations/wrld3.svg) 0 70px no-repeat
+}
+
+.bubbles {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: 33px;
+    width: 40px;
+    height: 70px;
+    background: url(/css_animations/bubbles.svg) 0 0 no-repeat;
+    opacity: 0
+}
+
+.tube {
+    position: relative;
+    display: inline-block;
+    width: 100px;
+    height: 150px;
+    margin: 225px 0 0 20%;
+    background: url(/css_animations/test-tube.svg) 0 0 no-repeat
+}
+
+.reagent,
+.scientific-sign {
+    position: absolute
+}
+
+.reagent {
+    content: "";
+    z-index: 1;
+    background: #fff;
+    border-radius: 50%;
+    top: 45px;
+    left: 5px;
+    width: 90px;
+    height: 90px
+}
+
+.scientific-sign {
+    top: 30px;
+    left: 30px;
+    width: 100px;
+    height: 100px;
+    background: url(/css_animations/radiation.svg) 0 0 no-repeat
+}
+
+.battery {
+    position: relative;
+    width: 200px;
+    height: 100px;
+    margin: 75px auto 0;
+    background: url(/css_animations/btry.svg) 0 0 no-repeat
+}
+
+.energy-logo {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: 80px;
+    width: 50px;
+    height: 50px;
+    background: url(/css_animations/enrgy.svg) 0 0 no-repeat
+}
+
+.energy-fill {
+    content: "";
+    top: 2px;
+    left: 24px;
+    z-index: 0;
+    width: 151px;
+    height: 95px
+}
+
+.car,
+.energy-fill,
+.plane {
+    position: absolute
+}
+
+.plane {
+    top: 10px;
+    background: url(/css_animations/plane.svg) 0 0 no-repeat;
+    left: 700px;
+    width: 130px;
+    height: 80px
+}
+
+.car {
+    bottom: 0;
+    left: 500px;
+    width: 140px;
+    height: 60px;
+    background: url(/css_animations/car.svg) 0 0 no-repeat
+}
+
+.antenna,
+.fog-1,
+.fog-2 {
+    position: absolute;
+    width: 50px;
+    height: 50px
+}
+
+.antenna {
+    background: url(/css_animations/antenna.svg) 0 0 no-repeat;
+    transform-origin: 40% 80%;
+    top: 155px;
+    left: 135px
+}
+
+.fog-1,
+.fog-2 {
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    opacity: 0;
+    top: 70px;
+    left: 400px;
+    background-image: url(/css_animations/fog-1.svg)
+}
+
+.fog-2 {
+    left: 480px;
+    height: 70px;
+    background-image: url(/css_animations/fog-2.svg)
+}
