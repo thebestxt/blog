@@ -99,8 +99,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 items: [
                     { text: '关于：css-animations.io', link: 'css_animations/index.md' },
                     { text: 'CSS 动画 第一部分：创建动画、分配动画、播放次数、方向、延迟', link: 'css_animations/s1.md' },
-                    { text: 'CSS 动画 第二部分：', link: 'css_animations/s2.md' },
-                    { text: '动画属性', link: 'css_animations/animations-prop.md' },
+                    { text: 'CSS 动画 第二部分：动画播放前后状态', link: 'css_animations/s2.md' },
+                    { text: 'CSS 动画 第三部分：动画状态、时间曲线', link: 'css_animations/s3.md' },
+                    { text: 'CSS 动画属性', link: 'css_animations/animations-prop.md' },
                 ]
             }
         ]
