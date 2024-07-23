@@ -5,31 +5,39 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '前端学习笔记 - 前言',
         link: 'frontend/'
     },
+    { text: '动态执行 JS', link: 'chip/active_js' },
+    { text: 'JS 中的引用传递', link: 'chip/pass_params' },
+    { text: 'CSS 下划线动画', link: 'chip/css_dline_anim.md' },
+    { text: '生成随机图片', link: 'chip/rand_img.md' },
+    { text: '深度克隆/深拷贝', link: 'chip/deep_clone.md' },
+    { text: '文件分片和计算哈希', link: 'chip/file_chunk_hash.md' },
+    { text: '正则匹配中的 lastIndex 问题', link: 'chip/reg_bug_last_index.md' },
     {
         text: '前端基础',
         collapsed: false,
         items: [
-            { text: 'HTML 基础', link: 'hcj/' }
+            { text: 'HTML 基础', link: 'hcj/' },
+            {
+                text: 'CSS',
+                collapsed: false,
+                items: [
+                    { text: 'CSS 基础', link: 'basecss/' },
+                    { text: '元素居中', link: 'basecss/css_center' },
+                ]
+            },
+            {
+                text: 'JavaScript',
+                collapsed: false,
+                items: [
+                    { text: 'JavaScript 基础', link: 'basejs/' },
+                    { text: 'JavaScript 基础语法', link: 'basejs/base_grammer' },
+                    { text: 'JavaScript 常见用途', link: 'basejs/js_usecase' },
+                    { text: 'JavaScript 数组', link: 'jsarray/' }
+                ]
+            },
         ]
     },
-    {
-        text: 'CSS',
-        collapsed: false,
-        items: [
-            { text: 'CSS 基础', link: 'basecss/' },
-            { text: '元素居中', link: 'basecss/css_center' },
-        ]
-    },
-    {
-        text: 'JavaScript',
-        collapsed: false,
-        items: [
-            { text: 'JavaScript 基础', link: 'basejs/' },
-            { text: 'JavaScript 基础语法', link: 'basejs/base_grammer' },
-            { text: 'JavaScript 常见用途', link: 'basejs/js_usecase' },
-            { text: 'JavaScript 数组', link: 'jsarray/' }
-        ]
-    },
+    
     {
         text: 'Vue',
         collapsed: false,
@@ -46,29 +54,11 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
-        text: 'Webpack',
+        text: 'Webpack & Vite',
         collapsed: false,
         items: [
-            { text: '一套最通用的 webpack 配置', link: 'base_webpack_config/' }
-        ]
-    },
-    {
-        text: 'Vite',
-        collapsed: false,
-        items: [
+            { text: '一套最通用的 webpack 配置', link: 'base_webpack_config/' },
             { text: 'Vite 基础配置', link: 'base_vite/' }
-        ]
-    },
-    {
-        text: '知识点随笔记',
-        collapsed: false,
-        items: [
-            { text: '关于：知识点随笔记', link: 'chip/about'},
-            { text: '动态执行 JS', link: 'chip/active_js' },
-            { text: 'JS 中的引用传递', link: 'chip/pass_params' },
-            { text: 'CSS 下划线动画', link: 'chip/css_dline_anim.md' },
-            { text: '生成随机图片', link: 'chip/rand_img.md' },
-            { text: '深度克隆/深拷贝', link: 'chip/deep_clone.md' },
         ]
     },
     {
@@ -85,6 +75,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             },
             {
                 text: 'Flexbox Froggy',
+                collapsed: false,
                 items: [
                     { text: '关于：Flexbox Froggy', link: 'flexbox_froggy/' },
                     { text: '基础部分', link: 'flexbox_froggy/base.md' },
