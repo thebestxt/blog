@@ -2,16 +2,18 @@ import { DefaultTheme } from "vitepress";
 
 const sidebar: DefaultTheme.SidebarItem[] = [
     {
-        text: '前端学习笔记 - 前言',
+        text: '技术学习笔记 - 前言',
         link: 'frontend/'
     },
-    { text: '动态执行 JS', link: 'chip/active_js' },
-    { text: 'JS 中的引用传递', link: 'chip/pass_params' },
-    { text: 'CSS 下划线动画', link: 'chip/css_dline_anim.md' },
-    { text: '生成随机图片', link: 'chip/rand_img.md' },
-    { text: '深度克隆/深拷贝', link: 'chip/deep_clone.md' },
-    { text: '文件分片和计算哈希', link: 'chip/file_chunk_hash.md' },
+
+    { text: '以窗口为单位的后台管理系统', link: 'chip/backend_like_window.md' },
     { text: '正则匹配中的 lastIndex 问题', link: 'chip/reg_bug_last_index.md' },
+    { text: '文件分片和计算哈希', link: 'chip/file_chunk_hash.md' },
+    { text: '深度克隆/深拷贝', link: 'chip/deep_clone.md' },
+    { text: '生成随机图片', link: 'chip/rand_img.md' },
+    { text: 'CSS 下划线动画', link: 'chip/css_dline_anim.md' },
+    { text: 'JS 中的引用传递', link: 'chip/pass_params' },
+    { text: '动态执行 JS', link: 'chip/active_js' },
     {
         text: '前端基础',
         collapsed: false,
@@ -65,14 +67,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '小游戏',
         collapsed: false,
         items: [
-            {
-                text: 'Vue Challenges',
-                collapsed: false,
-                items: [
-                    { text: '关于 Vue Challenges', link: 'vue_challenges/' },
-                    { text: '生命周期钩子', link: 'vue_challenges/lifehook' },
-                ]
-            },
             {
                 text: 'Flexbox Froggy',
                 collapsed: false,
