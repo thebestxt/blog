@@ -11,13 +11,13 @@ let nav: DefaultTheme.NavItem[] = [
   { text: '首页', link: '/' },
   {
     ...childItemGenerate('技术博客', [
-      { text: '前端学习笔记', link: '/frontend/frontend/', activeMatch: '/frontend/' },
+      { text: '技术学习', link: '/frontend/frontend/', activeMatch: '/frontend/' },
       { text: '面试笔记', link: '/meeting/meeting/', activeMatch: '/meeting/' },
       { text: '旧博客归档', link: '/archive/', activeMatch: '/archive/' },
       { text: '文档站', link: '/documents/', activeMatch: '/documents/' },
     ])
   },
-  { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
+  // { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
   { text: '游戏房', link: '/game/', activeMatch: '/game/' },
   { text: '友情链接', link: '/pages/friends' },
   { text: '作品站', link: '/pages/children'},
