@@ -18,7 +18,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         items: [
             { text: 'Components', 'link': 'components.md' },
             { text: 'Composables', 'link': 'composables.md' },
-            { text: 'Container/Presentational Pattern', 'link': 'container_presentational+pattern.md' },
+            { text: 'Container/Presentational Pattern', 'link': 'container_presentational_pattern.md' },
             { text: 'Data Provider Pattern', 'link': 'data_provider_pattern.md' },
             { text: 'Dynamic Components', 'link': 'dynamic_components.md' },
             { text: 'Provide/Inject', 'link': 'provide_inject.md' },
