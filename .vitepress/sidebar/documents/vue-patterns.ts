@@ -22,7 +22,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: 'Data Provider Pattern', 'link': 'data_provider_pattern.md' },
             { text: 'Dynamic Components', 'link': 'dynamic_components.md' },
             { text: 'Provide/Inject', 'link': 'provide_inject.md' },
-            { text: '<script setup>', 'link': 'script_setup.md' },
+            { text: '&lt;script setup&gt;', 'link': 'script-setup.md' },
             { text: 'State Management', 'link': 'state_management.md' },
         ]
     },
