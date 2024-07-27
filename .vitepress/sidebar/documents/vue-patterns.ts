@@ -30,13 +30,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: 'Rendering Patterns',
         items: [
             { text: 'Render functions', link: 'render-functions.md' },
-            { text: 'Renderless components', link: 'renderless_components.md' },
+            { text: 'Renderless components', link: 'renderless-components.md' },
         ]
     },
     {
         text: 'Performance Patterns',
         items: [
-            { text: 'Async Components', link: 'async_components.md' }
+            { text: 'Async Components', link: 'async-components.md' }
         ]
     }
 ]
