@@ -79,7 +79,7 @@ In the parent `App` component, we can render the modal component and a button th
 
 When we click the `Show Modal` button, the modal is shown on the page.
 
-![](simple-modal.gif)
+![](simple-modal.webp)
 
 From this example, we can see that the modal component is shown only under a specific circumstance — when the user clicks the `Show Modal` button. Despite this, the JavaScript bundle associated with the component **is loaded automatically when the entire webpage is loaded** even before the modal is made visible. This can be seen from our browser’s network logs.
 
