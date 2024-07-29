@@ -2,15 +2,15 @@
     import VuePlayground from './VuePlayground.vue'
 </script>
 
-# Components
+# 组件
 
-Vue components are the building blocks of Vue apps by allowing us to couple markup (HTML), logic (JS), and styles (CSS) within them.
+Vue 的组件是 Vue 应用的构建区块，允许使用标记（HTML）、逻辑（JS）、样式（CSS）来构建组件。
 
-When working within a Vue application, it’s important to understand that almost every element displayed in the UI is oftentimes part of a Vue component. This is because a Vue application is often composed of components nested within components, forming a hierarchical structure.
+在构建 Vue 应用时，很重要的一点是，需要理解每一个 UI 上显示的元素都是 Vue 组件的一部分。因为 Vue 应用通常都是由组件嵌套构成，形成一个分层的结构。
 
-Reusability and maintainability are some of the main reasons why building an application with well-structured components are especially important.
+在构建应用时为何要设计良好的组件结构，可重用性和可维护性是其中很重要的原因。
 
-To get a better understanding of components, we’ll go ahead and create one. The simplest way to create a Vue component in an application that doesn’t contain a build process (e.g. Webpack) is to create a plain JavaScript object that contains Vue specific options.
+为了能更好地理解组件，我们直接创建一个。最简单的创建一个组件的方法就是不使用构建工具（例如 Webpack），在 JavaScript 中创建一个包含 Vue 特定选项的对象。
 
 ```vue
 export default {
@@ -19,13 +19,19 @@ export default {
 };
 ```
 
-The component has a `props` property defined, which accepts a single prop named `name`. Props are a way to pass data into a component from its parent component.
+这个组件定义了一个 `props` 属性，接收一个单独的参数 `name`。参数用于父组件向子组件传值。
 
-The `template` property defines the HTML template for the component. In this case, it contains an `<h1>` heading tag that displays the text `"Hello, my name is"` followed by the value of the `name` prop, which is rendered using Vue’s double curly braces syntax `{{ }}`.
+`template` 属性定义了组件的 HTML 模板。在这个例子中，模板中包含了一个 `<h1>` 标签，用于显示一条信息 `"Hello, my name is"`，并在后面连接 `name` 的参数值，使用 Vue 的双花括号语法
+
+```vue
+{{ }}
+```
+
+来渲染到页面上。
 
 ![alt text](image-1.png)
 
-Aside from defining components as plain JavaScript objects, the most common way of creating components in Vue are with single-file components (SFCs). Single-file components are components that allow us to define the HTML, CSS, and JS of a component all within a special `.vue` file, as shown below:
+除了像上面那样，使用普通的 JavaScript 对象来定义组件之外，更常见的方法是使用单文件组件（SFC）。单文件组件是一个特殊的 `.vue` 文件，其中包含了一个组件必要的 HTML、CSS 和 JS，就像下面这样：
 
 ```vue
 <template>
@@ -37,15 +43,16 @@ Aside from defining components as plain JavaScript objects, the most common way 
 </script>
 ```
 
-> Note: Single-file components in Vue are made possible due to build tools like [Vite](https://vitejs.dev/). These tools help compile `.vue` components to plain JavaScript modules that can be understood in browsers.
+> 提示：Vue 中的单文件组件得益于一些类似于 [Vite](https://vitejs.dev/) 的构建工具。 这些工具将 `.vue` 组件编译为原始的 JavaScript 模块，进而被浏览器解析。
 
-## Components = building blocks
+## 组件：构建的基本区块
 
-We’ll go through a simple exercise to illustrate how components can be split into smaller components. Consider the following fictional `Tweet` component:
+我们将通过一个简单的例子来阐述组件如何可以分割为更小的组件。观察下面的 `Tweet` 组件：
 
 ![alt text](image-2.png)
 
-The above component can be implemented with something as follows:
+
+上面的组件使用 Vue 实现出来就像下面的代码这样：
 
 ```vue
 <template>
@@ -69,15 +76,19 @@ The above component can be implemented with something as follows:
 
 ```
 
-One can look at the above component and consider it difficult to manipulate because of how clustered it is, and reusing individual parts of it may also prove difficult. To make things more composable, we can extract a few components from this one component.
+观察上面的组件，你会发现它很难用。因为它的内部太耦合了，而且各个部分没办法重用。为了让组件更容易复用，我们可以将它提取为更小的组件。
 
 ![alt text](image-3.png)
 
-We can have the main `Tweet` component be the parent to the `TweetUser` and `TweetDetails` components. `TweetUser` will display the user’s information and be a parent to a `TweetAvatar` component that displays the user’s avatar. `TweetDetails` will simply display additional information in the tweet such as the tweet text and the date of submission. The component tree will look like the following:
+`Tweet` 作为父组件，包含了 `TweetUser` 和 `TweetDetails` 两个组件。`TweetUser` 展示用户信息，并包含了一个展示用户头像的 `TweetAvatar` 组件。`TweetDetails` 用于展示 tweet 的额外信息，例如 tweet 文本和发布日期。这时组件结构看上去就像：
+
+::: info 译注
+tweet 貌似是作者虚构的一个类似微博的东西。
+:::
 
 ![alt text](image-4.png)
 
-We can first create the child `TweetAvatar` component to contain the avatar image element.
+我们首先创建子组件 `TweetAvatar`，包含头像图片元素。
 
 ```vue
 <template>
@@ -90,7 +101,7 @@ We can first create the child `TweetAvatar` component to contain the avatar imag
 
 ```
 
-We can then create the `TweetUser` component that renders the `TweetAvatar` component and relevant user information.
+然后创建 `TweetUser` 组件，包含 `TweetAvatar` 组件和其他相关的用户信息。
 
 ```vue
 <template>
@@ -104,7 +115,8 @@ We can then create the `TweetUser` component that renders the `TweetAvatar` comp
   import { TweetAvatar } from "./TweetAvatar.vue";
 </script>
 ```
-We can create the `TweetDetails` component to render the remaining information in the tweet.
+
+接下来我们创建 `TweetDetails` 组件，渲染其它的 tweet 中的信息。
 
 ```vue
 <template>
@@ -121,8 +133,7 @@ We can create the `TweetDetails` component to render the remaining information i
 
 ```
 
-
-Finally, we can use these newly created child components to simplify the template of the parent `Tweet` component.
+最后，我们可以使用这些新创建的子组件，来简化父组件 `Tweet` 的模板结构。
 
 ```vue
 <template>
@@ -138,13 +149,13 @@ Finally, we can use these newly created child components to simplify the templat
 </script>
 ```
 
-Extracting components seems like a tedious job, but having reusable components makes things easier when coding for larger apps. A good criterion to consider when simplifying components is this — if a part of your UI is used several times (`Button`, `Panel`, `Avatar`), or is complex enough on its own (`App`, `FeedStory`, `Comment`), it is a good candidate to be extracted into a separate component.
+提取简化组件结构看上去是很繁琐的工作，但是提取可复用的组件让大型的应用的编码工作变得更简单。提取组件时要考虑的一个重要的标准是，如果 UI 的某个部分被多次使用（按钮 `Button`、面板 `Panel`、 头像 `Avatar`），或者是某个组件本身就足够复杂（应用 `App`、信息流 `FeedStory`、评论 `Comment`），那么此时很适合将其提取到单独的组件中。
 
-## Reactive state
+## 响应式状态
 
-Reactive state is a fundamental concept in Vue components that enables dynamic and responsive user interfaces. It allows components to **update and reflect changes in their data automatically**.
+响应式状态是 Vue 组件中的一个重要概念，可以实现动态的、响应式的用户界面。组件所渲染的用户界面会**根据响应式状态的数据变化更新而自动更新**。
 
-In Vue, we can define reactive data properties with the `ref()` function (for standalone primitive values) and the `reactive()` function (for objects). Let’s consider a simple example of a counter component:
+在 Vue 中，我们可以使用 `ref` 函数（对于原始类型）和 `reactive()` 函数（对于引用类型）来定义响应式数据。我们来看一个计数器组件：
 
 ```vue
 <template>
@@ -170,28 +181,28 @@ In Vue, we can define reactive data properties with the `ref()` function (for st
 </script>
 ```
 
-In the above example, we define a reactive property `count` and initialize it with a value of 0. The template then uses double curly braces `{{ }}` to display the current value of count.
+在上面的例子中，我们定义了一个响应式属性 `count`，并设置初始值 `0`。模板部分使用双花括号语法显示 `count` 当前的值。
 
-The template also includes two buttons: `"Increment"` and `"Decrement"`, which are bound to the corresponding `increment()` and `decrement()` methods using the `@click` directive. Inside these methods, we access and modify the value of the reactive `count` property. **Vue detects the changes and automatically updates the component’s rendering to reflect the new value.**
+组件的模板还包含两个按钮：`Increment` 和 `Decrement`，并通过 `@click` 指令分别绑定到 `increment()` 和 `decrement()` 方法上。在这些方法中，我们修改了响应式属性 `count` 的值。**Vue 检测到了变化，并使用新的值自动更新了组件的渲染**。
 
 ![alt text](components-reactivity.gif)
 
-
-Reactive state in Vue components provides a seamless way to manage and track data changes, making it easier to build interactive and dynamic user interfaces.
+Vue 组件中的响应式状态，对跟踪和管理数据的变化提供了一个无缝的方法，从而让构建可交互的动态的用户界面变得更加容易。
 
 <VuePlayground src="https://play.vuejs.org/#eNp9kU1TwjAQhv9KJicYPuqoJyyMihzwoI56zKWkCwTSpJMPZKbT/+4mQKkzwm277/Om7+5W9KkshzsPdERTB0UpMwcTpghJc7EjXGbWjhnNodDEZQtGo4bq+nYy1V45MCNSVYSHmtR1mqBwRBbeOa3II5eCb/ERobiBApTDV+anOk0O2CVTDmfTy6n+Y0oTTIpVmrTy46flRpSOWHC+xI4oSm0cqYiBJanJ0uiCMIqTM/oQeK6Vdcc5xgHq3HRbQhMexU6XjCekCj+P/HCXSQ+9HuJ1y9JEv2gZDI6WNDmkndA+dRbtS7EabqxWeJZoYpTrohQSzHvpBD7PKO79sDNGMyn1z2vsOeOhf+rzNfDtP/2N3Yceox8GLJgd7qDRXGZWgNsO8uzrDfZYN2Khcy+RviJ+gtXSh4wH7NmrHGO3uJh2Hs8h1OrbzvYOlD0NFYIGso58vND0yujnuHfD++jDjdL6F0qv8uU="></VuePlayground>
 
-## Conclusion
-This article aims to be a simple introduction to the concept of components. In the other articles and guides, we’ll be taking a deeper dive into understanding common and important patterns when working with Vue and Vue components. This includes but is not limited to:
+## 总结
 
-+ [Using the `<script setup>` syntax](./script_setup.md)
-+ [Creating composables to reuse stateful logic](./composables.md)
-+ [Passing data down multiple components with provide/inject](./provide-inject.md)
-+ [Understanding application-wide state management](./state_management.md)
-+ [Using dynamic components to dynamically switch between components](./dynamic_components.md)
-+ [Rendering component templates with JSX](./render_functions.md)
-+ and a lot more.
+本文主要简单介绍了组件的概念。在其它文章和指南中，我们将深入了解 Vue 和 Vue 组件的常见并且至关重要的设计模式，这其中包括但不限于：
 
-## Helpful Resources
-+ [Components Basics | Vue Documentation](https://vuejs.org/guide/essentials/component-basics.html#components-basics)
-+ [Reactivity Fundamentals | Vue Documentation](https://vuejs.org/guide/essentials/reactivity-fundamentals.html)
++ [使用 `<script setup>` 语法](./script-setup.md)
++ [使用组合式函数来复用状态逻辑](./composables.md)
++ [使用 provide/inject 传递数据进入多层组件](./provide-inject.md)
++ [了解应用范围内的状态管理](./state-management.md)
++ [使用动态组件，动态地在组件间切换](./dynamic-components.md)
++ [使用 JSX 渲染组件模板](./render-functions.md)
++ 以及更多
+
+## 扩展阅读
++ [组件基础 | Vue 文档](https://cn.vuejs.org/guide/essentials/component-basics.html)
++ [响应式基础 | Vue 文档](https://cn.vuejs.org/guide/essentials/reactivity-fundamentals.html)
