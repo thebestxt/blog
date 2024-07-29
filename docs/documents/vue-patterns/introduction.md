@@ -1,16 +1,16 @@
-# Introduction
+# 简介
 
 ![alt text](image.png)
 
-[Vue](https://vuejs.org/) is a popular progressive JavaScript framework used for building user interfaces. Unlike other monolithic frameworks, Vue is designed to be incrementally adoptable. This means it’s as easy to start with as jQuery, but it also has the potential to power sophisticated applications when used in combination with modern tooling and supporting libraries.
+[Vue](https://vuejs.org/) 是一个非常流行的渐进式 JavaScript 框架，用于构建用户界面。与其它的框架不同，Vue 的设计中就体现了可以逐步渐进式使用的特点。这意味着它像 jQuery 一样容易上手，但与现代工具和一些支持库结合时，它也可以用于构建复杂的应用程序。
 
-Understanding and leveraging Vue patterns can greatly help in writing clean, efficient, and maintainable code. In this site, we’ll go go through popular Vue specific patterns and behaviours which cover concepts like:
+理解并加以利用 Vue 设计模式可以很好地帮助你写出简洁、高效、可维护的代码。在本文档中，我们将介绍广为流传的 Vue 独有的设计模式以及行为，其中主要包含以下概念：
 
-+ [Composables](./composables.md)
++ [组合式函数](./composables.md)
 + [Script Setup](./script_setup.md)
-+ [State Management](./state_management.md)
-+ [Provide/Inject](./provide_inject.md)
-+ [Dynamic Components](./dynamic_omponents.md)
-+ and more…
++ [状态管理](./state_management.md)
++ [依赖注入 Provide/Inject](./provide_inject.md)
++ [动态组件](./dynamic_omponents.md)
++ 以及更多...
 
-Whether you’re new to Vue or looking to better understand some useful patterns, we’ve hopefully got you covered! With that said, let’s dive into the Vue-tiful world of Vue patterns.
+无论你是 Vue 的新手，或者是想要更好地理解一些有用的设计模式，我们都希望你能在这里获得帮助。接下来让我们一起进入 Vue 的世界，深入了解 Vue 设计模式吧。

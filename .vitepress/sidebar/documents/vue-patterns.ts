@@ -10,20 +10,20 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about',
     },
     {
-        text: '介绍',
+        text: '简介',
         link: 'introduction.md',
     },
     {
-        text: 'Design Patterns',
+        text: '设计模式',
         items: [
-            { text: 'Components', 'link': 'components.md' },
-            { text: 'Composables', 'link': 'composables.md' },
-            { text: 'Container/Presentational Pattern', 'link': 'container_presentational_pattern.md' },
-            { text: 'Data Provider Pattern', 'link': 'data_provider_pattern.md' },
+            { text: '组件', 'link': 'components.md' },
+            { text: '组合式函数', 'link': 'composables.md' },
+            { text: 'Container/Presentational Pattern', 'link': 'container-presentational-pattern.md' },
+            { text: 'Data Provider Pattern', 'link': 'data-provider-pattern.md' },
             { text: 'Dynamic Components', 'link': 'dynamic_components.md' },
-            { text: 'Provide/Inject', 'link': 'provide_inject.md' },
+            { text: 'Provide/Inject', 'link': 'provide-inject.md' },
             { text: '&lt;script setup&gt;', 'link': 'script-setup.md' },
-            { text: 'State Management', 'link': 'state_management.md' },
+            { text: 'State Management', 'link': 'state-management.md' },
         ]
     },
     {
