@@ -61,13 +61,11 @@ Dan 提供的这种组件分类方式提供了一种更清晰并可扩展的方�
 
 容器组件的主要作用是向展示组件 **传递** 它们所需的 **数据**。容器组件不会渲染任何组件，除了那些需要当前容器组件中的数据的展示组件。因为容器组件不渲染任何视图，所以它们通常也不会包含任何的样式。
 
-在我们的例子中，我们想要向 `DogImages` 这个展示组件传递狗狗图片。
+在我们的例子中，我们想要向 `DogImages` 这个展示组件传递狗狗图片。在开始之前，我们需要从一个外部接口中获取图片数据。我们需要先创建一个 **容器组件** 来获取数据，然后将数据传递到展示组件 `DogImages` 中，让展示组件将它们显示在屏幕上。我们要创建的这个容器组件叫作 `DogImagesContainer`。
 
-In our example, we want to pass dog images to the `DogsImages` presentational component. Before being able to do so, we need to fetch the images from an external API. We need to create a **container component** that fetches this data, and passes this data to the presentational component `DogImages` to display it on the screen. We’ll call this container component `DogImagesContainer`.
+:::code-group
 
-```vue
-<!-- DogImagesContainer.vue -->
-
+```vue [DogImagesContainer.vue]
 <template>
   <DogImages :dogs="dogs" />
 </template>
@@ -87,22 +85,23 @@ In our example, we want to pass dog images to the `DogsImages` presentational co
   });
 </script>
 ```
+:::
 
-Combining these two components together makes it possible to separate handling application logic from the view.
+比较这两个组件，可以发现我们将程序的逻辑和视图分开处理了。
 
 <video width="100%" src="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056519/patterns.dev/jspat-45_budnfb.mp4" autoplay="" controls="" playsinline="" loop="" poster="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056519/patterns.dev/jspat-45_budnfb.jpg"><source src="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056519/patterns.dev/jspat-45_budnfb.mp4" type="video/mp4"></video>
 
-This in a nutshell is the container/presentational pattern. When integrating with state management solutions like [Pinia](https://pinia.vuejs.org/), the container components can be leveraged to interact directly with the store, fetching or mutating the state as needed. This allows the presentational components to remain pure and unaware of the broader application logic, focusing only on rendering the UI based on the props they receive.
+简而言之，这就是所谓的容器/展示模式。当应用中集成了类似 [Pinia](https://pinia.vuejs.org/zh/) 等状态管理工具时，这时可以让容器组件直接和状态进行交互，根据具体需求获取或更改状态。这也让展示组件的功能更加纯粹，它不需要知晓更多的应用逻辑，只需要专注于基于它们所得到的属性来渲染界面即可。
 
 <VuePlayground src="https://codesandbox.io/embed/container-presentational-1-p7xssh"></VuePlayground>
 
-## omposables
+## 组合式
 
-> Do read the [Composables](./composables) guide for a deep-dive into understanding composables.
+> 「确保阅读过了[组合式](./composables.md)，这样才能接下来深入了解组合式。」
 
-In many cases, the container/presentational pattern can be replaced with composables. The introduction of composables made it easy for developers to add statefulness **without needing a container component to provide that state**.
+大多情况下，容器/展示模式都可以被组合式替代。组合式的出现，让开发者开发展示组件变得十分简单，当使用组合式的时候， **不需要** 容器组件为其组件提供状态。
 
-Instead of having the data fetching logic in the `DogImagesContainer` component, we can create a composable that fetches the images, and returns the array of dogs.
+不需要在 `DogImagesContainer` 中编写获取数据的逻辑，取而代之的是，我们可以创建一个组合式组件来获取数据，然后返回狗狗照片的数组。
 
 ```javascript
 import { ref, onMounted } from "vue";
@@ -122,7 +121,7 @@ export default function useDogImages() {
 }
 ```
 
-By using this hook, we no longer need the wrapping `DogImagesContainer` container component to fetch the data and send this to the presentational `DogImages` component. Instead, we can use this hook directly in our presentational `DogImages` component!
+我们通常会将这种组合式函数称作「钩子 hook」。通过使用这个 hook，我们再也不需要使用 `DogImagesContainer` 这个容器组件来获取数据，再将数据发送给展示组件 `DogImages` 了。取而代之的是，我们可以直接在展示组件 `DogImages` 中使用这个 hook！
 
 ```vue
 <template>
@@ -137,15 +136,15 @@ By using this hook, we no longer need the wrapping `DogImagesContainer` containe
 </script>
 ```
 
-By using the `useDogImages()` hook, we still separated the application logic from the view. We’re simply using the returned data from the `useDogImages` hook, without modifying that data within the `DogImages` component.
+通过使用 `useDogImages()` hook，我们仍然需要从视图中分离应用逻辑。我们只需要使用 `useDogImages` hook 的返回值，不需要在 `DogImages` 组件中修改数据。
 
 <video width="100%" src="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056518/patterns.dev/jspat-46_evhhpd.mp4" autoplay="" controls="" playsinline="" loop="" poster="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056518/patterns.dev/jspat-46_evhhpd.jpg"><source src="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056518/patterns.dev/jspat-46_evhhpd.mp4" type="video/mp4"></video>
 
-With all the changes we’ve made, our app can be seen as below.
+通过一番修改，我们的应用看上去像之前那样一样了。
 
 <VuePlayground src="https://codesandbox.io/embed/container-presentational-2-7sllj7"></VuePlayground>
 
-Composables make it easy to separate logic and view in a component, just like the Container/Presentational pattern. It saves us the extra layer that was necessary to wrap the presentational component within the container component.
+组合式让逻辑和视图分离这件事变得十分简单，就像容器/展示模式一样。组合式为我们节省了额外的一层程序逻辑。
 
-## Helpful Resources
-[Vue Composables | Patterns.dev](./composables)
+## 扩展阅读
+[Vue 组合式 | Patterns.dev](./composables.md)
