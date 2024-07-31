@@ -2,23 +2,27 @@
     import VuePlayground from './VuePlayground.vue'
 </script>
 
-# Data Provider Pattern
+# 数据提供者模式
 
-In a previous [article](./renderless-components), we’ve come to learn how renderless components help separate the logic of a component from its presentation. This becomes useful when we need to create reusable logic that can be applied to different UI implementations.
+在之前的 [文章](./renderless-components.md) 中，我们学习了无渲染组件是如何帮助分离逻辑和表现的。这在我们创建在不同 UI 中复用的程序逻辑时十分有用。
 
-Renderless components also allow us to leverage another helpful pattern known as the **data provider pattern**.
+无渲染组件同样允许我们使用另一种有用的模式，叫做 **数据提供者模式**。
 
-## Data Provider Pattern
+## 数据提供者模式
 
-The data provider pattern is a design pattern that complements the renderless component pattern in Vue by focusing on providing data and state management capabilities to components without being concerned about how the data is rendered or displayed.
+数据提供者模式是一种设计模式，它为 Vue 中的无渲染模式提供了补充，它专注于为组件提供数据和状态管理，而不关心数据如何渲染或是展示。
 
-In the data provider pattern, a data provider component encapsulates the logic for fetching, managing, and exposing data to its child components. The child components can then consume this data and use it in their own rendering or behavior.
+在数据提供者模式中，一个数据提供者组件为它的子组件封装了数据的获取、管理、暴露的逻辑。子组件可以在它们自己的渲染或具体行为中使用这份数据。
 
 ![alt text](image-9.png)
 
-This pattern promotes separation of concerns, as the data provider component takes care of data-related tasks, while the child components can focus on presentation and interaction.
+这种模式促进了关注点分离，因为数据提供者组件负责数据相关的任务，子组件则专注于表现和交互。
 
-Let’s illustrate the data provider pattern with an example. Consider a simple application that displays the setup of a funny joke followed by its punchline. To help us show different jokes randomly, we’ll use the free public API endpoint [https://official-joke-api.appspot.com/random_joke](https://official-joke-api.appspot.com/random_joke) that returns a random joke in JSON format.
+我们用一个例子来简述数据提供者模式。一起思考一个简单的程序，它先显示一个笑话的铺垫，然后显示这则笑话的笑点。要随机显示不同的笑话，我们可以使用免费的公共 API [https://official-joke-api.appspot.com/random_joke](https://official-joke-api.appspot.com/random_joke)，它以 JSON 格式返回一个随机笑话。
+
+::: info 译注
+他们的笑话有一个 setup 和一个 punchline，可以简单理解为类似歇后语。前半句让人摸不着头脑，后半句让人恍然大悟会心一笑。
+:::
 
 ```json
 # https://official-joke-api.appspot.com/random_joke
@@ -31,7 +35,7 @@ Let’s illustrate the data provider pattern with an example. Consider a simple 
 }
 ```
 
-We’ll first create a data provider component called `DataProvider` that will hold the responsibility of fetching the joke from the API. In the `<script>` section of the component, we’ll import the `ref()` and `reactive()` functions from the Vue library, assign the endpoint URL value to a constant, and set up `data` and `loading` reactive properties to capture the data and loading status of our API request.
+我们先创建一个数据提供者组件，叫作 `DataProvider`，它负责从接口中获取笑话数据。在组件的 `<script>` 部分，我们要从 Vue 的库中导入 `ref()` 和 `reactive()`，将接口地址赋值给一个常量，然后设置 `data` 和 `loading` 两个响应式变量来接收接口获取到的数据和正在请求的加载状态。
 
 ```vue
 <script setup>
@@ -47,19 +51,19 @@ We’ll first create a data provider component called `DataProvider` that will h
 </script>
 ```
 
-We’ll then create an asynchronous function called `fetchJoke()` responsible for fetching a joke from the specified API endpoint. The function will:
+我们随后创建一个异步函数 `fetchJoke()`，负责从接口中获取笑话数据。
 
-+ Start by setting the `loading` reactive value to true, indicating that the joke is being fetched.
++ 设置响应式变量 `loading` 为 `true`，表示笑话已经在获取了。
 
-+ Use the native browser `fetch()` function to send a GET request to the API endpoint.
++ 使用浏览器原生方法 `fetch()` 向接口发送一个 GET 请求。
 
-+ Convert the response from the API to JSON format using the `response.json()` method.
++ 使用 `response.json()` 方法，将接口请求的结果转换为 JSON 格式。
 
-+ Extract the `setup` and `punchline` values from the obtained request data and assign them to the respective properties in the `data` object.
++ 从请求结果中获取笑话的铺垫和笑点，并赋值给 `data` 中的响应式状态。
 
-+ Finally, set the `loading` value back to `false`, indicating that the joke has been fetched.
-+ 
-With these changes, our `fetchJoke()` function will look like the following:
++ 最后，将 `loading` 设置回 `false`，表示笑话获取完毕。
+
+经过这番修改，我们的 `fetchJock()` 函数应该看上去像下面这样：
 
 ```vue
 <script setup>
