@@ -2,7 +2,7 @@
     import VuePlayground from './VuePlayground.vue'
 </script>
 
-# 组合式函数
+# 组合式
 
 ## 选项式 API
 
