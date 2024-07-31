@@ -2,45 +2,46 @@
     import VuePlayground from './VuePlayground.vue'
 </script>
 
-# Container/Presentational Pattern
+# 容器/展示模式
 
-In 2015, Dan Abramov wrote an article titled [“Presentational and Container Components”](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) that changed the way many developers thought about component architecture in React. He introduced a pattern that separated components into two categories:
+2015 年，Dan Abramov 写了一篇标题为 [展示和容器组件](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) 的文章，改变了很多开发者在 React 中组件架构的思考方式。他引入了一种新的模式，这种模式将组件分为了两类：
 
-1. **Presentational Components (or Dumb Components):** These are concerned with how things look. They don’t specify how the data is loaded or mutated but rather receive data and callbacks exclusively via props.
+1. **展示组件（或哑组件、无状态组件）：**这类组件只关注元素如何展示。它们不关心数据如何加载如何变化，只通过 props 接收数据和回调方法。
 
-2. **Container Components (or Smart Components):** These are concerned with how things work. They provide the data and behavior to presentational or other container components.
+2. **容器组件（或智能组件）：**它们关心一切如何运作。它们向展示组件或其它的容器组件提供数据和具体的行为。
 
-While this pattern was mainly associated with React, its fundamental principle was adopted and adapted in various forms across other libraries and frameworks.
+虽然这种模式主要用在 React 上，但这其中的基本原理很快被其它库或框架以各种形式采用。
 
-Dan’s distinction offered a clearer and more scalable way to structure JavaScript applications. By clearly defining the responsibilities of different types of components, developers could ensure better reusability of the UI components (presentational) and logic (containers). The idea was that if we were to change how something looked (like a button’s design), we could do so without touching the logic of the app. Conversely, if we needed to change how data flowed or was processed, the presentational components would remain untouched, ensuring that the UI remained consistent.
+Dan 提供的这种组件分类方式提供了一种更清晰并可扩展的方式来构建 JavaScript 应用。通过明确定义不同类型的组件的职责，开发者可以确保展示组件和容器组件各司其职，具有更好的可复用性。如果我们需要改变某些组件的外观（例如按钮的外观），我们可以在不触及应用程序逻辑的情况下达成修改的目的。相反地，如果我们需要改变数据流向或是具体的处理逻辑，我们也可以保持展示组件中的逻辑不变，从而确保 UI 保持一致。
 
-However, with the emergence of [hooks](https://react.dev/learn/reusing-logic-with-custom-hooks) in React and the [Composition API](https://vuejs.org/guide/extras/composition-api-faq.html) in Vue 3, the clear boundary between presentational and container components began to blur. Hooks and the Composition API began allowing developers to encapsulate and reuse state and logic without necessarily being confined to a class-based container component or the Options API. As a result, the container/presentational pattern isn’t as rigidly adhered to as it once was. With that being said, we’ll spend some time in this article discussing the pattern since it can still be helpful at certain times.
+
+然而，随着 React 中的 [hooks](https://react.dev/learn/reusing-logic-with-custom-hooks) 和 Vue 3 中 [组合式 API](https://cn.vuejs.org/guide/extras/composition-api-faq.html) 的出现，展示组件和容器组件的界限变得越来越模糊。 Hooks 和组合式 API 开始允许开发者封装和复用状态和逻辑，而不必局限于基于类的组件或者是选项式 API。因此容器/展示模式不需要再像以前那样严格遵守了。话虽如此，我们仍然需要在本文中花一些时间来讨论一下这个模式，因为它在某些时候仍然很有用。
 
 <hr/>
 
-Let’s say we want to create an application that fetches 6 dog images, and renders these images on the screen.
+我们接下来要创建一个应用程序，获取 6 张狗狗图片，并将图片渲染到屏幕上。
 
 ![alt text](image-8.png)
 
-To follow the container/presentational pattern, we want to enforce the separation of concerns by separating this process into two parts:
+为了遵循容器/展示模式，我们希望通过将这个过程分为两部分，以此达成关注点分离：
 
-1. **Presentational Components:** Components that care about **how** data is shown to the user. In this example, that’s the rendering of the list of dog images.
+1. **展示组件：**它关注数据是**如何**展示给用户的。在这个例子中，就是狗图片的渲染。
 
-2. **Container Components:** Components that care about **what** data is shown to the user. In this example, that’s fetching the dog images.
+2. **容器组件：**它关注展示给用户**什么**数据。在这个例子中，就是狗图片的获取。
 
 <video width="100%" src="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056518/patterns.dev/jspat-40_af2vga.mp4" autoplay="" controls="" playsinline="" loop="" poster="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056518/patterns.dev/jspat-40_af2vga.jpg"><source src="https://res.cloudinary.com/ddxwdqwkr/video/upload/f_auto/v1609056518/patterns.dev/jspat-40_af2vga.mp4" type="video/mp4"></video>
 
-Fetching the dog images deals with `application logic`, whereas displaying the images only deals with the `view`.
+使用 `应用程序逻辑` 获取狗狗图片，然而显示图片仅仅是用 `视图` 来处理。
 
-## Presentational Component
+## 展示组件
 
-A presentational component receives its data through `props`. Its primary function is to simply `display the data it receives` the way we want them to, including styles, without modifying that data.
+展示组件通过 `props` 获取到数据。它的主要功能就是按照我们期望的方式，简单地 `显示它得到的数据`，包括使用什么样的样式来显示，但不需要对数据进行修改。
 
-Let’s take a look at the example that displays the dog images. When rendering the dog images, we simply want to map over each dog image that was fetched from the API and render those images. To do so, we can create a `DogImages` component that receives the data through props and renders the data it receives.
+我们看一下这个现实狗狗图片的例子。当渲染狗狗图片时，我们仅需要将从接口中获取到的狗狗图片映射在组件上，并渲染它们。为此，我们可以创建一个 `DogImages` 组件，它通过 props 接收数据，并为用户呈现接收到的数据。
 
-```vue
-<!-- DogImages.vue -->
+:::code-group
 
+```vue [DogImages.vue]
 <template>
   <img v-for="(dog, index) in dogs" :src="dog" :key="index" alt="Dog" />
 </template>
@@ -50,14 +51,17 @@ Let’s take a look at the example that displays the dog images. When rendering 
   const { dogs } = defineProps(["dogs"]);
 </script>
 ```
+:::
 
-The `DogImages` component can be regarded to be a presentational component. Presentational components are usually stateless: they do not contain their own component state, unless they need a state for UI purposes. The data they receive is not altered by the presentational components themselves.
+`DogImages` 组件被视为一个展示组件。展示组件通常是无状态的，它们不具备自己的组件状态，除非它们的 UI 需要一个状态来保存与 UI 相关的数据。它们接收到的数据并不会被它们修改。
 
-Presentational components receive their data from **container components**.
+展示组件从 **容器组件** 中收到它们的数据。
 
-## Container Components
+## 容器组件
 
-The primary function of container components is to **pass data** to presentational components, which they contain. Container components themselves usually don’t render any other components besides the presentational components that care about their data. Since they don’t render anything themselves, they usually do not contain any styling either.
+容器组件的主要作用是向展示组件 **传递** 它们所需的 **数据**。容器组件不会渲染任何组件，除了那些需要当前容器组件中的数据的展示组件。因为容器组件不渲染任何视图，所以它们通常也不会包含任何的样式。
+
+在我们的例子中，我们想要向 `DogImages` 这个展示组件传递狗狗图片。
 
 In our example, we want to pass dog images to the `DogsImages` presentational component. Before being able to do so, we need to fetch the images from an external API. We need to create a **container component** that fetches this data, and passes this data to the presentational component `DogImages` to display it on the screen. We’ll call this container component `DogImagesContainer`.
 
