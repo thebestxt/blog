@@ -18,7 +18,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         items: [
             { text: '组件', 'link': 'components.md' },
             { text: '组合式函数', 'link': 'composables.md' },
-            { text: 'Container/Presentational Pattern', 'link': 'container-presentational-pattern.md' },
+            { text: '容器/展示模式', 'link': 'container-presentational-pattern.md' },
             { text: 'Data Provider Pattern', 'link': 'data-provider-pattern.md' },
             { text: 'Dynamic Components', 'link': 'dynamic_components.md' },
             { text: 'Provide/Inject', 'link': 'provide-inject.md' },
