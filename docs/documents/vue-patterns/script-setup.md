@@ -1,50 +1,49 @@
 # &lt;script setup&gt;
 
-Before we delve into the `<script setup>` syntax and what it is, let’s quickly recap two concepts — **single-file** components and the `Composition API`.
+在深入研究 `<script setup>` 语法及其含义之前，我们先快速回顾一下两个概念—— **单文件** 组件和组合式 API。
 
-In Vue, SFCs help couple logic by giving us the ability to define HTML/CSS and JS of a component all within a single `.vue` file. A single-file component consists of three parts:
+在 Vue 中，单文件组件允许我们在一个单独的 `.vue` 文件中定义组件的 HTML CSS 和 JS，从而帮助我们组织程序的逻辑。单文件组件由三个部分组成：
 
 ```vue
 <template>
-  <!-- HTML template goes here -->
+  <!-- HTML 模板写在这 -->
 </template>
 
 <script>
-  // JavaScript logic goes here
+  // JavaScript 逻辑写在这
 </script>
 
 <style>
-  /* CSS styles go here */
+  /* CSS 样式写在这 */
 </style>
 
 ```
 
-`<template>` contains the component’s markup in plain HTML, `<script>` exports the component object constructor that consists of all the JS logic within that component, and `<style>` contains all the component styles.
+`<template>` 包含组件的原始 HTML，`<script>` 导出了一个包含该组件全部 JS 逻辑的对象的构造函数，`<style>` 包含组件全部的样式。
 
-The Composition API provides standalone functions representing Vue’s core capabilities. These functions are primarily used within a single `setup()` option which serves as the entry point for utilizing the Composition API.
+组合式 API 提供了一系列代表了 Vue 的核心功能的独立函数，这些函数主要在 `setup()` 中使用。`setup()` 是组合式 API 的入口点。
 
 ```vue
-
-<!-- Template -->
+<!-- 模板 略 -->
 <script>
   export default {
     name: "MyComponent",
     setup() {
-      // the setup function
+      // setup 函数
     },
   };
 </script>
 
-<!-- Styles -->
+<!-- 样式 略 -->
 ```
 
-> Be sure to read the [Composables](composables.md) guide for a deeper-dive into the advantages the Composition API provides over the traditional Options API syntax.
+> 确保已经阅读过 [组合式](./composables.md) ，以深入了解组合式 API 对于传统的选项式 API 所具有的优势。
 
 ## `<script setup>`
 
-`<script setup>` is compile-time syntactic sugar that allows for a more concise and efficient syntax in defining Vue options with the Composition API. According to the Vue documentation, it is the recommended syntax if [one is using both SFCs and the Composition API](https://vuejs.org/api/sfc-script-setup.html).
+`<script setup>` 是 Vue 的编译时语法糖，允许使用一种简洁高效的方式通过组合式 API 来定义 Vue 实例。根据 Vue 的官方文档，如果[同时使用单文件组件和组合式 API](https://cn.vuejs.org/api/sfc-script-setup.html)，这是最推荐的语法。
 
-By utilizing the `<script setup>` block, we can condense our component logic into a single block, eliminating the need for an explicit `setup()` function. To use the `<script setup>` syntax, we simply need to introduce the `setup` attribute to the `<script />` block.
+通过 `<script setup>`，我们可以把我们的组件逻辑压缩到一个单独的代码块中，无需显式调用 `setup()` 函数。要使用 `<script setup>`，我们只需要向 `<script>` 标签中添加 `setup` 属性。
 
 ```vue
 <script setup>
@@ -52,11 +51,11 @@ By utilizing the `<script setup>` block, we can condense our component logic int
 </script>
 ```
 
-Let’s explore some of the main differences in syntax the `<script setup>` provides.
+我们来看一下 `<script setup>` 语法的主要特点。
 
-## No return statement
+### 无返回值
 
-With the `<script setup>` syntax, we no longer need to define a `return` statement at the end of our block. Bindings declared at the top level (functions, variables, imports, etc.) are readily accessible and usable in the template.
+在 `<script setup>` 中，我们不需要在 JS 代码的最后提供返回值。在上面声明的值（方法、变量、导入等）都可以在模板中直接使用。
 
 :::code-group
 
@@ -120,13 +119,13 @@ With the `<script setup>` syntax, we no longer need to define a `return` stateme
 
 :::
 
-## No locally registered components
+### 无需显式引入组件
 
-Component imports are automatically recognized and resolved within the `<script setup>` block without the need to explicitly declare the component within a `components` option.
+导入的组件会自动识别和解析，不需要在组件中显式地使用 `components` 选项来声明。
 
 :::code-group
 
-```vue [Before]
+```vue [修改前]
 <template>
   <ButtonComponent />
 </template>
@@ -144,7 +143,7 @@ Component imports are automatically recognized and resolved within the `<script 
   };
 </script>
 ```
-```vue [After]
+```vue [修改后]
 <template>
   <ButtonComponent />
 </template>
@@ -155,13 +154,13 @@ Component imports are automatically recognized and resolved within the `<script 
 ```
 :::
 
-## defineProps()
+### defineProps()
 
-Props can be accessed directly within the `<script setup>` block by using the `defineProps()` function.
+在 `<script setup>` 中，可以直接使用 `defineProps()` 访问 props。
 
 :::code-group
 
-```vue [Before]
+```vue [修改前]
 <template>
   <button>{{ buttonText }}</button>
 </template>
@@ -174,7 +173,7 @@ Props can be accessed directly within the `<script setup>` block by using the `d
   };
 </script>
 ```
-```vue [After]
+```vue [修改后]
 <template>
   <button>{{ buttonText }}</button>
 </template>
@@ -187,7 +186,7 @@ Props can be accessed directly within the `<script setup>` block by using the `d
 ```
 :::
 
-`defineProps()` also allow us to declare the shape of our props with pure TypeScript.
+`defineProps()` 还允许我们使用纯 TypeScript 的形式来定义 props。
 
 ```vue
 <template>
@@ -199,7 +198,7 @@ Props can be accessed directly within the `<script setup>` block by using the `d
 </script>
 ```
 
-To provide default prop values in the type-only declaration we have above, we can use the `withDefaults()` compiler macro to achieve this.
+要在纯 TypeScript 定义的 props 中提供默认值，我们需要使用 `withDefaules()` 宏。
 
 ```vue
 <template>
@@ -213,14 +212,15 @@ To provide default prop values in the type-only declaration we have above, we ca
 </script>
 ```
 
-`defineProps` is available only in `<script setup>` and can be used without having to be imported.
+`defineProps` 只能在 `<script setup>` 中使用，并且不需要导入。
 
-## defineEmits()
-Similar to props, custom events can be emitted directly within the `<script setup>` block by using the `defineEmits()` function in a component.
+### defineEmits()
+
+和 props 类似，可以使用 `<script setup>` 中的 `defineEmits()` 方法定义自定义事件，并可以通过其返回值直接触发事件。
 
 :::code-group
 
-```vue [Before]
+```vue [修改前]
 <template>
   <button @click="closeButton">Button Text</button>
 </template>
@@ -240,7 +240,7 @@ Similar to props, custom events can be emitted directly within the `<script setu
 ```
 
 
-```vue [After]
+```vue [修改后]
 <template>
   <button @click="closeButton">Button Text</button>
 </template>
@@ -252,7 +252,7 @@ Similar to props, custom events can be emitted directly within the `<script setu
 ```
 :::
 
-Like `defineProps`, `defineEmits` is a special keyword available only in `<script setup>` and can also be used without having to be imported. It also allows us to pass in types directly when working within a TypeScript setting.
+`defineProps`, `defineEmits` 是只能在 `<script setup>` 中使用的特殊关键字，而且不需要导入即可使用。当 TypeScript 可用时，还可以直接传入类型。
 
 ```vue
 <template>
@@ -265,15 +265,75 @@ Like `defineProps`, `defineEmits` is a special keyword available only in `<scrip
 </script>
 ```
 
-## `<script setup>` vs. `setup()`
+## `<script setup>` 和 `setup()`
 
-For larger components that have a large number of returned options and many locally registered child components, the `<script setup>` syntax helps remove a lot of boilerplate code which leads to cleaner and more focused component definitions that subsequently helps make the codebase more readable and maintainable.
+对于一些具有大量的返回项和注册了很多子组件的大型组件，`<script setup>` 语法有助于减少大量的样板代码，从而我们可以获得一个更清晰且更集中的组件定义，进而让代码具有更好的可读性，也更易于维护。
 
+:::code-group
+
+```vue [标准组合式 API]
+<template>
+<!-- 模板 -->
+</template>
+<script>
+import { ref, computed, reactive, watch } from 'vue'
+
+import ComponentA from './ComponentA.vue'
+import ComponentB from './ComponentB.vue'
+
+export default {
+  name: 'MyComponent',
+  components: {         // [!code --]
+    ComponentA,         // [!code --]
+    ComponentB          // [!code --]
+  },                    // [!code --]
+  setup() {             // [!code --]
+    const count = ref(0)
+    const doubleCount = computed(() => count.value * 2)
+    const increment = () => {
+      count.value ++
+    }
+    const decrement = () => {
+      count.value --
+    }
+
+    return {          // [!code --]
+      count,          // [!code --]
+      doubleCount,    // [!code --]
+      increment,      // [!code --]
+      decrement       // [!code --]
+    }
+  }
+}
+</script>
+```
+
+```vue [&lt;script setup&gt;]
+<template>
+<!-- 模板 -->
+</template>
+<script setup> // [!code ++]
+import { ref, computed, reactive, watch } from 'vue'
+
+import ComponentA from './ComponentA.vue'
+import ComponentB from './ComponentB.vue'
+
+const count = ref(0)
+const doubleCount = computed(() => count.value * 2)
+const increment = () => {
+  count.value ++
+}
+const decrement = () => {
+  count.value --
+}
+</script>
+```
+:::
 ![alt text](image-14.png)
 
-Outside of reducing boilerplate, the `<script setup>` syntax also provides better runtime performance, better IDE-type inference performance, and the ability to declare the shape of props and emitted events with TypeScript.
+除了减少样板代码之外，`<script setup>` 语法还提供了更好的运行时性能、更好的 IDE 类型推导性能，以及使用 TypeScript 声明 props 和自定义事件的能力。
 
-For a full list of changes that need to be kept in mind when working with the `<script setup>` syntax, refer to the official Vue documentation shared below.
+关于使用 `<script setup>` 都需要哪些更改，请参阅下面的 Vue 官方文档。
 
-## Helpful Resources
-+ [`<script setup>` | Vue Documentation](https://vuejs.org/api/sfc-script-setup.html)
+## 扩展阅读
++ [`<script setup>` | Vue 文档](https://cn.vuejs.org/api/sfc-script-setup.html)

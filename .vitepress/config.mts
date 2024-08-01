@@ -13,7 +13,10 @@ export default defineConfig({
   srcDir: './docs',
   markdown: {
     math: true,
-    lineNumbers: true
+    lineNumbers: true,
+    image: {
+      lazyLoading: true
+    }
   },
   ignoreDeadLinks: true,
   themeConfig: {
