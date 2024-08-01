@@ -160,7 +160,7 @@ app.mount("#app");
 
 应用级的 `provide` 在为所有组件提供数据时很好用，这个特性更多用来在创建 [插件](https://cn.vuejs.org/guide/reusability/plugins.html) 时使用。插件通常是一段独立的逻辑，用于为整个应用添加独立的功能。
 
-## Props vs. 依赖注入
+## Props 和 依赖注入
 
 什么时候该用 props，什么时候又该用依赖注入模式呢？它们二者都各有优缺点。
 
