@@ -21,7 +21,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '容器/展示模式', 'link': 'container-presentational-pattern.md' },
             { text: '数据提供者模式', 'link': 'data-provider-pattern.md' },
             { text: '动态组件', 'link': 'dynamic-components.md' },
-            { text: 'Provide/Inject', 'link': 'provide-inject.md' },
+            { text: '依赖注入', 'link': 'provide-inject.md' },
             { text: '&lt;script setup&gt;', 'link': 'script-setup.md' },
             { text: 'State Management', 'link': 'state-management.md' },
         ]
