@@ -2,11 +2,11 @@
     import VuePlayground from './VuePlayground.vue'
 </script>
 
-# State Management
+# 状态管理
 
-**Vue components are the building blocks of Vue apps** by allowing us to couple markup (HTML), logic (JS), and styles (CSS) within them.
+**Vue 组件是构建 Vue 应用的基本区块**，它允许我们在内部编写标记语言（HTML）、逻辑（JS）和样式（CSS）。
 
-Here’s an example of a Single-File component that displays a series of numbers from a data property:
+下面是一个单文件组件的示例，用于从状态中展示一系列的数字。
 
 ```vue
 <template>
@@ -22,21 +22,21 @@ Here’s an example of a Single-File component that displays a series of numbers
 </script>
 ```
 
-The `ref()` function prepares the component to be reactive. If a reactive property value that’s being used in the template changes, the component view will re-render to show the change.
+`ref()` 函数让组件对响应式做好准备。如果模板中使用的响应式属性的值发生改变，组件的视图将重新渲染。
 
-In the example above, `numbers` is the reactive data value used in the component. What if `numbers` was a data value that needed to be accessed from another component? For example, we may need a component to be responsible for displaying `numbers` (like above) and another to manipulate the value of `numbers`.
+在上面的例子中，`numbers` 是一个组件中使用的响应式的值。如果 `numbers` 是另一个组件中的值，在这里要被使用呢？例如，我们需要一个专门负责显示 `numbers` 的组件（就像上面这个），另一个组件负责操作 `numbers` 的值。
 
-If we want to share `numbers` between multiple components, `numbers` doesn’t only become component-level data but also application-level data. This brings us to the topic of **State Management** - the management of application level data.
+如果我们想要在多个组件中共享 `numbers`，此时 `numbers` 就不应该仅仅作为组件级状态了，应该是应用级的状态。这就是我们要讨论的话题，**状态管理** —— 应用级的状态管理。
 
-Before we address how we can manage state in an application, we’ll begin by looking at how `props` can share data between parent and child components.
+在讨论如何管理应用的状态之前，我们先了解一下父组件和子组件之间是如何通过 props 来共享数据的。
 
 ## Props
 
-Assume we have a hypothetical application, that at first only contains a parent component and a child component. Vue gives us the ability to use `props` to pass data from the parent down to the child.
+假设我们有一个应用，一开始它只有一个父组件和一个子组件。Vue 给予了我们从父组件向子组件传递数据的能力。
 
 ![alt text](image-15.png)
 
-Using props is fairly simple. All we essentially need to do is bind a value to the prop attribute where the child component is being rendered. Here’s an example of using props to pass an array of values down with the help of the [v-bind](https://vuejs.org/api/built-in-directives.html#v-bind) directive:
+Props 用起来相当简单。我们要做的就是在子组件的 prop 上绑定对应的值即可。这有一个使用 `[v-bind](https://cn.vuejs.org/api/built-in-directives.html#v-bind)` 指令，通过 props 传递一个数组的例子： 
 
 :::code-group
 
@@ -68,13 +68,13 @@ Using props is fairly simple. All we essentially need to do is bind a value to t
 ```
 :::
 
-The `ParentComponent` passes the `numbers` array as props of the same name down to `ChildComponent`. `ChildComponent` simply binds the value of `numbers` onto its template.
+`ParentComponent` 把数组 `numbers` 当做 props 传递给了 `ChildComponent`。`ChildComponent` 把 `numbers` 绑定到它的模板上。
 
 <VuePlayground src="https://codesandbox.io/embed/state-management-1-wsgmql"></VuePlayground>
 
-## Component Events
+## 组件事件
 
-What if we needed to find a way to communicate information in the opposite direction? An example of this could be allowing the user to introduce a new number to the array presented in the example above from the child component.
+如果我们需要反向传值该怎么办呢？例如我们需要在上面例子中的子组件中加入一个新的数字。
 
 We can’t use `props` since `props` can only be used to pass data in a uni-directional format (from parent down to child down to grandchild…). To facilitate having the child component notify the parent about something, we can use custom events.
 
