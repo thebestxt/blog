@@ -23,7 +23,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '动态组件', 'link': 'dynamic-components.md' },
             { text: '依赖注入', 'link': 'provide-inject.md' },
             { text: '&lt;script setup&gt;', 'link': 'script-setup.md' },
-            { text: 'State Management', 'link': 'state-management.md' },
+            { text: '状态管理', 'link': 'state-management.md' },
         ]
     },
     {
