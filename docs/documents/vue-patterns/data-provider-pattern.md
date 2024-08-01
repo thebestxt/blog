@@ -21,7 +21,7 @@
 我们用一个例子来简述数据提供者模式。一起思考一个简单的程序，它先显示一个笑话的铺垫，然后显示这则笑话的笑点。要随机显示不同的笑话，我们可以使用免费的公共 API [https://official-joke-api.appspot.com/random_joke](https://official-joke-api.appspot.com/random_joke)，它以 JSON 格式返回一个随机笑话。
 
 ::: info 译注
-他们的笑话有一个 setup 和一个 punchline，可以简单理解为类似歇后语。前半句让人摸不着头脑，后半句让人恍然大悟会心一笑。
+他们的笑话有一个铺垫 `setup` 和一个笑点 `punchline`，可以简单理解为类似歇后语。前半句让人摸不着头脑，后半句让人恍然大悟会心一笑。
 :::
 
 ```json
@@ -92,9 +92,9 @@
 </script>
 ```
 
-Notice we trigger the `fetchJoke()` function at the end of the `<script>` section? This ensures that the joke is fetched immediately when the `DataProvider` component is rendered.
+是不是注意到了我们在 `<script>` 部分的末尾触发了 `fetchJoke()` 函数？这确保了在 `DataProvider` 组件渲染后立即获取笑话数据。
 
-The last thing left for us to do is to make the `data` and `loading` properties available in the consumer of the `DataProvider` component. To do this, we can pass these properties to a `<slot>` element we’ll place in the `<template>` section.
+还剩最后一件事，就是让 `data` 和 `loading` 属性在使用 `DataProvider` 的组件中可用。为此，我们将这些属性传递给一个 `<slot>` 元素，这个 `<slot>` 将被放置在 `<template>` 部分中。
 
 ```vue
 <template>
@@ -127,7 +127,7 @@ The last thing left for us to do is to make the `data` and `loading` properties 
 </script>
 ```
 
-With our renderless data provider component complete, we can now utilize it in our application. In the parent app component, we’ll import the `DataProvider` component and place it in the template.
+这个无渲染的数据提供者组件完成了，我们可以在应用中使用它。在 app 组件中，我们导入 `DataProvider` 组件，把它放在模板中。
 
 ```vue
 <template>
@@ -141,9 +141,9 @@ With our renderless data provider component complete, we can now utilize it in o
 </script>
 ```
 
-By simply rendering the `<DataProvider>` component, we make a request to the endpoint to fetch a joke and can access the `data` and `loading` values of the request with the help of the `v-slot` directive.
+通过渲染 `<DataProvider>` 组件，我们向接口发送了一个请求来获取笑话数据，并通过 `v-slot` 指令获取到请求的数据 `data` 和 加载状态 `loading`。
 
-Within the `<DataProvider>` component declaration, we can create the UI that would show a loading message if the request is in the loading state or display the joke setup and punchline when the data is available.
+我们可以使用 `<DataProvider>` 创建创建用户界面。当请求处于发送中时，显示加载信息；当请求结束并成功获取数据后，显示笑话的铺垫和笑点。
 
 ```vue
 <template>
@@ -161,11 +161,11 @@ Within the `<DataProvider>` component declaration, we can create the UI that wou
 </script>
 ```
 
-When saving our changes, we’ll be presented with a brief loading message followed by a random joke.
+保存好代码后，我们将看到一条加载信息，随后会看到一条随机的笑话。
 
 ![](data-provider-example.gif)
 
-If we need to render another instance of a joke setup and punchline, perhaps even with a different template, we can simply reuse the `<DataProvider>` component and create the new child elements we’d like to show.
+如果我们想要再渲染一个笑话出来，我们可以使用不同的模板。重新使用 `<DataProvider>` 组件，按我们想要的效果重新创建内部的子元素。
 
 ```vue
 <template>
@@ -194,18 +194,17 @@ If we need to render another instance of a joke setup and punchline, perhaps eve
 
 ```
 
-In our newly rendered UI, we’re now placing the punchline of the joke within a disclosure element with the help of the HTML `<details>` and `<summary>` elements.
+在我们新写的 UI 中，我们使用 `<details>` 和 `<summary>` 元素，将笑点藏在一个可折叠的样式中。
 
 ![](data-provider-example-2.webp)
 
-With the data provider pattern, we’re able to manage and provide data to different elements/components in a decoupled and reusable manner. By abstracting the API fetch logic into a renderless component, we can reuse the request of API data in various contexts without duplicating code.
-
+通过使用数据提供者模式，我们可以在不同的组件间管理和提供数据，并且这是解耦的且可复用的。通过将发送请求的相关逻辑提取到一个无渲染的组件中，我们可以在各种场景中复用请求逻辑，而不会产生重复的代码。
 
 <VuePlayground src="https://codesandbox.io/embed/data-provider-1-5s36xn"></VuePlayground>
 
-## Could we instead use Composables?
+## 我们就不能用组合式吗？
 
-Yes! Instead of using the data provider pattern, we could just leverage composables to extract the fetching logic into a reusable function.
+确实，如果不使用数据提供者模式，我们也可以使用组合式，将获取数据的逻辑提取到可复用的函数中。
 
 ```javascript
 import { ref, reactive } from "vue";
@@ -236,7 +235,7 @@ export function useGetJoke() {
 }
 ```
 
-In our component instances, we can then import and use the composable function to get the `data` and `loading` status of a certain request.
+在我们的组件实例中，我们可以导入并使用这个组合式函数，获取请求的数据 `data` 和加载状态 `loading`。
 
 ```vue
 <template>
@@ -254,15 +253,15 @@ In our component instances, we can then import and use the composable function t
 </script>
 ```
 
-Our application will now behave just as it did before with our data provider example.
+我们的程序将正常运行，和之前数据提供者模式的例子中别无二致。
 
 <VuePlayground src="https://codesandbox.io/embed/data-provider-2-s3r847"></VuePlayground>
 
-The data provider pattern helps separate the logic of a component from its presentation by having the parent component take care of rendering the appropriate UI based on the exposed data and behavior of the renderless component. However, with the ability to create reusable composable functions in Vue 3, composables can just as well be used for the majority of cases where the data provider pattern could be used.
+数据提供者模式有助于分离组件的逻辑和样式，其方法是让父组件使用无渲染组件的数据，并渲染页面样式。然而，从 Vue 3 中提出了组合式函数的概念后，人们发现组合式函数可以覆盖大多数需要使用数据提供者模式的场景。
 
-When considering between employing the data provider pattern or instead using composable functions, we recommend using composable functions whenever possible since it avoids the need to render a component instance every time data fetching needs to be done (which can cause a [performance overhead](https://vuejs.org/guide/reusability/composables.html#vs-renderless-components)).
+在思考数据提供者模式和组合式函数之间的取舍时，我们的建议是尽可能使用组合式函数。因为数据提供者模式在每次需要获取数据的时候都渲染一个组件，这会可能会导致额外的 [性能开销](https://cn.vuejs.org/guide/reusability/composables#vs-renderless-components)，而组合式函数不需要担心这个问题。
 
-Additionally, if you’re using a state management tool like [Pinia](https://pinia.vuejs.org/) to manage how data is provided to components, you would most likely have your API requests be made in the [actions()](https://pinia.vuejs.org/core-concepts/actions.html#actions) of your store. With this state management pattern already in place, the need to use the data provider component pattern becomes less important.
+另外，如果你正在使用状态管理插件（例如 [Pinia](https://pinia.vuejs.org/zh/)）来管理组件所使用的数据，你可能会更加喜欢在 store 中使用 [actions()](https://pinia.vuejs.org/zh/core-concepts/actions.html) 来获取数据。有了这种状态管理模式，数据提供者的组件模式就变得不那么重要了。
 
-## Helpful Resources
-[Renderless Components | Vue Documentation](https://vuejs.org/guide/components/slots.html#scoped-slots)
+## 扩展阅读
+[无渲染组件 | Vue 文档](https://cn.vuejs.org/guide/components/slots#scoped-slots)
