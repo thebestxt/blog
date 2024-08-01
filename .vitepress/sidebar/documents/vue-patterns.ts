@@ -20,7 +20,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '组合式', 'link': 'composables.md' },
             { text: '容器/展示模式', 'link': 'container-presentational-pattern.md' },
             { text: '数据提供者模式', 'link': 'data-provider-pattern.md' },
-            { text: 'Dynamic Components', 'link': 'dynamic_components.md' },
+            { text: '动态组件', 'link': 'dynamic-components.md' },
             { text: 'Provide/Inject', 'link': 'provide-inject.md' },
             { text: '&lt;script setup&gt;', 'link': 'script-setup.md' },
             { text: 'State Management', 'link': 'state-management.md' },
