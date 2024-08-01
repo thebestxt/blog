@@ -2,11 +2,11 @@
     import VuePlayground from './VuePlayground.vue'
 </script>
 
-# Dynamic Components
+# 动态组件
 
-Dynamic components constitute the ability to dynamically change (i.e. switch) between components by binding an `is` attribute to the reserved `<component>` element.
+通过向 `<component>` 元素传递 `is` 属性，动态组件实现了组件之间动态切换的能力。
 
-We’ll go through an example to best understand how dynamic components work. Assume we have separate components titled `Home`, `Feed`, and `History` that simply display text dictating what component it is.
+我们通过一个例子来快速了解一下动态组件的工作方式。假设我们有三个独立的组件，它们的标题为 `Home`、`Feed`、`History`，每个组件的内容是显示它们各自是什么组件。
 
 ```vue
 <!-- Home -->
@@ -19,13 +19,13 @@ We’ll go through an example to best understand how dynamic components work. As
 <template><div class="tab">History component</div></template>
 ```
 
-Our goal is to build an interface that surfaces a list of tabs that can be clicked. Depending on what tab is clicked, we want to dynamically render a certain component.
+我们的目标是创建一个可以点击的选项卡界面，根据点击的选项卡动态渲染对应的组件。
 
 ![](dynamic-tabs.webp)
 
-When clicking between the tabs, we want components to be dynamically unmounted and mounted without the use of routing. Though something like this could be achieved by conditionally rendering child templates with the help of directives like `v-if` [and](https://vuejs.org/guide/essentials/conditional.html) `v-else`, this is a perfect use case of Vue dynamic components.
+当我们在选项卡之间点击时，我们希望不通过路由的方式来动态地挂载和卸载组件。虽然这件事可以借助 [`v-if` 和 `v-else` 等条件渲染指令](https://cn.vuejs.org/guide/essentials/conditional.html) 来实现，但这却是 Vue 动态组件的一个完美的示例。
 
-In the parent `App` component of our app, we can first import the three individual components to have them available in the template. We’ll also create a `currentTab` reactive property that is given an initial value of `"Home"`.
+在父组件 `App` 中，我们先导入这三个单独的组件，后面会在模板中用到它们。同样我们需要创建一个响应式状态 `currentTab`，并给它一个初始值 `"Home"`。
 
 ```vue
 <script setup>
@@ -43,9 +43,13 @@ In the parent `App` component of our app, we can first import the three individu
 </script>
 ```
 
-Note that our `tabs` object references the actual component definitions and not just the component names.
+需要注意的是，`tabs` 对象中引用的是具体的组件，而不是组件名称。
 
-In the `App` component template, we’ll look to render three separate tab buttons — one for each component we intend to display. We’ll use the `v-for` [directive](https://vuejs.org/api/built-in-directives.html#v-for) to help achieve this. We’ll loop through the `tabs` list and render a list of `<button />` elements. For each rendered `<button />`, we’ll bind the tab value to the element’s `key` attribute, dynamically render an `.active` class if the tab is selected/active, and have a click handler to update the component `currentTab` value when the tab is selected.
+::: info 译注
+这里的 `tabs` 的定义使用了 JavaScript 的属性简写特性。`tabs` 的 key 是组件名字符串，value 是组件。这样写是为了后面通过 `currentTab` ，使用组件名来获取组件。
+:::
+
+在 `App` 组件的模板中，我们会看到渲染了三个单独的选项卡按钮 —— 每个按钮对应一个我们要显示的组件。我们在这里使用了 `v-for` [指令](https://cn.vuejs.org/api/built-in-directives.html#v-for) 来遍历 `tabs` 对象，渲染了一个 `<button />` 元素的列表。对于每个渲染出来的 `<button />` 元素，我们将选项卡的值传递给元素的 `key` 属性。当标签页被选择/激活时，动态地渲染一个 `.active` 类。在每个按钮的点击事件中添加一个处理方法，当按钮被点击时，处理方法会将对应的值更新到 `currentTab` 中。
 
 ```vue
 <template>
@@ -76,11 +80,11 @@ In the `App` component template, we’ll look to render three separate tab butto
 </script>
 ```
 
-With these changes, we’ll have three tab buttons displayed to us at the moment.
+这时我们就有了三个选项卡按钮了。
 
 ![alt text](image-10.png)
 
-To dynamically render a certain child component, we’ll bind an `is` attribute to the reserved `<component>` element. The value attached to the `is` attribute should correspond to the child component that we want to render dynamically. In our case, we’ll use `currentTab` data property to dictate which child component is selected at a certain time.
+为了动态地渲染子元素，我们需要向 `<component>` 元素绑定一个 `is` 属性。传递给 `is` 的值应该是我们想要动态渲染的组件值。在我们的例子中，我们将使用 `currentTab` 来获取当前要渲染的组件。
 
 ```vue
 <template>
@@ -115,16 +119,15 @@ To dynamically render a certain child component, we’ll bind an `is` attribute 
 </script>
 
 ```
-
-With the dynamic `<component />` element placed in our template, we’ll notice that the child components are now dynamically unmounted and mounted depending on which tab has been selected.
+当动态组件 `<component />` 元素放到我们的模板中时，我们注意到随着选项卡的切换，子组件动态地加载和卸载了。
 
 <VuePlayground src="https://codesandbox.io/embed/dynamic-components-1-7qlvhk"></VuePlayground>
 
-## Preserving state
+## 保存状态
 
-Preserving state can be an important consideration to keep in mind when using dynamic components. By default, when a component is unmounted, its state is lost. However, Vue provides a way to preserve the state of dynamic components using the `<KeepAlive>` component.
+状态的保存是使用动态组件时一个很重要的考虑因素。默认情况下，当一个组件卸载时，它的状态也会丢失。然而，Vue 提供了一种在组件动态切换时也能保留状态的方法：`<KeepAlive>` 组件。
 
-To preserve the state of dynamic components, we can wrap the `<component>` element with the `<KeepAlive>` component.
+要保存动态组件中的状态，我们可以使用 `<KeepAlive>` 组件将 `<component>` 元素包裹起来。
 
 ```vue
 <template>
@@ -141,12 +144,12 @@ To preserve the state of dynamic components, we can wrap the `<component>` eleme
 </script>
 ```
 
-With the `<KeepAlive>` component wrapping the `<component>` element, the state of the dynamic components will be preserved when they are unmounted. This means that any data or component state will be maintained, and the component will retain its previous state when it is mounted again.
+当 `<component>` 被 `<KeepAlive>` 包裹时，动态组件的状态将会在它们被卸载时保留下来。这意味着数据或组件状态将被保留，并且在组件重新挂载时将会恢复之前的状态。
 
-To see an example of this, we can update each of our child components to contain a simple counter that increments.
+我们修改之前的子组件，为它们添加一个简单的计数器。
 
 ```vue
-<!-- Repeat this counter example for Home, Feed, and History -->
+<!-- 在 Home、Feed、History 中都添加这个计数器示例 -->
 <template>
   <div class="tab">
     Home component
@@ -167,14 +170,14 @@ To see an example of this, we can update each of our child components to contain
 </script>
 ```
 
-With these changes, we’ll notice the counter state for each respective child component is kept preserved even as we dynamically switch between components.
+随着这些更改，我们注意到即使我们动态切换了组件，子组件中的计数器状态也会被保留。
 
 ![](dynamic-components-preserve.webp)
 
-By using the `<KeepAlive>` component, we can enhance the behavior of dynamic components by preserving their state and providing a smoother user experience when switching between tabs.
+通过使用 `<KeepAlive>` 组件，我们可以通过保留组件状态来增强动态组件的功能，并在选项卡切换时提供更流畅的用户体验。
 
 <VuePlayground src="https://codesandbox.io/embed/dynamic-components-2-7q9q4r"></VuePlayground>
 
-## Helpful Resources
-[Dynamic Components | Vue Documentation](https://vuejs.org/guide/essentials/component-basics.html#dynamic-components)
-[KeepAlive | Vue Documentation](https://vuejs.org/guide/built-ins/keep-alive.html)
+## 扩展阅读
+[动态组件 | Vue 文档](https://cn.vuejs.org/guide/essentials/component-basics.html#dynamic-components)
+[KeepAlive | Vue 文档](https://cn.vuejs.org/guide/built-ins/keep-alive.html)
