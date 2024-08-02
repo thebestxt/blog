@@ -30,7 +30,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '渲染模式',
         items: [
             { text: '渲染函数', link: 'render-functions.md' },
-            { text: 'Renderless components', link: 'renderless-components.md' },
+            { text: '无渲染组件', link: 'renderless-components.md' },
         ]
     },
     {
