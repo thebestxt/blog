@@ -216,7 +216,7 @@
 <VuePlayground src="https://codesandbox.io/embed/composables-2-0j3l8z"></VuePlayground>
 
 
-## Composables
+## 组合式
 
 在我们之前的代码例子中，你可能有个疑问，就是 `setup` 到底哪里为开发提供便利了。因为它看上去只是要求我们在函数中声明之前就需要提供的选项。
 
@@ -226,7 +226,7 @@
 
 首先，我们创建一个组合式函数 `useCounter`，它封装了计数器功能并返回 `count` 的当前值、一个 `increment()` 方法和一个 `decrement()` 方法。
 
-> 约定俗成地，组合式函数都以 `use` 开头来命名。
+> *约定俗成地，组合式函数都以 `use` 开头来命名。*
 
 ```javascript
 import { ref } from "vue";

@@ -43,7 +43,7 @@ export default {
 </script>
 ```
 
-> 提示：Vue 中的单文件组件得益于一些类似于 [Vite](https://vitejs.dev/) 的构建工具。 这些工具将 `.vue` 组件编译为原始的 JavaScript 模块，进而被浏览器解析。
+> *提示：Vue 中的单文件组件得益于一些类似于 [Vite](https://vitejs.dev/) 的构建工具。 这些工具将 `.vue` 组件编译为原始的 JavaScript 模块，进而被浏览器解析。*
 
 ## 组件：构建的基本区块
 
