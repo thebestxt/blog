@@ -2,25 +2,26 @@
     import VuePlayground from './VuePlayground.vue'
 </script>
 
-# Renderless components
+# 无渲染组件
 
-Renderless components are a pattern in Vue that **separates the logic of a component from its presentation**. The pattern provides a way to encapsulate functionality without dictating the visual representation of the component. In other words, a renderless component focuses solely on the logic and behavior, while leaving the rendering to the parent component.
+无渲染组件是 Vue 的一种模式，它将组件的**逻辑和表现分离**。该模式提供了一种封装组件功能的方法，而无需关心组件的视觉表现。换言之，无渲染组件只关注逻辑和行为，而将渲染的工作交给它的父组件。
 
-Renderless components are particularly useful when we need to create reusable logic that can be applied to different UI implementations. By abstracting the logic into a renderless component, we can easily reuse it in various contexts without duplicating code. If you’re still confused at this moment, don’t worry! Let’s dive deeper into this concept with an example.
+在我们创建在多个视图中可复用的逻辑时，无渲染组件在十分有用。通过将逻辑抽象为无渲染组件，我们可以轻松地在各种场景下复用，从而避免了重复的代码。如果你仍然很困惑，别着急，我们通过一个例子来深入了解。
 
-## Toggle, toggle, toggle
 
-Imagine you have a toggle UI element that needs to be used in different parts of your application, but each instance may have a different visual representation. Some toggles might be displayed as buttons, while others might be checkboxes or switches.
+## 三个切换按钮
+
+想想你有一个表示切换的 UI 组件，需要在你应用程序的不同位置使用它，但是每个实例可能需要有不同的视觉效果。有的可能长得像一个按钮，有的像一个复选框，有的像开关。
 
 ![alt text](image-21.png)
 
-We could just create three different toggle components for the example above, however, we can observe that each toggle element has the same logic and behavior. Each toggle has an inactive and active state that’s being tracked with a component data property (e.g. `checked`). When a toggle is clicked, its component state is switched from inactive to active and vice versa (i.e. `checked = !checked`).
+我们可以直接创建三个不同的切换组件，但是我们可以观察到，每个切换的元素都具有相同的逻辑和行为。每个切换元素都有一个激活和未激活状态（例如 `checked`）。当点击切换元素，它的激活状态就会切换到另一边（即 `checked = !checked`）。
 
-Here’s a visual that displays how each component’s `<template>` and `<script>` sections are constructed:
+下图中我们可以看到，每一种切换组件的 `<template>` 和 `<script>` 都是如何编写的：
 
 ![alt text](image-22.png)
 
-Right away, we can see that we can create a more reusable pattern by extracting the common logic and behavior in such a way that we don’t have to repeatedly define the state and toggle methods in each individual toggle component. This is a great case to use [composables](./composables.md) since composables will allow us to encapsulate and share the common stateful logic across the different toggle components.
+我们可以通过提取公共的逻辑和行为来创建一个具有可复用性的模式，这样我们就不需要在每个单独的组件中都重复定义相同的状态和切换方法了。这是一个极好的使用 [组合式]('./composables.md') 的案例，因为我们可以使用组合式来封装每个切换组件中相同的状态和逻辑。
 
 :::code-group
 ```javascript [useCheckboxToggle]
@@ -40,7 +41,7 @@ export function useCheckboxToggle() {
 }
 ```
 
-```vue [A toggle component]
+```vue [一个切换组件]
 <template>
   <div class="comp">
     <label class="switch">
@@ -58,16 +59,17 @@ export function useCheckboxToggle() {
 ```
 :::
 
-Though the above works very well for our use case, Vue gives us another pattern on how we can reuse stateful logic while keeping it decoupled from rendering.
+尽管上面的方式很好地解决了我们的问题，但 Vue 给出了另一种模式，可以复用状态逻辑，同时将其与渲染解耦。
 
-## Renderless components
-The main idea behind renderless components is to create a component that doesn’t render any HTML or UI elements itself but exposes its internal state and methods to its parent component. The parent component then takes care of rendering the appropriate UI based on the exposed data and behavior of the renderless component.
+## 无渲染组件
 
-The ability to have the parent component dictate what should be rendered is made possible with the concept known as `slots`.
+无渲染组件的主要思想是创建一个组件，它不渲染任何 HTML 或 UI 元素，但是将其内部的状态和方法暴露给它的父组件。父组件基于无渲染组件提供的数据和行为进行渲染。
 
-Slots allow the parent component to inject template content into a child component and can be considered to be like props but instead of passing down JavaScript values, they allow the passing of template fragments down to children components.
+可以让子组件把渲染什么的决定权交给父组件，这个能力来自于 `插槽`。
 
-Let’s begin creating our renderless toggle component. In the `<script>` section of the component, we’ll have the stateful logic responsible in toggling a `checkbox` state value.
+插槽允许父组件向子组件传递模板内容，这种行为可以看作是类似 props，但实际上不是传递了 JavaScript 的值，而是传递了模板。
+
+接下来开始创建我们的无渲染切换组件。在组件的 `<script>` 部分，我们定义一个负责记录切换状态的值 `checkbox`。
 
 ```vue
 <script setup>
@@ -81,7 +83,7 @@ Let’s begin creating our renderless toggle component. In the `<script>` sectio
 </script>
 ```
 
-In the `<template>` section of the component, we’ll use the special `<slot>` element to dictate that this is where the parent-provided template content will be.
+在组件的 `<template>` 部分中，我们使用特殊的 `<slot>` 元素来表示在这里放置父元素提供的模板内容。
 
 ```vue
 <template>
@@ -99,7 +101,7 @@ In the `<template>` section of the component, we’ll use the special `<slot>` e
 </script>
 ```
 
-We’ll need the `checkbox` and `toggleCheckbox()` properties available in the parent when we declare the template we want to be rendered in the child. To do this, we can pass these properties to the `<slot></slot>` outlet like we pass down props to a component.
+当我们在父元素中编写插槽内容（即要在子元素中展示的模板内容）时，我们需要 `checkbox` 和 `toggleCheckbox()` 在父元素中可用。为了达成这个目标，我们可以将这些属性传递给 `<slot></slot>`，就像我们将 props 传递给组件一样。
 
 ```vue
 <template>
@@ -117,11 +119,11 @@ We’ll need the `checkbox` and `toggleCheckbox()` properties available in the p
 </script>
 ```
 
-In the parent component, we’ll now be able to reference the `checkbox` and `toggleCheckbox()` attributes as we dictate how we want the child component to be rendered.
+现在我们可以在父组件中引用 `checkbox` 和 `toggleCheckbox()` 属性了。我们将把它们用在要传递给子组件的插槽内容中。
 
-Notice how the component we’ve created has no template of its own? This is what makes it a `renderless component`, a component that focuses solely on logic and behavior, while leaving rendering to its parent.
+你是否注意到了，我们创建的组件没有它自己的模板。没有模板就是它成为 `无渲染组件` 的原因。它只关心逻辑和行为，同时将渲染的工作交给父组件来完成。
 
-In the parent component, we’ll now attempt to render three different toggle elements each with their own unique user experience. We’ll first import the renderless `ToggleComponent` component we’ve created above.
+在父组件中，我们来尝试渲染三个不同的切换组件，每个组件都具有各自独特的表现。我们首先导入前面创建的无渲染组件 `ToggleComponent`。
 
 ```vue
 <script setup>
@@ -129,13 +131,13 @@ In the parent component, we’ll now attempt to render three different toggle el
 </script>
 ```
 
-Now, we can attempt to render the `<ToggleComponent>` and whatever we place in the children of the component will be the template slot content rendered.
+现在，我们尝试在父组件中渲染 `<ToggleComponent>`，此时我们在组件中传入的任何模板内容都将渲染到组件内部的插槽的位置上。
 
 ```vue
 <template>
   <ToggleComponent>
-    <!-- slot content -->
-    <!-- (i.e. what gets rendered as the ToggleComponent template) -->
+    <!-- 插槽内容 -->
+    <!-- (即 作为 ToggleComponent 的模板渲染的内容) --> 
   </ToggleComponent>
 </template>
 
@@ -144,13 +146,13 @@ Now, we can attempt to render the `<ToggleComponent>` and whatever we place in t
 </script>
 ```
 
-As we render the component slot content, we’ll need access to the properties in the child component scope (`checkbox` and `toggleCheckbox()`). Since we’ve passed these attributes to the slot outlet earlier (`<slot :checkbox="checkbox" :toggleCheckbox="toggleCheckbox"></slot>`), we can use the `v-slot` directive to receive these slot props.
+当我们渲染插槽内容时，我们需要访问子组件中的属性（`checkbox` 和 `toggleCheckbox()`）。因为我们已经提前将这些属性通过插槽传递出去了（`<slot :checkbox="checkbox" :toggleCheckbox="toggleCheckbox"></slot>`），我们可以在父组件中使用 `v-slot` 指令来接收这些插槽属性。
 
 ```vue
 <template>
   <ToggleComponent v-slot="{ checkbox, toggleCheckbox }">
-    <!-- slot content -->
-    <!-- (i.e. what gets rendered as the ToggleComponent template) -->
+    <!-- 插槽内容 -->
+    <!-- (即 作为 ToggleComponent 的模板渲染的内容) --> 
   </ToggleComponent>
 </template>
 
@@ -159,7 +161,7 @@ As we render the component slot content, we’ll need access to the properties i
 </script>
 ```
 
-With the relevant slot props available to us, we can now render the first toggle element. This toggle element will be a switch toggle that goes from the inactive to active state depending on the value of the `checkbox` property.
+有了插槽属性，我们现在可以渲染第一个切换组件了。这个切换组件的形态是一个开关，根据 `checkbox` 属性值，在激活和未激活的状态间来回切换。
 
 ```vue
 <template>
@@ -178,15 +180,15 @@ With the relevant slot props available to us, we can now render the first toggle
 </script>
 ```
 
-When saving our changes, we’ll be presented with the switch toggle in our app.
+保存修改后，我们可以在界面中看到这个开关。
 
 ![](toggle-element-1.webp)
 
-We can go ahead and create the other two toggle elements in a very similar fashion. The second toggle element will be a button that when clicked, toggles between the text of `Toggle | Yes 😀` and `Toggle | No 😔`.
+我们可以用类似的方式继续创建另外两个切换组件。第二个切换组件是按钮形态，当点击时，在 `Toggle | Yes 😀` 和 `Toggle | No 😔` 之间切换。
 
 ```vue
 <template>
-  <!-- Toggle element 1 -->
+  <!-- 切换元素 1 -->
   <ToggleComponent v-slot="{ checkbox, toggleCheckbox }">
     <div class="comp">
       <label class="switch">
@@ -196,7 +198,7 @@ We can go ahead and create the other two toggle elements in a very similar fashi
     </div>
   </ToggleComponent>
 
-  <!-- Toggle element 2 -->
+  <!-- 切换元素 2 -->
   <ToggleComponent v-slot="{ checkbox, toggleCheckbox }">
     <div class="comp">
       <button class="toggle-button" @click="toggleCheckbox">
@@ -211,11 +213,11 @@ We can go ahead and create the other two toggle elements in a very similar fashi
 </script>
 ```
 
-Finally, our third toggle element will be two tabbed buttons that when either is clicked toggles the active state of both buttons.
+最后我们第三个切换元素是一个双选项卡形态的按钮，单击其中一个就可以切换两个按钮的激活状态。
 
 ```vue
 <template>
-  <!-- Toggle element 1 -->
+  <!-- 切换元素 1 -->
   <ToggleComponent v-slot="{ checkbox, toggleCheckbox }">
     <div class="comp">
       <label class="switch">
@@ -225,7 +227,7 @@ Finally, our third toggle element will be two tabbed buttons that when either is
     </div>
   </ToggleComponent>
 
-  <!-- Toggle element 2 -->
+  <!-- 切换元素 2 -->
   <ToggleComponent v-slot="{ checkbox, toggleCheckbox }">
     <div class="comp">
       <button class="toggle-button" @click="toggleCheckbox">
@@ -234,7 +236,7 @@ Finally, our third toggle element will be two tabbed buttons that when either is
     </div>
   </ToggleComponent>
 
-  <!-- Toggle element 3 -->
+  <!-- 切换元素 3 -->
   <ToggleComponent v-slot="{ checkbox, toggleCheckbox }">
     <div class="comp">
       <button
@@ -258,18 +260,18 @@ Finally, our third toggle element will be two tabbed buttons that when either is
 </script>
 ```
 
-With these changes saved, we’ll be presented with the three toggle elements that appear different but have the same underlying logic.
+保存后，我们可以看到三个不同表现形式的切换组件，但它们均基于同一套底层逻辑。
 
 <VuePlayground src="https://codesandbox.io/embed/renderless-components-1-99h8zq"></VuePlayground>
 
-## Composables vs. renderless components
+## 组合式 和 无渲染组件
 
-Composables and renderless components are two patterns in Vue that offer different approaches for encapsulating and reusing logic.
+组合式和无渲染组件是 Vue 中的两种模式，它们提供了不同的方法来封装和复用逻辑。
 
-We’ve seen in our [previous article](./composables.md) that composables typically consist of functions that return reactive data and methods, which can be imported and used in different components. On the other hand, renderless components focus on separating the logic of a component from its presentation by having the parent component take care of rendering the appropriate UI based on the exposed data and behavior of the renderless component.
+我们已经在[之前的文章](./composables.md) 中看到了，组合式通常由响应式状态和方法组成，这些方法可以在不同的组件中导入并使用。另一方面，无渲染组件更关心将组件的逻辑和表现形式分离，让父组件使用无渲染组件暴露的数据和行为来渲染 UI。
 
-The [Vue documentation](https://vuejs.org/guide/reusability/composables.html#vs-renderless-components) recommends using composables whenever possible since the renderless component pattern can sometimes incur a performance overhead due to the number of additional component instances that are created. However, renderless components can sometimes be beneficial in situations where we need fine-grained control over the rendering and/or need to reuse both logic and visual layout.
+[Vue 的官方文档](https://cn.vuejs.org/guide/reusability/composables.html#vs-renderless-components) 建议尽可能使用组合式，因为无渲染组件模式有时会由于创建额外的组件实例导致额外的性能开销。然而，有时候我们需要对渲染进行更精细的控制，或是需要复用逻辑和布局的情况下，无渲染组件会很有用。
 
-## Helpful Resources
-+ [Slots | Vue Documentation](https://vuejs.org/guide/components/slots.html#slots)
-+ [Renderless Components | Vue Documentation](https://vuejs.org/guide/components/slots.html#scoped-slots)
+## 扩展阅读
++ [插槽 | Vue 文档](https://cn.vuejs.org/guide/components/slots.html#slots)
++ [无渲染组件 | Vue 文档](https://cn.vuejs.org/guide/components/slots.html#scoped-slots)
