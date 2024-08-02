@@ -34,9 +34,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
-        text: 'Performance Patterns',
+        text: '性能模式',
         items: [
-            { text: 'Async Components', link: 'async-components.md' }
+            { text: '异步组件', link: 'async-components.md' }
         ]
     }
 ]
