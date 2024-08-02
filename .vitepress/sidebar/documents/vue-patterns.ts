@@ -27,9 +27,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
-        text: 'Rendering Patterns',
+        text: '渲染模式',
         items: [
-            { text: 'Render functions', link: 'render-functions.md' },
+            { text: '渲染函数', link: 'render-functions.md' },
             { text: 'Renderless components', link: 'renderless-components.md' },
         ]
     },
