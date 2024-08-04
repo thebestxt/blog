@@ -40,6 +40,10 @@ navbar: false
 <ElButton type="primary" @click="handleJump('/pages/vae20240803/videos')">视频列表</ElButton>
 <ElButton type="primary" @click="handleJump('/pages/vae20240803/images')">图片列表</ElButton>
 
+如果你正在用电脑，或者你会使用手机下载文件，我更推荐你
+
+<ElButton type="primary" @click="handleJump('/pages/vae20240803/urls')">查看全部下载链接</ElButton>
+
 ## 下载方法
 
 ### 电脑用户
