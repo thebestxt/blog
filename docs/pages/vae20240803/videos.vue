@@ -6,7 +6,10 @@ import { useRouter } from 'vitepress'
 const router = useRouter()
 
 const handleJump = (v, k) => {
-    ElMessageBox.confirm(`跳转后就要面对超大的视频文件（${v.fileSize}）了哦（播放也算），确定有 wifi 吧？`)
+    ElMessageBox.confirm(`跳转后就要面对超大的视频文件（${v.fileSize}）了哦（播放也算），确定有 wifi 吧？`, {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消'
+    })
     .then(() => {
         router.go(`/pages/vae20240803/video_detail?index=${k}`)
         // window.open(v.fileUrl)

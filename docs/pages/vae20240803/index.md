@@ -4,12 +4,25 @@ navbar: false
 
 <script setup>
     import Videos from './videos.vue'
-    import { ElButton } from 'element-plus'
+    import { ElButton, ElMessageBox } from 'element-plus'
     import { useRouter } from 'vitepress'
     const router = useRouter()
 
     const handleJump = url => {
         router.go(url)
+    }
+
+    const handleJumpWithMessage = url => {
+        ElMessageBox.confirm(`下一个页面有超多图片，还都是相机拍摄的原图，如果用流量的话大约需要1G 左右。点击确定就会跳转。`, {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消'
+        })
+        .then(() => {
+            router.go(url)
+        })
+        .catch(() => {
+            // catch error
+        })
     }
 </script>
 
@@ -38,7 +51,7 @@ navbar: false
 ## 开始
 
 <ElButton type="primary" @click="handleJump('/pages/vae20240803/videos')">视频列表</ElButton>
-<ElButton type="primary" @click="handleJump('/pages/vae20240803/images')">图片列表</ElButton>
+<ElButton type="primary" @click="handleJumpWithMessage('/pages/vae20240803/images')">图片列表</ElButton>
 
 如果你正在用电脑，或者你会使用手机下载文件，我更推荐你
 
