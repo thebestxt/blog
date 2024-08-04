@@ -53,7 +53,7 @@ const handleBack = () => {
 
 <template>
     <div class="vae-video-detail-container">
-        <h3> <el-button size="mini" @click="handleBack">← 返回</el-button> {{ currentVideo.title }}</h3>
+        <h3 style="margin-bottom: 20px; margin-right: 20px;"> <el-button size="mini" @click="handleBack">← 返回视频列表</el-button> {{ currentVideo.title }}</h3>
         <video autoplay loop muted playsinline controls>
             <source :src="currentVideo.fileUrl" type="video/mp4">
         </video>

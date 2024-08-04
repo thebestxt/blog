@@ -1,3 +1,7 @@
+---
+navbar: false
+---
+
 <script setup>
     import VideoDetail from './videoDetail.vue'
     import Videos from './videos.vue'
