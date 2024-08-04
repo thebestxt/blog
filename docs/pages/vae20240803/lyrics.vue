@@ -5,7 +5,10 @@ const { lyric } = photo
 const formatToHtml = v => {
     return [
         // "「",
-        v.replaceAll("\n", "/"),
+        v.text.replaceAll("\n", "/"),
+        "——《",
+        v.from,
+        "》",
         // "」"
     ].join("")
 }
@@ -19,8 +22,7 @@ const formatToHtml = v => {
             class="item"
             :id="`lyric-${k}`">
             <div class="up">
-                <div class="text" v-html="formatToHtml(v.text)"></div>
-                <div class="from">——《{{ v.from }}》</div>
+                <div class="text" v-html="formatToHtml(v)"></div>
             </div>
             <img :src="v.fileUrl" :alt="v.text">
         </div>
