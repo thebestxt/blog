@@ -1,5 +1,6 @@
 ---
 navbar: false
+outline: [2, 3]
 ---
 
 <script setup>
@@ -20,5 +21,10 @@ navbar: false
 <div>{{ data.video }}</div>
 
 ## 图片
-<div>{{ data.photo }}</div>
+
+### 提词器
+<div>{{ data.photo.lyric }}</div>
+
+### 其它图片
+<div>{{ data.photo.photos }}</div>
 
