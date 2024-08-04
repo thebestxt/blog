@@ -1,3 +1,7 @@
+---
+navbar: false
+---
+
 <script setup>
     import Videos from './videos.vue'
     import { ElButton } from 'element-plus'
