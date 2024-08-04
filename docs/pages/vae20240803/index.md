@@ -39,3 +39,35 @@ navbar: false
 
 <ElButton type="primary" @click="handleJump('/pages/vae20240803/videos')">视频列表</ElButton>
 <ElButton type="primary" @click="handleJump('/pages/vae20240803/images')">图片列表</ElButton>
+
+## 下载方法
+
+### 电脑用户
+
+直接点下载按钮就行了。
+
+### 苹果用户
+
+使用 safari 浏览器打开这个网站，在「预览和下载」页面中点击下载，此时视频会自己在全屏播放。
+
+![alt text](image.png)
+
+点击这个按钮使用画中画播放。
+
+![alt text](image-1.png)
+
+然后下面的菜单会弹出来，往下滑选择「储存到文件」。
+
+![alt text](image-2.png)
+
+找到合适的位置，点右上角「存储」。
+
+![alt text](image-3.png)
+
+然后到手机自带的「文件」app 中查看，视频文件应该已经在下载了。
+
+下载完成后在「文件」app 中可以把视频存储到相册。
+
+### 安卓用户
+
+应该打开视频长按就能保存吧。。
