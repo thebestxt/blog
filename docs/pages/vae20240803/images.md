@@ -1,9 +1,11 @@
 ---
 navbar: false
+outline: [2, 3]
 ---
 
 <script setup>
-    import Videos from './videos.vue'
+    import Lyrics from './lyrics.vue'
+    import Images from './images.vue'
     import { ElButton } from 'element-plus'
     import { useRouter } from 'vitepress'
     const router = useRouter()
@@ -15,6 +17,12 @@ navbar: false
 
 # 图片
 
-正在准备中
-
 <ElButton @click="handleBack">← 返回上一页</ElButton>
+
+## 歌词图片
+
+<Lyrics></Lyrics>
+
+## 其它
+
+<Images></Images>
