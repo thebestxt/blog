@@ -108,7 +108,7 @@ export const video = [
         fileSize: '2.95GB',
     },
     {
-        title: '半城烟沙',
+        title: '半城烟沙 + 过场影片',
         extra: '说要唱点翻唱，又要说有嘉宾，结果都没有',
         fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/2024_08_03_20_44_IMG_8603.MOV',
         fileSize: '4.52GB',
@@ -190,10 +190,355 @@ export const video = [
 export const photo = {
     lyric: [
         {
-            text: '',
-            from: '',
-            fileUrl: ''
-        }
+            text: "你靠不靠谱，靠不靠谱 \n 脑袋返祖，扯碎遮羞布",
+            from: '奇谈',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2389.JPG'
+        },
+        {
+            text: "总在盼望 总在失望 \n 日子还不都这样",
+            from: '雅俗共赏',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2395.JPG'
+        },
+        {
+            text: "比痛和痒更多的 是不痛不痒 \n 所以我爱进剧场",
+            from: '雅俗共赏',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2397.JPG'
+        },
+        {
+            text: "洒狗血或白雪的现场 \n 都邀我观赏，还真是大方",
+            from: '雅俗共赏',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2398.JPG'
+        },
+        {
+            text: "流淌过多久才会深刻 \n 碑文才会有声有色",
+            from: '野人',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2401.JPG'
+        },
+        {
+            text: "为你高歌 \n 用一条修饰苦难的副歌",
+            from: '野人',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2402.JPG'
+        },
+        {
+            text: "你不想听它瞎扯 \n 然后附和",
+            from: '野人',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2403.JPG'
+        },
+        {
+            text: "他们笑了 \n 他们哭了",
+            from: '野人',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2406.JPG'
+        },
+        {
+            text: "哭笑不得",
+            from: '野人',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2409.JPG'
+        },
+        {
+            text: "所有力不从心都是摆脱不了自己",
+            from: '摆脱',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2416.JPG'
+        },
+        {
+            text: "你的存在是一个奇迹 \n 造物的安排神秘无形",
+            from: '乌鸦',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2420.JPG'
+        },
+        {
+            text: "你的存在是一个奇迹 \n 造物的安排神秘无形",
+            from: '乌鸦',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2424.JPG'
+        },
+        {
+            text: "当我又飞到这里 \n 俯瞰着模糊山顶",
+            from: '乌鸦',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2425.JPG'
+        },
+        {
+            text: "孤身藏在夜空里等你的回音",
+            from: '乌鸦',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2427.JPG'
+        },
+        {
+            text: "等到你 喂我些反转 \n 喂我些反转剧情",
+            from: '乌鸦',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2429.JPG'
+        },
+        {
+            text: "这矫情的措辞结构 \n 经历过的人会懂",
+            from: '幻听',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2433.JPG'
+        },
+        {
+            text: "可能是时光让耳朵 \n 变得宽容",
+            from: '幻听',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2434.JPG'
+        },
+        {
+            text: "如今一个人听歌总是会觉得难过 \n 爱已不在这里我却还没走脱",
+            from: '幻听',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2438.JPG'
+        },
+        {
+            text: "面朝大海 我站成了大海 \n 你在我里面浮沉",
+            from: '摄影艺术',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2439.JPG'
+        },
+        {
+            text: "一座城市的神秘景点 \n 早让你拍腻",
+            from: '摄影艺术',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2440.JPG'
+        },
+        {
+            text: "星光点亮了 海水泛起皱褶 \n 晚风咸咸的 吹散你我身旁余热",
+            from: '星座书上',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2443.JPG'
+        },
+        {
+            text: "沿海岸奔跑 寻找属于我们的岛 \n 有一些问号 也许对你并不重要",
+            from: '星座书上',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2446.JPG'
+        },
+        {
+            text: "星座书上说我们不合 \n 金牛座的我配不上你的好",
+            from: '星座书上',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2447.JPG'
+        },
+        {
+            text: "真的爱情没法预料 \n 何必让你",
+            from: '星座书上',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2450.JPG'
+        },
+        {
+            text: "星座书上说我们不合 \n 最后我偷偷把那页撕掉",
+            from: '星座书上',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2451.JPG'
+        },
+        {
+            text: "嘿 世界一日千里 \n 嘿 可你已不关心",
+            from: '隔代',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2458.JPG'
+        },
+        {
+            text: "三月 一路烟霞 莺飞草长 \n 柳絮纷飞里看见了故乡",
+            from: '庐州月',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2468.JPG'
+        },
+        {
+            text: "饮一盏岁月留香 \n 唱一曲往事飞扬",
+            from: '燕归巢',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2469.JPG'
+        },
+        {
+            text: "别来无恙 你在心上",
+            from: '燕归巢',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2470.JPG'
+        },
+        {
+            text: "会在何处见到你 \n 莫非前尘已注定",
+            from: '宿敌',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2471.JPG'
+        },
+        {
+            text: "我借你的孤单 今生恐怕难还",
+            from: '宿敌',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2472.JPG'
+        },
+        {
+            text: "缠扰孤岛的雪雨 \n 飘飘洒洒谁来停",
+            from: '宿敌',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2473.JPG'
+        },
+        {
+            text: "当恩怨各一半 我怎么圈揽 \n 看灯笼血红染 寻仇已太晚",
+            from: '宿敌',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2474.JPG'
+        },
+        {
+            text: "寻不到花的折翼枯叶蝶 \n 永远也看不见凋谢",
+            from: '断桥残雪',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2479.JPG'
+        },
+        {
+            text: "断桥是否下过雪 \n 我望着湖面",
+            from: '断桥残雪',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2483.JPG'
+        },
+        {
+            text: "若是无缘再见 \n 白堤柳帘垂泪好几遍",
+            from: '断桥残雪',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2484.JPG'
+        },
+        {
+            text: "若是有缘再见 \n 断桥残雪沉默了语言",
+            from: '断桥残雪',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2485.JPG'
+        },
+        {
+            text: "弹指一挥人生苦短 \n 终点不明沿途风景要好好看",
+            from: '河山大好',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2486.JPG'
+        },
+        {
+            text: "忙忙忙忙忙忙 \n 忙出个什么所以然",
+            from: '河山大好',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2488.JPG'
+        },
+        {
+            text: "半生累 尽徒然 碑文完美有谁看 \n 隐居山水之间 誓与浮名散",
+            from: '山水之间',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2490.JPG'
+        },
+        {
+            text: "落花雨 你飘摇的美丽 \n 花香氤 把往日情勾起",
+            from: '山水之间',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2491.JPG'
+        },
+        {
+            text: "落花雨 你飘摇在天地 \n 晚风急 吹皱芳华太无情",
+            from: '山水之间',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2492.JPG'
+        },
+        {
+            text: "有些爱像断线纸鸢 \n 结局悲余手中线",
+            from: '半城烟沙',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2494.JPG'
+        },
+        {
+            text: "半城烟沙 随风而下 \n 手中还有 一缕牵挂",
+            from: '半城烟沙',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2496.JPG'
+        },
+        {
+            text: "天空好想下雨 \n 我好想住你隔壁",
+            from: '有何不可',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2497.JPG'
+        },
+        {
+            text: "它仅仅代表着 \n 我希望你快乐",
+            from: '有何不可',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2506.JPG'
+        },
+        {
+            text: "为你辗转反侧 \n 为你放弃世界有和不可",
+            from: '有何不可',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2507.JPG'
+        },
+        {
+            text: "湖面穿行的谬赞和妄断 \n 不过是通关之夜的辗转",
+            from: '通关',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2508.JPG'
+        },
+        {
+            text: "我感谢自己平凡 \n 敢爱敢恨没负担",
+            from: '通关',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2509.JPG'
+        },
+        {
+            text: "我感谢自己不凡 \n 可爱可恨都包揽",
+            from: '通关',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2510.JPG'
+        },
+        {
+            text: "英雄怕情长气短 \n 而我们停船靠岸 已通关",
+            from: '通关',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2512.JPG'
+        },
+        {
+            text: "你的笑像西瓜最中间那一勺的口感",
+            from: '我乐意',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2513.JPG'
+        },
+        {
+            text: "如果再看你一眼 \n 是否还会有感觉",
+            from: '素颜',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2517.JPG'
+        },
+        {
+            text: "我怀念 别怀念 \n 怀念也回不到从前",
+            from: '素颜',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2518.JPG'
+        },
+        {
+            text: "暴雨天 照逛街 \n 偷笑别人花了脸",
+            from: '素颜',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2525.JPG'
+        },
+        {
+            text: "我怀念 别怀念 \n 怀念也回不到从前",
+            from: '素颜',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2527.JPG'
+        },
+        {
+            text: "如果有天兜兜转转再一次相遇 \n 我一定会不顾一切紧紧抱着你",
+            from: '庞贝',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2530.JPG'
+        },
+        {
+            text: "你说回不去了 你在庞贝 \n 你不要忘了我也在庞贝",
+            from: '庞贝',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2531.JPG'
+        },
+        {
+            text: "你说时间到了 就要辞行",
+            from: '庞贝',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2535.JPG'
+        },
+        {
+            text: "红雨瓢泼泛起了回忆怎么潜 \n 你美目如当年 流传我心间",
+            from: '如果当时',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2537.JPG'
+        },
+        {
+            text: "渡口边最后一面洒下了句点 \n 与你若只如初见 何须感伤离别",
+            from: '如果当时',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2539.JPG'
+        },
+        {
+            text: "如果早知道那天是我们最后一面 \n 我绝不会和你谈论琐事浪费时间",
+            from: '如约而至',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2542.JPG'
+        },
+        {
+            text: "人生里看似偶然却又必经的告别 \n 无约而至 无人可免",
+            from: '如约而至',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2543.JPG'
+        },
+        {
+            text: "等到人已不再奔忙 等到心也不再轻狂",
+            from: '如约而至',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2544.JPG'
+        },
+        {
+            text: "等到记忆只剩精华 \n 等到笑容不掺伪装",
+            from: '如约而至',
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2545.JPG'
+        },
+        {
+            text: "我们相约老地方",
+            from: "如约而至",
+            fileUrl: 'http://image-space.thebestxt.cc/dlvae_photo/IMG_2546.JPG'
+        },
+    ],
+    photos: [
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2396.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2407.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2412.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2421.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2426.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2432.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2436.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2437.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2448.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2466.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2467.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2477.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2478.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2489.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2498.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2514.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2524.JPG",
+        "http://image-space.thebestxt.cc/dlvae_photo/IMG_2554.JPG",
     ]
 }
 
