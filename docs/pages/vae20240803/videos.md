@@ -17,10 +17,12 @@ navbar: false
 
 <ElButton @click="handleBack">← 返回上一页</ElButton>
 
-这个页面只提供视频的信息，你可以选择某一个视频，点击按钮进去预览和下载。
+视频太大了，CDN 流量没了 TAT。一宿跑了一百多块钱。
 
-每个视频的文件都很大，文件具体大小标注在预览/下载按钮上了。
-
-点击按钮跳转到下一个页面。下个页面就开始走流量了哦。请一定在有 wifi 的环境下观看。
+> 链接: https://pan.baidu.com/s/16sHLLZDj1Bng_X1s-UY72Q?pwd=75nf 提取码: 75nf 复制这段内容后打开百度网盘手机App，操作更方便哦
 
 <Videos></Videos>
+
+https://image-space.thebestxt.cc/dlvae_photo/IMG_2368.JPG-compress
+
+https://image-space.thebestxt.cc/dlvae_photo/IMG_2368.JPG
