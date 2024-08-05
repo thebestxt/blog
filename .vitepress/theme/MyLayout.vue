@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 
 const { Layout } = DefaultTheme
 import MusicPlayer from '../../components/MusicPlayer.vue'
+import CommentArea from '../../components/CommentArea.vue'
 </script>
 
 <template>
@@ -12,6 +13,9 @@ import MusicPlayer from '../../components/MusicPlayer.vue'
     </template> -->
     <template #nav-bar-content-after>
         <MusicPlayer></MusicPlayer>
+    </template>
+    <template #doc-after>
+      <CommentArea></CommentArea>
     </template>
   </Layout>
 </template>

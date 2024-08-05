@@ -1,5 +1,6 @@
 ---
 navbar: false
+xtComment: none
 ---
 
 <script setup>
