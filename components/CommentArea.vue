@@ -45,7 +45,7 @@ const page = ref(1)
 const listLoading = ref(false)
 const sendLoading = ref(false)
 const nomore = ref(false)
-const urlMd5 = ref(Spark.hash(`${location.host}${location.pathname}`))
+const urlMd5 = ref('')
 const list = ref([])
 
 const handleClean = () => {
@@ -133,6 +133,7 @@ onMounted(() => {
     if (xtComment.value === 'none') {
         return
     }
+    urlMd5.value = Spark.hash(`${location.host}${location.pathname}`)
     getList()
 })
 
