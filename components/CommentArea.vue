@@ -10,7 +10,7 @@ const xtComment = computed(() => {
     return !frontmatter.value.xtComment ? 'normal' : frontmatter.value.xtComment
 })
 
-const apiPrefix = 'http://mynbxuanbro.thebestxt.cc'
+const apiPrefix = 'https://mynbxuanbro.thebestxt.cc'
 
 const form = ref({
     name: '',
