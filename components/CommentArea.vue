@@ -1,6 +1,8 @@
 <script setup>
 import { useData } from 'vitepress'
-import { computed, ref, onMounted } from 'vue'
+// import { onBeforeRouteChange } from '../utils/extendVp.ejs'
+
+import { computed, ref, onMounted, inject } from 'vue'
 import { ElForm, ElFormItem, ElInput, ElButton, ElIcon, ElMessage, ElMessageBox, ElTag } from 'element-plus'
 import { Loading, Comment } from '@element-plus/icons-vue'
 import Spark from 'spark-md5'
@@ -11,6 +13,8 @@ const xtComment = computed(() => {
 })
 
 const apiPrefix = 'https://mynbxuanbro.thebestxt.cc'
+
+const onAfterRouteChange = inject('onAfterRouteChange')
 
 const form = ref({
     name: '',
@@ -70,6 +74,7 @@ const getList = () => {
         const res = await _res.json()
         console.log(res.data)
         if (res.code === 200) {
+            list.value = []
             if (res.data.count === 0) {
                 nomore.value = true
             } else {
@@ -129,12 +134,24 @@ const handlePrev = () => {
     getList()
 }
 
+const pageInit = () => {
+    urlMd5.value = Spark.hash(`${location.host}${location.pathname}`)
+    console.log('beforeMd5', location.host, location.pathname)
+    console.log('url_hash', urlMd5.value)
+
+    page.value = 1
+    getList()
+}
 onMounted(() => {
     if (xtComment.value === 'none') {
         return
     }
-    urlMd5.value = Spark.hash(`${location.host}${location.pathname}`)
-    getList()
+    pageInit()
+
+    onAfterRouteChange((to) => {
+        console.log('重新加载！')
+        pageInit()
+    }, 'comment_area_mounted')
 })
 
 </script>
