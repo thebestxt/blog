@@ -1,9 +1,44 @@
 <script setup>
+import SparkMD5 from "spark-md5"
+import { provide, ref } from 'vue'
+import { useRouter } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 
-const { Layout } = DefaultTheme
 import MusicPlayer from '../../components/MusicPlayer.vue'
 import CommentArea from '../../components/CommentArea.vue'
+
+const { Layout } = DefaultTheme
+const router = useRouter()
+
+const xtVpRouterBeforeChangeStack = ref({})
+router.onBeforeRouteChange = to => {
+    Object.values(xtVpRouterBeforeChangeStack.value).forEach(v => {
+        v && v(to)
+    })
+}
+const onBeforeRouteChange = (fn, label = null) => {
+    if (!label) {
+        label = SparkMD5.hash(`${Date.parse(new Date())}`)
+    }
+    xtVpRouterBeforeChangeStack.value[label] = fn
+}
+provide('onBeforeRouteChange', onBeforeRouteChange)
+
+const xtVpRouterAfterChangeStack = ref({})
+router.onAfterRouteChanged = to => {
+    Object.values(xtVpRouterAfterChangeStack.value).forEach(v => {
+        v && v(to)
+    })
+}
+const onAfterRouteChange = (fn, label = null) => {
+    if (!label) {
+        label = SparkMD5.hash(`${Date.parse(new Date())}`)
+    }
+    xtVpRouterAfterChangeStack.value[label] = fn
+}
+provide('onAfterRouteChange', onAfterRouteChange)
+
+
 </script>
 
 <template>
