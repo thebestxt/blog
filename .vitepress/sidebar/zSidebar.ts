@@ -378,12 +378,28 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 link: 'speed_done/'
             },
             {
+                text: '考试前夕',
+                link: 'before_exam2012/'
+            },
+            {
+                text: '阴雨季',
+                link: 'rainy_season/'
+            },
+            {
                 text: '人格分裂者',
                 link: 'many_me/'
             },
             {
                 text: '家[辉]',
                 link: 'home_light/'
+            },
+            {
+                text: '长大',
+                link: 'growup/'
+            },
+            {
+                text: '天坑',
+                link: 'skyhole/'
             },
             {
                 text: '劝退学',
@@ -402,16 +418,48 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 link: 'loserme/'
             },
             {
+                text: '愚人节大礼',
+                link: 'fool2012/'
+            },
+            {
                 text: '承诺篇－－对我的未来',
                 link: 'promise_for_myself/'
+            },
+            {
+                text: '生日纪',
+                link: 'birthday2012/'
+            },
+            {
+                text: '一年过后',
+                link: 'after1year/'
+            },
+            {
+                text: '苏幕遮、离愁',
+                link: 'smzlc/'
+            },
+            {
+                text: '小八班不灭',
+                link: 'class8nb/'
+            },
+            {
+                text: '那只是一些遗憾……',
+                link: 'justsad/'
             },
             {
                 text: '恋旧',
                 link: 'love_old/'
             },
             {
+                text: '未完待续——致那些终将逝去的时光',
+                link: 'tobecontinue2012/'
+            },
+            {
                 text: '梦之碎',
                 link: 'broken_dream/'
+            },
+            {
+                text: '毕业那年留下的一些……',
+                link: 'beforemiddleend/'
             },
             {
                 text: '曾经的纯真，终已不在',
@@ -420,21 +468,63 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             {
                 text: '那逝去的第三年',
                 link: 'missed_3year/'
+            }
+        ]
+    },
+    {
+        text: '童年开端',
+        collapsed: true,
+        items: [
+            {
+                text: '关于：童年开端',
+                link: 'from_children'
             },
             {
-                text: '小喷某国的身份证制度',
-                link: 'sb_idc/'
+                text: '开学前夕，以我残存的感情……',
+                link: 'beforeschool2011/'
+            },
+            {
+                text: '静、夜、思',
+                link: 'quietnight/'
             },
             {
                 text: '第三年……',
                 link: 'third_year/'
             },
             {
+                text: '小喷某国的身份证制度',
+                link: 'sb_idc/'
+            },
+            {
+                text: '专辑《我们都忐忑》七夕激情发行',
+                link: 'musicalbum2011/'
+            },
+            {
+                text: '再喷喷有爱的TX代理的DNF',
+                link: 'rubbishdnf3/'
+            },
+            {
+                text: '再喷TX代理的DNF',
+                link: 'rubbishdnf2/'
+            },
+            {
+                text: '小喷一下TX代理的垃圾DNF',
+                link: 'rubbishdnf/'
+            },
+            {
+                text: '谈情',
+                link: 'aboutlove2/'
+            },
+            {
+                text: '实况转播恶心物理课',
+                link: 'sbphiscial/'
+            },
+            {
                 text: '我想我的同学们',
                 link: 'miss_classmates/'
             },
             {
-                text: '再热血一把',
+                text: '我不走，因为不到时候',
                 link: 'burn_again/'
             },
             {
@@ -442,8 +532,76 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 link: 'before_add_test/'
             },
             {
+                text: '自嘲',
+                link: 'fuckme/'
+            },
+            {
                 text: '净',
                 link: 'clean/'
+            },
+            {
+                text: '兄弟，如果你累了，我就停下来陪你坐一会。',
+                link: 'ifyoutiredbro/'
+            },
+            {
+                text: '未完,待续......Tobecontinue',
+                link: 'tobecontinue/'
+            },
+            {
+                text: '另外的两个孩子的故事',
+                link: 'another2sbchild/'
+            },
+            {
+                text: '明天考试，练练手',
+                link: 'practicefortomorrow/'
+            },
+            {
+                text: '找人写作业就找这样的',
+                link: 'helpmeforhomework/'
+            },
+            {
+                text: '无限惆怅',
+                link: 'infinatesad/'
+            },
+            {
+                text: '我的未来畅想',
+                link: 'myfuturedream/'
+            },
+            {
+                text: '期中考试之后',
+                link: 'aftermiddleexam/'
+            },
+            {
+                text: '什么世道…',
+                link: 'wftworld/'
+            },
+            {
+                text: '兄弟，我这一切只为你！',
+                link: 'onlyforyoubro/'
+            },
+            {
+                text: '悲',
+                link: 'saidddd/'
+            },
+            {
+                text: '天会灰',
+                link: 'graysky/'
+            },
+            {
+                text: '夜深了',
+                link: 'deepnight/'
+            },
+            {
+                text: '11月啦～',
+                link: 'nov2010/'
+            },
+            {
+                text: '太爽了！！！~~~~~~',
+                link: 'sooooothai/'
+            },
+            {
+                text: '捅捅语录',
+                link: 'ttsaid/'
             },
             {
                 text: '那个枫叶满地的秋天，孤凄悲凉',
@@ -454,40 +612,192 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 link: 'sbpoem/'
             },
             {
+                text: '本人生在95年',
+                link: 'bornin95/'
+            },
+            {
+                text: '还六天开学......',
+                link: '6toschool/'
+            },
+            {
+                text: '16岁那年的雨季',
+                link: 'rainy16/'
+            },
+            {
+                text: '悲剧，全社会的悲剧',
+                link: 'sharkspareall/'
+            },
+            {
+                text: '哥我考完了！！',
+                link: 'examdone/'
+            },
+            {
+                text: '煎熬。。。。',
+                link: 'kljaslfhdoih/'
+            },
+            {
+                text: '明天考试了......',
+                link: 'examtomorrow/'
+            },
+            {
                 text: '暑假，上学？社会…………',
                 link: 'summer_school/'
+            },
+            {
+                text: '化魔 开始',
+                link: 'becomedevil/'
+            },
+            {
+                text: 'alone',
+                link: 'alone2010/'
+            },
+            {
+                text: '说好的考好的',
+                link: 'whatexam/'
+            },
+            {
+                text: '望国民胡扯',
+                link: 'gmsaywhat/'
+            },
+            {
+                text: '转变',
+                link: 'change2010/'
+            },
+            {
+                text: '世道不一样了啊',
+                link: 'different_world/'
+            },
+            {
+                text: 'never',
+                link: 'never2010/'
+            },
+            {
+                text: '真没劲',
+                link: 'real_boring/'
+            },
+            {
+                text: '赳结。。。。。。',
+                link: 'jj2010/'
+            },
+            {
+                text: '哈哈哈哈哈哈',
+                link: 'hhhhhhh/'
+            },
+            {
+                text: '期中ABCDE',
+                link: 'middleABCDE/'
+            },
+            {
+                text: '小学的生活',
+                link: 'life_of_primarys/'
+            },
+            {
+                text: '我们太小了',
+                link: 'we_are_so_young/'
+            },
+            {
+                text: '哭',
+                link: 'cry2010/'
+            },
+            {
+                text: '杂文',
+                link: 'everything_article/'
             },
             {
                 text: '如果你真的走了——敬燃哥',
                 link: 'lhr_will_go/'
             },
             {
-                text: '两个孩子的故事',
-                link: 'two_children/'
-            },
-            {
                 text: '我们还小',
                 link: 'we_sb_child/'
+            },
+            {
+                text: '两个孩子的故事',
+                link: 'two_children/'
             },
             {
                 text: '一个寒假的感悟',
                 link: 'winter_holiday/'
             },
             {
+                text: '过年吼',
+                link: 'newyear2010_2/'
+            },
+            {
+                text: '过年啦',
+                link: 'newyear2010/'
+            },
+            {
+                text: '心痛2009，心酸2010',
+                link: '20092010/'
+            },
+            {
+                text: '命苦的我！~~~~',
+                link: 'poor_me/'
+            },
+            {
+                text: '2009···',
+                link: 'heartache2009/'
+            },
+            {
+                text: '我擦了',
+                link: 'wtffff/'
+            },
+            {
+                text: '我靠',
+                link: 'wtfff/'
+            },
+            {
+                text: '终于考完了',
+                link: 'exam_finally_finish/'
+            },
+            {
                 text: '暑假啊~~~',
                 link: 'summer_holiday/'
+            },
+            {
+                text: '这世道~~~',
+                link: 'thisworld/'
             },
             {
                 text: '这一夜………………',
                 link: 'thisnight/'
             },
             {
+                text: '是死是活？',
+                link: 'die_or_alive/'
+            },
+            {
                 text: '中学生版《狂人日记》',
                 link: 'crazy_direy/'
             },
             {
+                text: '没意思啊',
+                link: 'boring/'
+            },
+            {
+                text: '唉~~~',
+                link: 'aiiii/'
+            },
+            {
                 text: '成长的脚步',
                 link: 'grow_step/'
+            },
+            {
+                text: '一年一度的生日……',
+                link: 'birthday2009/'
+            },
+            {
+                text: '再见了，我的寒假',
+                link: 'bye_winter/'
+            },
+            {
+                text: '同甘共苦的兄弟姐妹们来看看',
+                link: 'seeme/'
+            },
+            {
+                text: '论爱',
+                link: 'aboutlove/'
             },
             {
                 text: '毕业离歌',
