@@ -191,12 +191,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                     }
                 ]
             },
-        ]
-    },
-    {
-        text: '毕业后的第一个半年',
-        collapsed: true,
-        items: [
             {
                 text: '今年的计划',
                 link: 'plan2019/'
@@ -310,12 +304,12 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
-        text: '很久远的日志归档 其二',
+        text: '夜晚，秋天的海边',
         collapsed: true,
         items: [
             {
-                text: '关于：很久远的日志归档 其二',
-                link: 'qzone_archive_about'
+                text: '关于：夜晚，秋天的海边',
+                link: 'qzone_archive_about',
             },
             {
                 text: '希望与告别',
@@ -420,16 +414,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             {
                 text: '速成',
                 link: 'speed_done/'
-            },
-        ]
-    },
-    {
-        text: '很久远的日志归档 其一',
-        collapsed: true,
-        items: [
-            {
-                text: '关于：很久远的日志归档 其一',
-                link: 'about_qzone1',
             },
             {
                 text: '完结',
