@@ -310,11 +310,11 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
-        text: '很久远的日志归档',
+        text: '很久远的日志归档 其二',
         collapsed: true,
         items: [
             {
-                text: '关于：很久远的日志归档',
+                text: '关于：很久远的日志归档 其二',
                 link: 'qzone_archive_about'
             },
             {
@@ -346,12 +346,44 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 link: 'comming_summer/'
             },
             {
+                text: '贴图狂魔',
+                link: 'picture_devil/'
+            },
+            {
+                text: '打鸡血',
+                link: 'hitchickblood/'
+            },
+            {
                 text: '再热血一把',
                 link: 'reburn/'
             },
             {
                 text: '重生',
                 link: 'reborn/'
+            },
+            {
+                text: '-199d',
+                link: 'min199d/'
+            },
+            {
+                text: '逆袭',
+                link: 'counterattack/'
+            },
+            {
+                text: '刷题狂',
+                link: 'doquestionking/'
+            },
+            {
+                text: '吐槽时间之五',
+                link: 'balatime5/'
+            },
+            {
+                text: '释然',
+                link: 'hooooo/'
+            },
+            {
+                text: '饯别 之二',
+                link: 'saybyebye2/'
             },
             {
                 text: '吐槽时间 之四',
@@ -374,8 +406,114 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 link: 'exam_note/'
             },
             {
+                text: '伴狗',
+                link: 'withdogs/'
+            },
+            {
+                text: '现状',
+                link: 'currentstatus/'
+            },
+            {
+                text: '饯别',
+                link: 'saybyebye/'
+            },
+            {
                 text: '速成',
                 link: 'speed_done/'
+            },
+        ]
+    },
+    {
+        text: '很久远的日志归档 其一',
+        collapsed: true,
+        items: [
+            {
+                text: '关于：很久远的日志归档 其一',
+                link: 'about_qzone1',
+            },
+            {
+                text: '完结',
+                link: 'highschoolc1finish/'
+            },
+            {
+                text: '寒假呵呵',
+                link: 'winterhollydayhehe/'
+            },
+            {
+                text: '春风过 万物生',
+                link: 'springcoming/'
+            },
+            {
+                text: '冬风起……',
+                link: 'winter_wind_come/'
+            },
+            {
+                text: '花谢,花飞，花散',
+                link: 'flower_goes/'
+            },
+            {
+                text: '继续天坑',
+                link: 'continue_skyhole/'
+            },
+            {
+                text: '无限黑暗',
+                link: 'infinate_darkness/'
+            },
+            {
+                text: '终结',
+                link: 'shutdown2012/'
+            },
+            {
+                text: '风扬沙',
+                link: 'windsand/'
+            },
+            {
+                text: '我还记得……',
+                link: 'istillremember/'
+            },
+            {
+                text: '你忘了么？',
+                link: 'didyouforget/'
+            },
+            {
+                text: '随',
+                link: 'following/'
+            },
+            {
+                text: '永念 9.6',
+                link: 'miss96fevr/'
+            },
+            {
+                text: '夜越黑，秋越冷',
+                link: 'dark_and_cold/'
+            },
+            {
+                text: '未来么……',
+                link: 'futureme/'
+            },
+            {
+                text: '黑暗游戏',
+                link: 'darkgame/'
+            },
+            {
+                text: '男人',
+                link: 'manwhatcanisay/'
+            },
+            {
+                text: '心理性死亡',
+                link: 'heartdie/'
+            },
+            {
+                text: '纯白色',
+                link: 'purewhite/'
+            },
+            {
+                text: '永恒的痛',
+                link: 'painforever/'
+            },
+            {
+                text: '@H’ 把我唱给你听',
+                link: 'singtohan/'
             },
             {
                 text: '考试前夕',
