@@ -6,6 +6,7 @@ import { computed, ref, onMounted, inject } from 'vue'
 import { ElForm, ElFormItem, ElInput, ElButton, ElIcon, ElMessage, ElMessageBox, ElTag } from 'element-plus'
 import { Loading, Comment } from '@element-plus/icons-vue'
 import Spark from 'spark-md5'
+import apiSign from './apiSign'
 
 const { frontmatter } = useData()
 const xtComment = computed(() => {
@@ -13,6 +14,7 @@ const xtComment = computed(() => {
 })
 
 const apiPrefix = 'https://mynbxuanbro.thebestxt.cc'
+// const apiPrefix = 'http://127.0.0.1:7001'
 
 const onAfterRouteChange = inject('onAfterRouteChange')
 
@@ -69,7 +71,13 @@ const processTime = v => {
 
 const getList = () => {
     listLoading.value = true
-    fetch(`${apiPrefix}/blog/comment/get?page=${page.value}&url_md5=${urlMd5.value}`).then(async _res => {
+    const { headers, queryString } = apiSign({
+        page: page.value,
+        url_md5: urlMd5.value
+    })
+    console.log('queryString', queryString)
+    
+    fetch(`${apiPrefix}/blog/comment/get?${queryString}`, { headers }).then(async _res => {
         listLoading.value = false
         const res = await _res.json()
         console.log(res.data)
@@ -98,17 +106,19 @@ const handleSend = async () => {
         }
         
         sendLoading.value = true
+        const { headers, originData } = apiSign({
+            url_md5: urlMd5.value,
+            name: form.value.name,
+            email: form.value.email,
+            content: form.value.content
+        })
         fetch(`${apiPrefix}/blog/comment/send`, {
             method: 'post',
             headers: {
                 'Content-Type': 'application/json',
+                ...headers
             },
-            body: JSON.stringify({
-                url_md5: urlMd5.value,
-                name: form.value.name,
-                email: form.value.email,
-                content: form.value.content
-            })
+            body: JSON.stringify(originData)
         }).then(async _res => {
             const res = await _res.json()
             if (res.code === 200) {
