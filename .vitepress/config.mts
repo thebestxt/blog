@@ -36,6 +36,11 @@ export default defineConfig({
         timeZone: 'Asia/Shanghai',
       }
     },
-    search: searchConfig
+    search: searchConfig,
+    sidebarMenuLabel: '目录',
+    returnToTopLabel: '回到顶部',
+    outline: {
+      label: '本页目录'
+    },
   }
 })
