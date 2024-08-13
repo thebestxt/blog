@@ -5,64 +5,66 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '技术学习笔记 - 前言',
         link: 'frontend/'
     },
-
-    { text: '以窗口为单位的后台管理系统', link: 'chip/backend_like_window.md' },
-    { text: '正则匹配中的 lastIndex 问题', link: 'chip/reg_bug_last_index.md' },
-    { text: '文件分片和计算哈希', link: 'chip/file_chunk_hash.md' },
-    { text: '深度克隆/深拷贝', link: 'chip/deep_clone.md' },
-    { text: '生成随机图片', link: 'chip/rand_img.md' },
-    { text: 'CSS 下划线动画', link: 'chip/css_dline_anim.md' },
-    { text: 'JS 中的引用传递', link: 'chip/pass_params' },
-    { text: '动态执行 JS', link: 'chip/active_js' },
     {
-        text: '前端基础',
+        text: 'HTML',
         collapsed: false,
         items: [
-            { text: 'HTML 基础', link: 'hcj/' },
-            {
-                text: 'CSS',
-                collapsed: false,
-                items: [
-                    { text: 'CSS 基础', link: 'basecss/' },
-                    { text: '元素居中', link: 'basecss/css_center' },
-                ]
-            },
-            {
-                text: 'JavaScript',
-                collapsed: false,
-                items: [
-                    { text: 'JavaScript 基础', link: 'basejs/' },
-                    { text: 'JavaScript 基础语法', link: 'basejs/base_grammer' },
-                    { text: 'JavaScript 常见用途', link: 'basejs/js_usecase' },
-                    { text: 'JavaScript 数组', link: 'jsarray/' }
-                ]
-            },
+            { text: 'HTML 基础', link: 'hcj/' }
         ]
     },
-    
+    {
+        text: 'CSS',
+        collapsed: false,
+        items: [
+            { text: '元素居中', link: 'basecss/css_center' },
+            { text: 'CSS 下划线动画', link: 'css_dline_anim.md' },
+        ]
+    },
+    {
+        text: 'JavaScript',
+        collapsed: false,
+        items: [
+            { text: 'JavaScript 基础', link: 'basejs/' },
+            { text: 'JavaScript 基础语法', link: 'basejs/base_grammer' },
+            { text: 'JavaScript 常见用途', link: 'basejs/js_usecase' },
+            { text: 'JavaScript 数组', link: 'jsarray/' },
+            { text: 'JS 中的引用传递', link: 'pass_params' },
+            { text: '动态执行 JS', link: 'active_js' },
+            { text: '正则匹配中的 lastIndex 问题', link: 'reg_bug_last_index.md' },
+            { text: '文件分片和计算哈希', link: 'file_chunk_hash.md' },
+            { text: '生成随机图片', link: 'rand_img.md' },
+            { text: '深度克隆/深拷贝', link: 'deep_clone.md' },
+            { text: '元素的尺寸', link: 'element-size.md' },
+            { text: 'FLIP 动画', link: 'flip-animation.md' },
+            { text: '交换两个变量的值', link: 'swap-variable.md' },
+            
+        ]
+    },
     {
         text: 'Vue',
         collapsed: false,
         items: [
             { text: 'Vue 基础', link: 'basevue/' },
-            { text: 'Vue 组件间传值', link: 'components_params/' }
+            // { text: 'Vue 组件间传值', link: 'components_params/' },
+            { text: '以窗口为单位的后台管理系统', link: 'backend_like_window.md' },
+
         ]
     },
-    {
-        text: 'TypeScript',
-        collapsed: false,
-        items: [
-            { text: 'TS 基础语法', link: 'basets/' }
-        ]
-    },
-    {
-        text: 'Webpack & Vite',
-        collapsed: false,
-        items: [
-            { text: '一套最通用的 webpack 配置', link: 'base_webpack_config/' },
-            { text: 'Vite 基础配置', link: 'base_vite/' }
-        ]
-    },
+    // {
+    //     text: 'TypeScript',
+    //     collapsed: false,
+    //     items: [
+    //         { text: 'TS 基础语法', link: 'basets/' }
+    //     ]
+    // },
+    // {
+    //     text: 'Webpack & Vite',
+    //     collapsed: false,
+    //     items: [
+    //         { text: '一套最通用的 webpack 配置', link: 'base_webpack_config/' },
+    //         { text: 'Vite 基础配置', link: 'base_vite/' }
+    //     ]
+    // },
     {
         text: '小游戏',
         collapsed: false,

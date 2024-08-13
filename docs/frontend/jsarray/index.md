@@ -46,3 +46,14 @@ console.log(sliced); // [2, 3]
 + flatMap
 
 + at：相当于array[index]，但可以处理负索引和超出最大长度的索引。
+
+## 数组去重
+
+```js
+const a = [1, 1, 2, 3, 4, 5, 5, 5]
+const b = [...new Set(a)]
+console.log(a)
+// [1, 1, 2, 3, 4, 5, 5, 5]
+console.log(b)
+// [1, 2, 3, 4, 5]
+```
