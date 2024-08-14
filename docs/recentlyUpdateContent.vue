@@ -124,8 +124,19 @@ const list = computed(() => {
             }
             .files {
                 margin-top: 20px;
+                display: flex;
+                flex-direction: column;
                 .title {
                     font-size: medium;
+                    margin-bottom: 10px;
+                }
+                .file-item {
+                    margin-bottom: 5px;
+                    text-decoration: none;
+                    
+                    &::before {
+                        content: '> ';
+                    }
                 }
             }
         }
