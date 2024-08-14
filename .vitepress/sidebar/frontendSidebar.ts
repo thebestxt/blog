@@ -18,6 +18,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         items: [
             { text: '元素居中', link: 'basecss/css_center' },
             { text: 'CSS 下划线动画', link: 'css_dline_anim.md' },
+            { text: 'Houdini API', link: 'houdini/' },            
         ]
     },
     {
@@ -37,7 +38,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '元素的尺寸', link: 'element-size.md' },
             { text: 'FLIP 动画', link: 'flip-animation.md' },
             { text: '交换两个变量的值', link: 'swap-variable.md' },
-            
         ]
     },
     {
