@@ -50,13 +50,14 @@ const sidebar: DefaultTheme.SidebarItem[] = [
 
         ]
     },
-    // {
-    //     text: 'TypeScript',
-    //     collapsed: false,
-    //     items: [
-    //         { text: 'TS 基础语法', link: 'basets/' }
-    //     ]
-    // },
+    {
+        text: 'Rust',
+        collapsed: false,
+        items: [
+            { text: '猜数游戏', link: 'rust/guessing_number/' },
+            { text: '变量', link: 'rust/variables/' }
+        ]
+    },
     // {
     //     text: 'Webpack & Vite',
     //     collapsed: false,
