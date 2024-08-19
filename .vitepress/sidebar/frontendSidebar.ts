@@ -55,7 +55,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         collapsed: false,
         items: [
             { text: '猜数游戏', link: 'rust/guessing_number/' },
-            { text: '变量', link: 'rust/variables/' }
+            { text: '变量', link: 'rust/variables/' },
+            { text: '基于 Tarui 的 JsBridge', link: 'rust/tauri-jsbridge' }
         ]
     },
     // {
