@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about'
     },
     {
+        text: '第一次的演唱会',
+        link: 'afterconcert/'
+    },
+    {
         text: '暑假结束',
         link: 'gap_year_end/'
     },
