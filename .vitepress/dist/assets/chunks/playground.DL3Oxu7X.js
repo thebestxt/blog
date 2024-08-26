@@ -1,0 +1,1 @@
+import{o as t,c as a,m as r,F as c}from"./framework.ZG2h3JVu.js";const o=["href"],n=["src"],m={__name:"playground",props:["src"],setup(s){const e=s;return(p,_)=>(t(),a(c,null,[r("a",{target:"_blank",href:e.src},"在演练场中查看代码",8,o),r("iframe",{src:e.src,style:{width:"100%","min-height":"400px","margin-top":"10px"}},null,8,n)],64))}};export{m as _};
