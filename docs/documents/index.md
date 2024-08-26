@@ -11,6 +11,8 @@ outline: false
 
 [Vue 设计模式](vue-patterns/about)
 
+[JS 设计模式](vanilla-patterns/about)
+
 ## 概述
 
 出于对开源、开放的热爱，以及想要为世界做点什么贡献的想法，一直对做文档很有兴趣。曾经在 LearnKu 参与了很多文档的翻译，这种把文档分成一块一块的大家一起来翻译的感觉真的很棒。
