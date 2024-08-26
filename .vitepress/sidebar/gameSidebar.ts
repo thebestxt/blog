@@ -102,6 +102,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                 link: 'sr/awards/list',
             }
         ]
+    },
+    {
+        text: '游戏 ROM 收藏',
+        link: 'gamerom/'
     }
 ]
 
