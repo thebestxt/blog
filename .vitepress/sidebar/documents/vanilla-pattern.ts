@@ -42,7 +42,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: 'Performance Patterns',
         items: [
             { text: 'Bundle Splitting', link: 'bundle-splitting' },
-            { text: 'Compressing JavaScript', link: 'compressing' },
+            { text: 'Compressing JavaScript', link: 'compression' },
             { text: 'Dynamic Import', link: 'dynamic-import' },
             { text: 'Import On Interaction', link: 'import-on-interaction' },
             { text: 'Import On Visibility', link: 'import-on-visibility' },
