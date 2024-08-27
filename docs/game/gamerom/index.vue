@@ -31,6 +31,8 @@ const dirs = [
 
 const list = ref([])
 
+// const apiHost = 'http://127.0.0.1:7001'
+const apiHost = 'https://mynbxuanbro.thebestxt.cc'
 const init = () => {
     list.value = dirs.map(dir => {
         return {
@@ -38,15 +40,25 @@ const init = () => {
             value: dir.value,
             games: dir.games.map(game => {
                 return {
-                    name: game.key.replaceAll(`gamerom/${dir.label}/`, '').replaceAll('.zip', ''),
+                    name: game.key.replaceAll(`gamerom/${dir.value}/`, '').replaceAll('.zip', ''),
                     key: game.key,
-                    url: `http://127.0.0.1:7001/blog/gameroom/log?data=${btoa(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}`,
+                    url: `${apiHost}/blog/gamerom/log?data=${btoa(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}&mode=check`,
                     hash: game.hash,
                     fsize: game.fsize,
                     mimeType: game.mimeType
                 }
-            })
+            }).filter(v => !!v.name)
         }
+    })
+}
+
+const handleNav = (v) => {
+    const top = document.getElementById(`category-title-${v.value}`).offsetTop
+    console.log(v, top)
+    
+    window.scrollTo({
+        behavior: 'smooth',
+        top
     })
 }
 onMounted(() => {
@@ -56,11 +68,38 @@ onMounted(() => {
 
 <template>
     <div class="gamerom-container">
+        <div class="column">
+            <h3 class="column-title">导航</h3>
+            <div
+                v-for="(v, k) in list"
+                :key="k"
+                class="column-item"
+                @click="handleNav(v)">
+                {{ v.label }} (共{{ v.games.length }}个)
+            </div>
+        </div>
         <div
             v-for="(v, k) in list"
             :key="k"
             class="game-category">
-            <div class="category-title">{{ v.label }}</div>
+            <!-- <slot class="category-title" name="categoryTitle" :cv="v.value" :cl="v.label"></slot> -->
+            <h3 :id="`category-title-${v.value}`">{{ v.label }}</h3>
+            <table :class="['game-table', `game-table-${v.value}`]">
+                <tr>
+                    <th>游戏名</th>
+                    <th>Hash</th>
+                    <th>文件大小</th>
+                    <th>文件类型</th>
+                </tr>
+                <tr
+                    v-for="(vv, kk) in v.games"
+                    :key="kk">
+                    <td><a :href="vv.url" target="_blank">{{ vv.name }}</a></td>
+                    <td>{{ vv.hash }}</td>
+                    <td>{{ vv.fsize }}</td>
+                    <td>{{ vv.mimeType }}</td>
+                </tr>
+            </table>
         </div>
     </div>
 </template>
@@ -70,6 +109,21 @@ onMounted(() => {
     .music-player-container,
     .VPDocFooter {
         display: none;
+    }
+
+    .gamerom-container {
+        .column {
+            .column-title {
+                margin-bottom: 20px;
+            }
+            .column-item {
+                cursor: pointer;
+                font-weight: 700;
+                &:hover {
+                    text-decoration: underline
+                }
+            }
+        }
     }
 }
 </style>

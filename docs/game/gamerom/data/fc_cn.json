@@ -210,46 +210,6 @@
         "md5": "da9e2182a8c392f6527636015dd63f1c"
     },
     {
-        "key": "gamerom/fc_cn/PS1CH002.rar",
-        "hash": "lkecH0P6lhg_vJSxqpec__ga_sc2",
-        "fsize": 70450916,
-        "mimeType": "application/x-rar-compressed",
-        "putTime": 17246583394743596,
-        "type": 0,
-        "status": 0,
-        "md5": "d5a301f2982397dee81ab590c524ce6c"
-    },
-    {
-        "key": "gamerom/fc_cn/PS1CH003.rar",
-        "hash": "lrGESqkTqD_9_PqY7ggG40ZmJ4Mg",
-        "fsize": 86210868,
-        "mimeType": "application/x-rar-compressed",
-        "putTime": 17246583426394798,
-        "type": 0,
-        "status": 0,
-        "md5": "a52601a815235261f9340880aa43efe3"
-    },
-    {
-        "key": "gamerom/fc_cn/PS1CH005.rar",
-        "hash": "lvgKIx0wmflOn4p1fPoMf-aeJVRf",
-        "fsize": 21532161,
-        "mimeType": "application/x-rar-compressed",
-        "putTime": 17246583277351952,
-        "type": 0,
-        "status": 0,
-        "md5": "ce082322f58b8b5f424f3a8441e85930"
-    },
-    {
-        "key": "gamerom/fc_cn/PS1CH007.rar",
-        "hash": "lkU61NAajbgMjttgO4oka4fUdkOH",
-        "fsize": 26076973,
-        "mimeType": "application/x-rar-compressed",
-        "putTime": 17246583336366928,
-        "type": 0,
-        "status": 0,
-        "md5": "2bc0e29718c52f67fedc01770f30c0fd"
-    },
-    {
         "key": "gamerom/fc_cn/Q波特(v2020)(简)[虫虫](US)[ACT](0.5Mb).zip",
         "hash": "FoRb-mbAQjtrj2XGQyXWFknRqWL2",
         "fsize": 28062,
