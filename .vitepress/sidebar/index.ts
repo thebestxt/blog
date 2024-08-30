@@ -4,8 +4,8 @@ import meetingSidebar from './meetingSidebar'
 import photoSidebar from './photoSidebar'
 import zSidebar from './zSidebar'
 import gameSidebar from './gameSidebar'
-import knowledgeChip from './knowledgeChip'
 import Documents from './documents'
+import Toolbox from './toolboxSidebar'
 
 export default {
     '/frontend/': {
@@ -31,6 +31,10 @@ export default {
     '/game/': {
         base: '/game/',
         items: gameSidebar
+    },
+    '/toolbox/': {
+        base: '/toolbox/',
+        items: Toolbox
     },
     ...Documents
 }

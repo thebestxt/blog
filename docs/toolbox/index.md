@@ -6,6 +6,14 @@ hero:
   tagline: 一些实用性小功能，为了自用，集成在这里
 ---
 
+<script setup>
+import { toolboxList } from '../../.vitepress/sidebar/toolboxSidebar'
+</script>
+
 # 工具箱导航
 
-+ [JSON 格式化](json/)
+<ul>
+    <li v-for="(v, k) in toolboxList" :key="k">
+        <a :href="`/toolbox/${v.link}`">{{ v.text }}</a>
+    </li>
+</ul>
