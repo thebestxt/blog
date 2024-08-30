@@ -15,6 +15,7 @@ let nav: DefaultTheme.NavItem[] = [
       { text: '面试笔记', link: '/meeting/meeting/', activeMatch: '/meeting/' },
       { text: '旧博客归档', link: '/archive/', activeMatch: '/archive/' },
       { text: '文档站', link: '/documents/', activeMatch: '/documents/' },
+      { text: '工具箱', link: '/toolbox/', activeMatch: '/toolbox/' },
     ])
   },
   // { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
