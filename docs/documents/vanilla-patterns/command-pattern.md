@@ -2,11 +2,16 @@
 import Playground from './playground.vue'
 </script>
 
-# Command Pattern
+<!-- # Command Pattern -->
+# 命令模式
 
-With the **Command Pattern**, we can decouple objects that execute a certain task from the object that calls the method.
+通过**命令模式**，我们可以将执行具体的任务的对象和调用该任务的对象解耦。
 
-Let’s say we have an online food delivery platform. Users can place, track, and cancel orders.
+<!-- With the **Command Pattern**, we can decouple objects that execute a certain task from the object that calls the method. -->
+
+假设我们有一个在线视频配送平台，用户可以下单、跟踪和取消订单。
+
+<!-- Let’s say we have an online food delivery platform. Users can place, track, and cancel orders. -->
 
 ```javascript
 class OrderManager() {
@@ -16,21 +21,26 @@ class OrderManager() {
 
   placeOrder(order, id) {
     this.orders.push(id)
-    return `You have successfully ordered ${order} (${id})`;
+    // return `You have successfully ordered ${order} (${id})`;
+    return `你已成功点单 ${order} (${id})`;
   }
 
   trackOrder(id) {
-    return `Your order ${id} will arrive in 20 minutes.`
+    // return `Your order ${id} will arrive in 20 minutes.`
+    return `你的订单 ${id} 将在 20 分钟后送达。`
   }
 
   cancelOrder(id) {
     this.orders = this.orders.filter(order => order.id !== id)
-    return `You have canceled your order ${id}`
+    return `你已成功取消订单 ${id}`
+    // return `You have canceled your order ${id}`
   }
 }
 ```
 
-On the `OrderManager` class, we have access to the `placeOrder`, `trackOrder` and `cancelOrder` methods. It would be totally valid JavaScript to just use these methods directly!
+在 `OrderManager` 类中，我们创建了 `placeOrder`、`trackOrder` 和 `cancelOrder` 方法。它们在 JavaScript 中完全可用，并且可以直接调用。
+
+<!-- On the `OrderManager` class, we have access to the `placeOrder`, `trackOrder` and `cancelOrder` methods. It would be totally valid JavaScript to just use these methods directly! -->
 
 ```javascript
 const manager = new OrderManager();
@@ -39,6 +49,8 @@ manager.placeOrder("Pad Thai", "1234");
 manager.trackOrder("1234");
 manager.cancelOrder("1234");
 ```
+
+
 
 However, there are downsides to invoking the methods directly on the `manager` instance. It could happen that we decide to rename certain methods later on, or the functionality of the methods change.
 
