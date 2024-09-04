@@ -28,6 +28,8 @@ date: 2019-07-29 11:10:06
 
 ## 大神链接
 
+[0xJacky](https://jackyu.cn/?from=thebestxt.cc)
+
 [土豆不好吃：Remember me](https://dmesg.app/about-me/?from=thebestxt.cc)
 
 [翁天信：爱好旅行、摄影、设计、和编程的自学者](https://www.dandyweng.com/?from=thebestxt.cc)
