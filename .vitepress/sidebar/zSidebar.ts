@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about'
     },
     {
+        text: '怕鬼',
+        link: 'scare/'
+    },
+    {
         text: '第一次的演唱会',
         link: 'afterconcert/'
     },
