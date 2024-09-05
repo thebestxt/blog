@@ -10,6 +10,8 @@ date: 2019-07-29 11:10:06
 
 虽然我很菜，但是也希望可以和更多人交换友链。
 
+[0xJacky](https://jackyu.cn/?from=thebestxt.cc)
+
 [狗袋](https://zwx.info/?from=thebestxt.cc)
 
 [Patrick Jun's Blog](https://www.zzboy.cn/?from=thebestxt.cc)
