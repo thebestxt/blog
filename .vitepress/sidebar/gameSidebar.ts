@@ -106,6 +106,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '游戏 ROM 收藏',
         link: 'gamerom/'
+    },
+    {
+        text: '黑神话悟空：白金奖杯和全图鉴',
+        link: 'wukong/award/index.md'
     }
 ]
 
