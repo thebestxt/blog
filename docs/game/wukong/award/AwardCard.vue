@@ -8,9 +8,7 @@ const props = defineProps({
 
 const calcContent = v => {
     let content = v.content
-    console.log('v.content', v.content, v.url)
     v.url && v.url.forEach(vv => {
-        console.log('vv', vv)
         content = content.replaceAll(vv.title, `<a href="${vv.link}" target="_blank">${vv.title}</a>`)
     })
     return content
