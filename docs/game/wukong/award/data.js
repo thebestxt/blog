@@ -253,3 +253,1341 @@ export const awards = [
         content: ''
     }
 ]
+
+// 青蛙
+export const frogs = [
+    {
+        name: '波里个浪',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_4.shtml'
+    },
+    {
+        name: '浪里个波',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_19.shtml'
+    },
+    {
+        name: '浪里个浪',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_38.shtml'
+    },
+    {
+        name: '波里个波',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_54.shtml'
+    },
+    {
+        name: '波浪浪',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_72.shtml'
+    },
+    {
+        name: '浪波波',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_83.shtml'
+    },
+]
+
+// 四渎龙王
+export const loongs = [
+    {
+        name: '赤髯龙',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_8.shtml'
+    },
+    {
+        name: '小骊龙',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_24.shtml'
+    },
+    {
+        name: '亢金龙',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_40.shtml'
+    },
+    {
+        name: '小黄龙',
+        url: 'https://www.gamersky.com/handbook/202408/1803178_60.shtml'
+    },
+]
+
+// 葫芦仙人
+export const calabashs = [
+    'https://www.gamersky.com/handbook/202408/1803232_3.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_14.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_17.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_30.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_34.shtml'
+]
+
+// 马哥
+export const horse = [
+    'https://www.gamersky.com/handbook/202408/1803232_2.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_7.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_24.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_27.shtml',
+    'https://www.gamersky.com/handbook/202408/1803232_33.shtml'
+]
+
+// 六根
+export const roots = [
+    '眼看喜',
+    '耳听怒',
+    '鼻嗅爱',
+    '舌尝思',
+    '身本忧',
+    '意见欲',
+]
+
+// 影神图
+// 小妖90、头目55、妖王26、人物32
+export const namebook = {
+    "small": [
+        { "name": "狼斥候", "from": 1 },
+        { "name": "狼剑客", "from": 1 },
+        { "name": "狼校卫", "from": 1 },
+        { "name": "狼力士", "from": 1 },
+        { "name": "狼弓手", "from": 1 },
+        { "name": "狼侍卫", "from": 1 },
+        { "name": "狼刺客", "from": 1 },
+        { "name": "小呱呱", "from": 1 },
+        { "name": "鸦香客", "from": 1 },
+        { "name": "山匪头子", "from": 1 },
+        { "name": "骨嶙峋", "from": 1 },
+        { "name": "蛇巡司", "from": 1 },
+        { "name": "小菌君", "from": 1 },
+        { "name": "小人参精", "from": 1 },
+        { "name": "鼠弩手", "from": 2 },
+        { "name": "鼠校卫", "from": 2 },
+        { "name": "鼠司空", "from": 2 },
+        { "name": "鼠都尉", "from": 2 },
+        { "name": "鼠禁卫", "from": 2 },
+        { "name": "石磷磷", "from": 2 },
+        { "name": "石苍苍", "from": 2 },
+        { "name": "石双双", "from": 2 },
+        { "name": "骨灵精", "from": 2 },
+        { "name": "骨悚然", "from": 2 },
+        { "name": "疾蝠", "from": 2 },
+        { "name": "干尸", "from": 2 },
+        { "name": "鼬侍郎", "from": 2 },
+        { "name": "狸侍长", "from": 2 },
+        { "name": "小灵芝精", "from": 2 },
+        { "name": "支应僧", "from": 3 },
+        { "name": "戒刀僧", "from": 3 },
+        { "name": "提炉僧", "from": 3 },
+        { "name": "迎客僧", "from": 3 },
+        { "name": "监院僧", "from": 3 },
+        { "name": "双刀僧", "from": 3 },
+        { "name": "青蝠", "from": 3 },
+        { "name": "雪僵尸", "from": 3 },
+        { "name": "巡山鬼", "from": 3 },
+        { "name": "穿云鬼", "from": 3 },
+        { "name": "冻饿鬼", "from": 3 },
+        { "name": "赤发鬼", "from": 3 },
+        { "name": "掌灯狱使", "from": 3 },
+        { "name": "夜叉奴", "from": 3 },
+        { "name": "隼居士", "from": 3 },
+        { "name": "狼护法", "from": 3 },
+        { "name": "鳖宝", "from": 3 },
+        { "name": "雷长老", "from": 3 },
+        { "name": "焦面鬼王", "from": 3 },
+        { "name": "泥塑金刚", "from": 3 },
+        { "name": "地莲精", "from": 3 },
+        { "name": "巫山小妖", "from": 4 },
+        { "name": "傀蛛士", "from": 4 },
+        { "name": "儡蜱士", "from": 4 },
+        { "name": "幽灯鬼", "from": 4 },
+        { "name": "猛虫精", "from": 4 },
+        { "name": "蜻蜓精", "from": 4 },
+        { "name": "蚂蜂精", "from": 4 },
+        { "name": "虫校尉", "from": 4 },
+        { "name": "石蛛", "from": 4 },
+        { "name": "琴螂幼虫", "from": 4 },
+        { "name": "利爪茧", "from": 4 },
+        { "name": "蝎太子", "from": 4 },
+        { "name": "御剑道士", "from": 4 },
+        { "name": "拂尘道士", "from": 4 },
+        { "name": "执杖道士", "from": 4 },
+        { "name": "蛇药司", "from": 4 },
+        { "name": "蛇捕头", "from": 4 },
+        { "name": "虫羽士", "from": 4 },
+        { "name": "青冉冉", "from": 4 },
+        { "name": "阴兵·力士", "from": 5 },
+        { "name": "阴兵·弓手", "from": 5 },
+        { "name": "阴兵·火牛", "from": 5 },
+        { "name": "阴兵·焦尸", "from": 5 },
+        { "name": "阴兵·黑脸鬼", "from": 5 },
+        { "name": "焰蝠", "from": 5 },
+        { "name": "牛侍长", "from": 5 },
+        { "name": "牛校卫", "from": 5 },
+        { "name": "牛力士", "from": 5 },
+        { "name": "火烈烈", "from": 5 },
+        { "name": "炎赫赫", "from": 5 },
+        { "name": "火灵童子", "from": 5 },
+        { "name": "行什", "from": 5 },
+        { "name": "地罗刹", "from": 5 },
+        { "name": "海罗刹", "from": 5 },
+        { "name": "火长老", "from": 5 },
+        { "name": "牯都督", "from": 5 },
+        { "name": "鹰天兵", "from": 6 },
+        { "name": "犬天兵", "from": 6 },
+        { "name": "豺天兵", "from": 6 },
+        { "name": "天将", "from": 6 }
+    ],
+    "boss": [
+        { "name": "牯护院", "from": 1 },
+        { "name": "广智", "from": 1 },
+        { "name": "广谋", "from": 1 },
+        { "name": "波里个浪", "from": 1 },
+        { "name": "浪里个波", "from": 2 },
+        { "name": "地狼", "from": 2 },
+        { "name": "沙国王父子", "from": 2 },
+        { "name": "沙大郎", "from": 2 },
+        { "name": "石母", "from": 2 },
+        { "name": "虎伥", "from": 2 },
+        { "name": "百目真人", "from": 2 },
+        { "name": "疯虎", "from": 2 },
+        { "name": "\"虎先锋\"", "from": 2 },
+        { "name": "魔将·莲眼", "from": 3 },
+        { "name": "魔将·妄相", "from": 3 },
+        { "name": "魔将·劫波", "from": 3 },
+        { "name": "无量蝠", "from": 3 },
+        { "name": "浪里个浪", "from": 3 },
+        { "name": "老人参精", "from": 3 },
+        { "name": "不白", "from": 3 },
+        { "name": "不净", "from": 3 },
+        { "name": "不能", "from": 3 },
+        { "name": "不空", "from": 3 },
+        { "name": "海上僧", "from": 3 },
+        { "name": "赤尻马猴", "from": 3 },
+        { "name": "六妹", "from": 4 },
+        { "name": "五妹", "from": 4 },
+        { "name": "四姐", "from": 4 },
+        { "name": "三姐", "from": 4 },
+        { "name": "二姐", "from": 4 },
+        { "name": "大姐", "from": 4 },
+        { "name": "琴螂仙", "from": 4 },
+        { "name": "百足虫", "from": 4 },
+        { "name": "右手虫", "from": 4 },
+        { "name": "波里个波", "from": 4 },
+        { "name": "虫总兵", "from": 4 },
+        { "name": "靡道人", "from": 4 },
+        { "name": "五行战车", "from": 5 },
+        { "name": "石父", "from": 5 },
+        { "name": "急如火，快如风", "from": 5 },
+        { "name": "云里雾，雾里云", "from": 5 },
+        { "name": "兴烘掀，掀烘兴", "from": 5 },
+        { "name": "燧统领", "from": 5 },
+        { "name": "燧先锋", "from": 5 },
+        { "name": "火灵原母", "from": 5 },
+        { "name": "波浪浪", "from": 5 },
+        { "name": "石子", "from": 6 },
+        { "name": "毒统领", "from": 6 },
+        { "name": "水木兽", "from": 6 },
+        { "name": "跳浪蛟", "from": 6 },
+        { "name": "浪波波", "from": 6 },
+        { "name": "金甲犀", "from": 6 },
+        { "name": "步云鹿", "from": 6 },
+        { "name": "凤翅将军", "from": 6 },
+        { "name": "碧臂螂", "from": 6 }
+    ],
+    "king": [
+        { "name": "灵虚子", "from": 1 },
+        { "name": "赤髯龙", "from": 1 },
+        { "name": "金池长老", "from": 1 },
+        { "name": "黑风大王", "from": 1 },
+        { "name": "黑熊精", "from": 1 },
+        { "name": "虎先锋", "from": 2 },
+        { "name": "石先锋", "from": 2 },
+        { "name": "石敢当", "from": 2 },
+        { "name": "小骊龙", "from": 2 },
+        { "name": "蝜蝂", "from": 2 },
+        { "name": "黄风大圣", "from": 2 },
+        { "name": "亢金龙", "from": 3 },
+        { "name": "亢金星君", "from": 3 },
+        { "name": "魔将·妙音", "from": 3 },
+        { "name": "青背龙", "from": 3 },
+        { "name": "黄眉", "from": 3 },
+        { "name": "紫珠儿", "from": 4 },
+        { "name": "小黄龙", "from": 4 },
+        { "name": "毒敌大王", "from": 4 },
+        { "name": "晦月魔君", "from": 4 },
+        { "name": "百眼魔君", "from": 4 },
+        { "name": "阴阳鱼", "from": 5 },
+        { "name": "璧水金睛兽", "from": 5 },
+        { "name": "红孩儿", "from": 5 },
+        { "name": "夜叉王", "from": 5 },
+        { "name": "大石敢当", "from": 6 }
+    ],
+    "character": [
+        { "name": "白衣秀士", "from": 1 },
+        { "name": "黑风山土地", "from": 1 },
+        { "name": "申猴", "from": 1 },
+        { "name": "石中人", "from": 2 },
+        { "name": "黄袍员外", "from": 2 },
+        { "name": "无头僧", "from": 2 },
+        { "name": "灵吉菩萨", "from": 2 },
+        { "name": "戌狗", "from": 2 },
+        { "name": "龟将", "from": 3 },
+        { "name": "灵狐", "from": 3 },
+        { "name": "翠笠武师", "from": 3 },
+        { "name": "小张太子", "from": 3 },
+        { "name": "小西天土地", "from": 3 },
+        { "name": "寅虎", "from": 3 },
+        { "name": "辰龙", "from": 3 },
+        { "name": "猪八戒", "from": 4 },
+        { "name": "黑手道人", "from": 4 },
+        { "name": "鹤仙人", "from": 4 },
+        { "name": "红依", "from": 4 },
+        { "name": "火焰山土地", "from": 5 },
+        { "name": "马天霸", "from": 5 },
+        { "name": "皓斧为士", "from": 5 },
+        { "name": "萍萍", "from": 5 },
+        { "name": "铁扇公主", "from": 5 },
+        { "name": "牛魔王", "from": 5 },
+        { "name": "王灵官", "from": 6 },
+        { "name": "通臂猿猴", "from": 6 },
+        { "name": "老猴子", "from": 6 },
+        { "name": "弥勒", "from": 6 },
+        { "name": "二郎显圣真君", "from": 6 },
+        { "name": "大圣残骸", "from": 6 },
+        { "name": "袁守城", "from": 6 }
+    ],
+    "seats": [
+        { "name": "苍狼林山亭内", "from": 1 },
+        { "name": "翠竹林岩洞内", "from": 1 },
+        { "name": "黑风洞崖岸前", "from": 1 },
+        { "name": "沙门村佛亭前", "from": 2 },
+        { "name": "碎石台谷壑前", "from": 2 },
+        { "name": "卧虎寺塑像底", "from": 2 },
+        { "name": "枕石坪枯松下", "from": 2 },
+        { "name": "黄风镇佛窟前", "from": 2 },
+        { "name": "沙门界石岩上", "from": 2 },
+        { "name": "照鉴湖雪树下", "from": 3 },
+        { "name": "浮屠界冰崖底", "from": 3 },
+        { "name": "戒语廊佛像前", "from": 3 },
+        { "name": "一念壁石道旁", "from": 3 },
+        { "name": "雷音寺佛殿内", "from": 3 },
+        { "name": "碎玉池摩崖前", "from": 4 },
+        { "name": "中层幽阴树下", "from": 4 },
+        { "name": "底层洞天深处", "from": 4 },
+        { "name": "虎蛇虫林崖头", "from": 4 },
+        { "name": "黄花观松柟间", "from": 4 },
+        { "name": "紫云山巉岩上", "from": 4 },
+        { "name": "春秋寨崖像前", "from": 5 },
+        { "name": "翠云殿坐佛前", "from": 5 },
+        { "name": "火燎三关崖前", "from": 5 },
+        { "name": "炼魔坑石屏前", "from": 5 }
+    ]
+}
+
+// 法宝
+export const magicWeapon = [
+    {
+        name: '避火罩',
+        link: 'https://www.gamersky.com/handbook/202408/1803424.shtml'
+    },
+    {
+        name: '定风珠',
+        link: 'https://www.gamersky.com/handbook/202408/1803424_2.shtml'
+    },
+    {
+        name: '绣花针',
+        link: 'https://www.gamersky.com/handbook/202408/1803424_3.shtml'
+    },
+    {
+        name: '芭蕉扇',
+        link: 'https://www.gamersky.com/handbook/202408/1803424_4.shtml'
+    }
+]
+
+// 法术
+export const magics = [
+    { label: "奇术", values: ["定身法", "安神法", "禁字法"] },
+    { label: "身法", values: ["聚形散气", "铜头铁臂"] },
+    { label: "毫毛", values: ["身外身法", "救命毫毛"] }
+]
+
+// 大圣套装
+export const kingSuit = [
+    {
+        name: "如意金箍棒",
+        from: "跟随剧情在第六回花果山集齐神珍大圣套装后，触发剧情，跟随猪八戒进入水帘洞即可自动获得。",
+        link: "https://www.gamersky.com/handbook/202408/1803625_17.shtml"
+    },
+    {
+        name: "凤翅紫金冠",
+        from: "在第六回【花果山-山脚-捕螂汀】击败BOSS凤翅将军即可获得。",
+        link: "https://www.gamersky.com/handbook/202408/1806614_5.shtml"
+    },
+    {
+        name: "锁子黄金甲",
+        from: "在第六回【花果山-山脚-望犀坡】击败BOSS金甲犀即可获得。",
+        link: "https://www.gamersky.com/handbook/202408/1806614_6.shtml"
+    },
+    {
+        name: "藕丝步云履",
+        from: "在第六回【花果山-山脚-见鹿林】击败BOSS步云鹿即可获得。",
+        link: "https://www.gamersky.com/handbook/202408/1806614_7.shtml"
+    },
+    {
+        name: "点翠飞龙釬",
+        from: "获得其他几件大圣的神珍套装部件后,前往第六回【花果山-山脚-捕螂汀】土地庙附近,触发八戒的剧情,击败BOSS碧臂螂后即可获得。",
+        link: "https://www.gamersky.com/handbook/202408/1806614_8.shtml"
+    }
+];
+
+// ## 珍玩
+export const rubys = [
+    {
+        name: "仙胞石片",
+        from: "击杀第六章花果山青蛙浪波波获得",
+        desc: "无视对手的四灾抗性,但不能无视免疫"
+    },
+    {
+        name: "虎筋绦子",
+        from: "第四章道观击杀虎头人概率获得",
+        desc: "识破后提升攻击力12%,持续时间6秒"
+    },
+    {
+        name: "金花玉萼",
+        from: "从黄风岭石中人NPC购买",
+        desc: "击杀后获得额外10%灵蕴"
+    },
+    {
+        name: "仙箓",
+        from: "紫云山绕仙居后面一个箱子",
+        desc: "击杀后获得额外10%经验"
+    },
+    {
+        name: "金色鲤",
+        from: "击杀小黄龙",
+        desc: "加爆率,可多次获取,基础材料掉率增加约10%"
+    },
+    {
+        name: "未来珠",
+        from: "第三章一念壁顺着路上山",
+        desc: "攻击特别多次后获得一个几乎永久的保命效果(名刀)"
+    },
+    {
+        name: "月玉兔",
+        from: "第四章打完猪八戒获得",
+        desc: "提供1%伤害减免,与日金乌搭配使用可变成3%伤害减免"
+    },
+    {
+        name: "日金乌",
+        from: "紫云山的落花庄一个顶上的箱子里",
+        desc: "提供1%伤害加成,与月玉兔搭配使用可变成3%伤害加成"
+    },
+    {
+        name: "定颜珠",
+        from: "第四章通关后在紫云山入口处宝箱内获取",
+        desc: "还魂后提供60生命上限,40法力上限,40气力上限,持续3分钟"
+    },
+    {
+        name: "水火篮",
+        from: "第五章解开碧水洞就有了",
+        desc: "提升变身赋火伤害,效果随技能点数递减,最高约10%"
+    },
+    {
+        name: "辟水珠",
+        from: "在第六章找到一个小湖里面有头目跳浪蛟击杀获得",
+        desc: "脚下有水的场景触发,提升8%防御"
+    },
+    {
+        name: "琥珀念珠",
+        from: "第五章灰烬台顺着往前走一个小箱子里面",
+        desc: "提升约10%-15%棍势获取速度"
+    },
+    {
+        name: "金棕衣",
+        from: "第三章长生大道的鬼王(巨人)概率掉落",
+        desc: "提升32点防御,受到伤害时造成反弹伤害"
+    },
+    {
+        name: "博山炉",
+        from: "击败第一章隐藏Boss赤髯龙",
+        desc: "饮尽葫芦后提供15%伤害减免"
+    },
+    {
+        name: "不求人",
+        from: "打完黑熊精土地庙购买",
+        desc: "增加30点气力上限"
+    },
+    {
+        name: "吉祥灯",
+        from: "浮屠塔击杀九个灯笼怪就行",
+        desc: "使用聚形散气触发魔音效果:持续20秒,提升10%攻击力,减少80点生命上限"
+    }
+]
+
+// ## 金丹
+export const goldMedicines = [
+    {
+        name: "碧藕金丹",
+        from: "第一回-黑风山,击败灵虚子后,进入正前方的房子,左边开盒子得到",
+        effect: "直接提升生命值上限"
+    },
+    {
+        name: "太乙紫金丹",
+        from: "第一回-黑风山,击败黑风大王后,在黑风洞内部左侧的房间里获得",
+        effect: "直接提升气力值上限"
+    },
+    {
+        name: "九转金丹",
+        from: "第一回-黑风山,击败黑熊精后,在黑风洞内部右侧的房间里获得",
+        effect: "直接提升法力值上限"
+    },
+    {
+        name: "太乙紫金丹",
+        from: "第二回-黄风岭,在沙门村的佛堂内获得",
+        effect: "直接提升气力值上限"
+    },
+    {
+        name: "九转金丹",
+        from: "第二回-黄风岭,在卧虎寺的地窖内获得",
+        effect: "直接提升法力值上限"
+    },
+    {
+        name: "碧藕金丹",
+        from: "第二回-黄风岭,在黄风洞内部获得",
+        effect: "直接提升生命值上限"
+    },
+    {
+        name: "碧藕金丹",
+        from: "第三回-小西天,在浮屠界的一个房间内获得",
+        effect: "直接提升生命值上限"
+    },
+    {
+        name: "太乙紫金丹",
+        from: "第三回-小西天,在雷音寺的一个房间内获得",
+        effect: "直接提升气力值上限"
+    },
+    {
+        name: "九转金丹",
+        from: "第三回-小西天,在小雷音寺的一个房间内获得",
+        effect: "直接提升法力值上限"
+    },
+    {
+        name: "碧藕金丹",
+        from: "第四回-盘丝岭,在盘丝洞的一个房间内获得",
+        effect: "直接提升生命值上限"
+    },
+    {
+        name: "太乙紫金丹",
+        from: "第四回-盘丝岭,在黄花观的一个房间内获得",
+        effect: "直接提升气力值上限"
+    },
+    {
+        name: "九转金丹",
+        from: "第四回-盘丝岭,在紫云山的一个房间内获得",
+        effect: "直接提升法力值上限"
+    },
+    {
+        name: "碧藕金丹",
+        from: "第五回-火焰山,在翠云山的一个房间内获得",
+        effect: "直接提升生命值上限"
+    },
+    {
+        name: "太乙紫金丹",
+        from: "第五回-火焰山,在火焰山的一个房间内获得",
+        effect: "直接提升气力值上限"
+    },
+    {
+        name: "九转金丹",
+        from: "第五回-火焰山,在火云洞的一个房间内获得",
+        effect: "直接提升法力值上限"
+    },
+    {
+        name: "碧藕金丹",
+        from: "第六回-花果山,在水帘洞的一个房间内获得",
+        effect: "直接提升生命值上限"
+    },
+    {
+        name: "太乙紫金丹",
+        from: "第六回-花果山,在花果山的一个房间内获得",
+        effect: "直接提升气力值上限"
+    },
+    {
+        name: "九转金丹",
+        from: "第六回-花果山,在水帘洞的一个房间内获得",
+        effect: "直接提升法力值上限"
+    }
+];
+
+// ## 武器
+export const weapons = [
+    {
+        level: "凡品",
+        name: "柳木棍",
+        from: "初始解锁",
+        link: "https://www.gamersky.com/handbook/202408/1803625.shtml"
+    },
+    {
+        level: "良品",
+        name: "铜云棒",
+        from: "第一回-黑风山,击败黑风大王后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_2.shtml"
+    },
+    {
+        level: "良品",
+        name: "鳞棍·双蛇",
+        from: "第一回-黑风山,击败黑熊精后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_3.shtml"
+    },
+    {
+        level: "上品",
+        name: "兽棍·熊罴",
+        from: "第二回-黄风岭,击败虎先锋后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_4.shtml"
+    },
+    {
+        level: "上品",
+        name: "出云棍",
+        from: "第二回-黄风岭,击败黄风大圣后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_5.shtml"
+    },
+    {
+        level: "特品",
+        name: "鳞棍·蟠龙",
+        from: "第三回-小西天,击败亢金龙后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_6.shtml"
+    },
+    {
+        level: "特品",
+        name: "兽棍·貂鼠",
+        from: "第三回-小西天,击败黄眉后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_7.shtml"
+    },
+    {
+        level: "特品",
+        name: "鳞棍·亢金",
+        from: "第三回-小西天,击败亢金星君后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_8.shtml"
+    },
+    {
+        level: "特品",
+        name: "楮白枪",
+        from: "第四回-盘丝岭,击败紫珠儿后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_9.shtml"
+    },
+    {
+        level: "神珍",
+        name: "飞龙宝杖",
+        from: "第四回-盘丝岭,击败小黄龙后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_10.shtml"
+    },
+    {
+        level: "仙品",
+        name: "狼牙棒",
+        from: "第四回-盘丝岭,击败毒敌大王后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_11.shtml"
+    },
+    {
+        level: "特品",
+        name: "几丁棍",
+        from: "第四回-盘丝岭,击败百眼魔君后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_12.shtml"
+    },
+    {
+        level: "仙品",
+        name: "昆棍·蛛仙",
+        from: "第四回-盘丝岭,击败晦月魔君后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_13.shtml"
+    },
+    {
+        level: "仙品",
+        name: "昆棍·百眼",
+        from: "第五回-火焰山,击败阴阳鱼后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_14.shtml"
+    },
+    {
+        level: "仙品",
+        name: "业火杖",
+        from: "第五回-火焰山,击败璧水金睛兽后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_15.shtml"
+    },
+    {
+        level: "仙品",
+        name: "兽棍·金睛",
+        from: "第五回-火焰山,击败红孩儿后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_16.shtml"
+    },
+    {
+        level: "神珍",
+        name: "如意金箍棒",
+        from: "跟随剧情在第六回花果山集齐神珍大圣套装后,触发剧情,跟随猪八戒进入水帘洞即可自动获得。",
+        link: "https://www.gamersky.com/handbook/202408/1803625_17.shtml"
+    },
+    {
+        level: "神珍",
+        name: "三尖两刃枪",
+        from: "第六回-花果山,击败夜叉王后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_18.shtml"
+    },
+    {
+        level: "神珍",
+        name: "天龙棍",
+        from: "第六回-花果山,击败大石敢当后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_19.shtml"
+    },
+    {
+        level: "神珍",
+        name: "昆棍·通天",
+        from: "第六回-花果山,击败通臂猿猴后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_20.shtml"
+    },
+    {
+        level: "神珍",
+        name: "混铁棍",
+        from: "第六回-花果山,击败王灵官后获得",
+        link: "https://www.gamersky.com/handbook/202408/1803625_21.shtml"
+    }
+];
+
+// ## 防具
+export const armors = [
+    {
+        name: "行者戒箍",
+        level: "",
+        part: "头冠",
+        from: "初始获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762.shtml"
+    },
+    {
+        name: "百戏傩面",
+        level: "",
+        part: "头冠",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_2.shtml"
+    },
+    {
+        name: "白脸子",
+        level: "",
+        part: "头冠",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_3.shtml"
+    },
+    {
+        name: "藏风兽面",
+        level: "",
+        part: "头冠",
+        from: "第二回-黄风岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_4.shtml"
+    },
+    {
+        name: "青铜猴面",
+        level: "",
+        part: "头冠",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_5.shtml"
+    },
+    {
+        name: "长嘴脸",
+        level: "",
+        part: "头冠",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_6.shtml"
+    },
+    {
+        name: "鳖宝头骨",
+        level: "",
+        part: "头冠",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_7.shtml"
+    },
+    {
+        name: "昆蚑佛笠",
+        level: "",
+        part: "头冠",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_8.shtml"
+    },
+    {
+        name: "玄铁双角盔",
+        level: "",
+        part: "头冠",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_9.shtml"
+    },
+    {
+        name: "金身怒目面",
+        level: "",
+        part: "头冠",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_10.shtml"
+    },
+    {
+        name: "虎皮裙",
+        level: "",
+        part: "衣甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_11.shtml"
+    },
+    {
+        name: "百戏衬钱衣",
+        level: "",
+        part: "衣甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_12.shtml"
+    },
+    {
+        name: "行者直裰",
+        level: "",
+        part: "衣甲",
+        from: "初始获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_13.shtml"
+    },
+    {
+        name: "锦鳞战袍",
+        level: "",
+        part: "衣甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_14.shtml"
+    },
+    {
+        name: "藏风兽吞铠",
+        level: "",
+        part: "衣甲",
+        from: "第二回-黄风岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_15.shtml"
+    },
+    {
+        name: "乌金皂罗袍",
+        level: "",
+        part: "衣甲",
+        from: "第二回-黄风岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_16.shtml"
+    },
+    {
+        name: "青铜锦征袍",
+        level: "",
+        part: "衣甲",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_17.shtml"
+    },
+    {
+        name: "山珍蓑衣",
+        level: "",
+        part: "衣甲",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_18.shtml"
+    },
+    {
+        name: "赭黄战袍",
+        level: "",
+        part: "衣甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_19.shtml"
+    },
+    {
+        name: "龙鳞战袍",
+        level: "",
+        part: "衣甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_20.shtml"
+    },
+    {
+        name: "玄铁征袍铠",
+        level: "",
+        part: "衣甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_21.shtml"
+    },
+    {
+        name: "金身绣衫",
+        level: "",
+        part: "衣甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_22.shtml"
+    },
+    {
+        name: "绵布扎腕",
+        level: "",
+        part: "臂甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_23.shtml"
+    },
+    {
+        name: "南海念珠",
+        level: "",
+        part: "臂甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_24.shtml"
+    },
+    {
+        name: "百戏护手",
+        level: "",
+        part: "臂甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_25.shtml"
+    },
+    {
+        name: "行者扎腕",
+        level: "",
+        part: "臂甲",
+        from: "初始获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_26.shtml"
+    },
+    {
+        name: "锦鳞护臂",
+        level: "",
+        part: "臂甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_27.shtml"
+    },
+    {
+        name: "藏风护臂",
+        level: "",
+        part: "臂甲",
+        from: "第二回-黄风岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_28.shtml"
+    },
+    {
+        name: "乌金臂鞲",
+        level: "",
+        part: "臂甲",
+        from: "第二回-黄风岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_29.shtml"
+    },
+    {
+        name: "青铜臂鞲",
+        level: "",
+        part: "臂甲",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_30.shtml"
+    },
+    {
+        name: "赭黄臂甲",
+        level: "",
+        part: "臂甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_31.shtml"
+    },
+    {
+        name: "龙鳞臂甲",
+        level: "",
+        part: "臂甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_32.shtml"
+    },
+    {
+        name: "昆蚑刺手",
+        level: "",
+        part: "臂甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_33.shtml"
+    },
+    {
+        name: "玄铁硬手",
+        level: "",
+        part: "臂甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_34.shtml"
+    },
+    {
+        name: "金身护臂",
+        level: "",
+        part: "臂甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_35.shtml"
+    },
+    {
+        name: "绵布腿绷",
+        level: "",
+        part: "腿甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_36.shtml"
+    },
+    {
+        name: "百戏吊腿",
+        level: "",
+        part: "腿甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_37.shtml"
+    },
+    {
+        name: "行者腿绷",
+        level: "",
+        part: "腿甲",
+        from: "初始获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_38.shtml"
+    },
+    {
+        name: "锦鳞行缠",
+        level: "",
+        part: "腿甲",
+        from: "第一回-黑风山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_39.shtml"
+    },
+    {
+        name: "青铜吊腿",
+        level: "",
+        part: "腿甲",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_40.shtml"
+    },
+    {
+        name: "乌金行缠",
+        level: "",
+        part: "腿甲",
+        from: "第二回-黄风岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_41.shtml"
+    },
+    {
+        name: "藏风护腿",
+        level: "",
+        part: "腿甲",
+        from: "第二回-黄风岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_42.shtml"
+    },
+    {
+        name: "龙鳞胫甲",
+        level: "",
+        part: "腿甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_43.shtml"
+    },
+    {
+        name: "昆蚑刺足",
+        level: "",
+        part: "腿甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_44.shtml"
+    },
+    {
+        name: "玄铁硬足",
+        level: "",
+        part: "腿甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_45.shtml"
+    },
+    {
+        name: "金身护腿",
+        level: "",
+        part: "腿甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_46.shtml"
+    },
+    {
+        name: "赭黄胫甲",
+        level: "",
+        part: "腿甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_47.shtml"
+    },
+    {
+        name: "闭眼禅",
+        level: "",
+        part: "头冠",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_48.shtml"
+    },
+    {
+        name: "金刚护臂",
+        level: "",
+        part: "臂甲",
+        from: "第三回-小西天获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_49.shtml"
+    },
+    {
+        name: "长须头面",
+        level: "",
+        part: "头冠",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_50.shtml"
+    },
+    {
+        name: "不净残面",
+        level: "",
+        part: "头冠",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_51.shtml"
+    },
+    {
+        name: "不净盘龙甲",
+        level: "",
+        part: "衣甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_52.shtml"
+    },
+    {
+        name: "不净护釬",
+        level: "",
+        part: "臂甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_53.shtml"
+    },
+    {
+        name: "不净泥足",
+        level: "",
+        part: "腿甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_54.shtml"
+    },
+    {
+        name: "羽士云笠",
+        level: "",
+        part: "头冠",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_55.shtml"
+    },
+    {
+        name: "羽士戗金甲",
+        level: "",
+        part: "衣甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_56.shtml"
+    },
+    {
+        name: "羽士刺釬",
+        level: "",
+        part: "臂甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_57.shtml"
+    },
+    {
+        name: "羽士护腿",
+        level: "",
+        part: "腿甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_58.shtml"
+    },
+    {
+        name: "昆蚑毒敌甲",
+        level: "",
+        part: "衣甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_59.shtml"
+    },
+    {
+        name: "下毒手",
+        level: "",
+        part: "臂甲",
+        from: "第四回-盘丝岭获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_60.shtml"
+    },
+    {
+        name: "阴阳法衣",
+        level: "",
+        part: "衣甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_61.shtml"
+    },
+    {
+        name: "地灵伞盖",
+        level: "",
+        part: "头冠",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_62.shtml"
+    },
+    {
+        name: "大力王面",
+        level: "",
+        part: "头冠",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_63.shtml"
+    },
+    {
+        name: "大力山文甲",
+        level: "",
+        part: "衣甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_64.shtml"
+    },
+    {
+        name: "大力臂甲",
+        level: "",
+        part: "臂甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_65.shtml"
+    },
+    {
+        name: "大力胫甲",
+        level: "",
+        part: "腿甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_66.shtml"
+    },
+    {
+        name: "厌火夜叉面",
+        level: "",
+        part: "头冠",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_67.shtml"
+    },
+    {
+        name: "厌火绣衫",
+        level: "",
+        part: "衣甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_68.shtml"
+    },
+    {
+        name: "厌火魔手",
+        level: "",
+        part: "臂甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_69.shtml"
+    },
+    {
+        name: "厌火魔足",
+        level: "",
+        part: "腿甲",
+        from: "第五回-火焰山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_70.shtml"
+    },
+    {
+        name: "凤翅紫金冠",
+        level: "",
+        part: "头冠",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_71.shtml"
+    },
+    {
+        name: "锁子黄金甲",
+        level: "",
+        part: "衣甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_72.shtml"
+    },
+    {
+        name: "藕丝步云履",
+        level: "",
+        part: "腿甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_73.shtml"
+    },
+    {
+        name: "点翠飞龙釬",
+        level: "",
+        part: "臂甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_74.shtml"
+    },
+    {
+        name: "凤翅紫金冠",
+        level: "凡品",
+        part: "头冠",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_75.shtml"
+    },
+    {
+        name: "锁子黄金甲",
+        level: "凡品",
+        part: "衣甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_76.shtml"
+    },
+    {
+        name: "点翠飞龙釬",
+        level: "凡品",
+        part: "臂甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_77.shtml"
+    },
+    {
+        name: "藕丝步云履",
+        level: "凡品",
+        part: "腿甲",
+        from: "第六回-花果山获得",
+        link: "https://www.gamersky.com/handbook/202408/1803762_78.shtml"
+    },
+]
+
+// 变化
+export const changes = [
+    {
+        name: '狼',
+        desc: '在第一回中击败BOSS广智'
+    },
+    {
+        name: '石',
+        desc: '在第二回中完成藏风山凹的石中人支线'
+    },
+    {
+        name: '虎',
+        desc: '在第三回中进入如意画轴击败寅虎'
+    },
+    {
+        name: '鼠',
+        desc: '在第二和第三回中完成沙国三王子（小张台子、鼠都尉）支线（最终需要在小西天-浮屠界-下层获得，一层初始位置隔壁牢房尸体直接拾取，或者二层尽头的牢房击杀鼠都尉）'
+    },
+    {
+        name: '蛸',
+        desc: '在第三回小雷音寺中击败BOSS海上僧'
+    },
+    {
+        name: '猴',
+        desc: '在第三回中击败三次赤尻马猴'
+    },
+    {
+        name: '龙',
+        desc: '在第四回盘丝洞堕龙壁击败BOSS小黄龙'
+    },
+    {
+        name: '虫',
+        desc: '在第四回隐·紫云山中完成靡道人支线'
+    },
+    {
+        name: '马',
+        desc: '在第五回完成马天霸支线'
+    },
+    {
+        name: '猿',
+        desc: '在第六回返回小西天浮屠塔进入【隐·梅山】击败一系列BOSS（需要击败位于第一回、第二回、第四回、第五回隐藏区域中的4个BOSS，并且完成第三回翠笠武师的支线任务获得法术禁字法。然后返回第三回【小西天-浮屠界-浮屠塔】触发剧情即可进入隐藏地图【隐·梅山】）'
+    },
+]
+
+// 丹方
+export const medicineDesigns = [
+    { name: '避凶药', desc: '第二回沙门村-村口，完成戌狗支线获得' },
+    { name: '坚骨药', desc: '第三回苦海-苦海北岸找到辰龙，通过辰龙支线回黄风岭-卧虎寺-地窖与戌狗对话获得' },
+    { name: '保命丹', desc: '第四回隐·紫云山落花庄右侧院子里开启宝箱获得' },
+    { name: '轻身散', desc: '第三回小雷音寺偏殿马天霸所在走廊旁边开启宝箱获得' },
+    { name: '镜中丹', desc: '第四回盘丝洞花间桥第一次揭紫符的位置附近房子里获得' },
+    { name: '聚珍伏虎丸', desc: '第三回小西天戒语廊附近宝箱获得' },
+    { name: '加味参势丸', desc: '第四回盘丝洞花间桥大喜房间内开启5个宝箱的其中一个获得' },
+    { name: '登仙散', desc: '第六回击败BOSS王灵官获得' },
+    { name: '七返火丹', desc: '第五回隐·璧水洞内开启棺材获得' },
+    { name: '延寿膏', desc: '戌狗购买' },
+    { name: '益气膏', desc: '戌狗购买' },
+    { name: '朝元膏', desc: '戌狗购买' },
+    { name: '龙光倍力丸', desc: '戌狗购买' },
+    { name: '九转还魂丹', desc: '（二周目）戌狗购买' },
+]
+
+// 种子
+export const seeds = [
+    { name: '龙胆种子、', from: '采集物获得' },
+    { name: '碧藕种子、', from: '采集物获得' },
+    { name: '漱玉花种子、', from: '采集物获得' },
+    { name: '火铃草种子、', from: '采集物获得' },
+    { name: '珠树种子、', from: '采集物获得' },
+    { name: '交梨种子、', from: '采集物获得' },
+    { name: '甘草种子、', from: '采集物获得' },
+    { name: '火枣种子', from: '采集物获得' },
+    { name: '地莲种子', from: '击杀小西天中的地莲怪随机掉落' },
+    { name: '千年人参种子', from: '击杀BOSS老人参精获得' },
+    { name: '猴头菌种子', from: '击杀BOSS蘑女获得' },
+    { name: '九叶灵芝草种子', from: '击杀BOSS九叶灵芝精获得' },
+]
+
+// 蒲团
+export const seats = [
+    { link: 'https://www.gamersky.com/handbook/202408/1803295.shtml', title: '第一回-黑风山-苍狼林山亭内' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_2.shtml', title: '第一回-黑风山-翠竹林岩洞内' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_3.shtml', title: '第一回-黑风山-黑风洞崖岸前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_4.shtml', title: '第二回-黄风岭-沙门村佛亭前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_5.shtml', title: '第二回-黄风岭-碎石台谷壑前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_6.shtml', title: '第二回-黄风岭-卧虎寺塑像底' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_7.shtml', title: '第二回-黄风岭-枕石坪枯松下' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_8.shtml', title: '第二回-黄风岭-黄风阵佛窟前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_9.shtml', title: '第二回-黄风岭-沙门界石岩上' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_10.shtml', title: '第三回-小西天-照鉴湖雪树下' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_11.shtml', title: '第三回-小西天-浮屠界冰崖底' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_12.shtml', title: '第三回-小西天-戒语廊佛像前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_13.shtml', title: '第三回-小西天-一念壁石道旁' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_14.shtml', title: '第三回-小西天-雷音寺佛殿内' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_15.shtml', title: '第四回-盘丝岭-碎玉池摩崖前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_16.shtml', title: '第四回-盘丝岭-中层幽阴树下' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_17.shtml', title: '第四回-盘丝岭-底层洞天深处' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_18.shtml', title: '第四回-盘丝岭-虎蛇虫林崖头' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_19.shtml', title: '第四回-盘丝岭-黄花观松柟间' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_20.shtml', title: '第四回-盘丝岭-紫云山巉岩上' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_21.shtml', title: '第五回-火焰山-春秋寨崖像前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_22.shtml', title: '第五回-火焰山-翠云殿坐佛前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_23.shtml', title: '第五回-火焰山-火燎三关崖前' },
+    { link: 'https://www.gamersky.com/handbook/202408/1803295_24.shtml', title: '第五回-火焰山-炼魔坑石屏前' },
+]
