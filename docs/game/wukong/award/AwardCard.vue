@@ -18,7 +18,7 @@ const calcContent = v => {
 <template>
     <div class="wukong-award-card">
         <div class="left">
-            <img :src="props.d.img.split('/').at(-1)" class="cover">
+            <img :src="`/wukong/${props.d.img.split('/').at(-1)}`" class="cover">
         </div>
         <div class="right">
             <div class="title">
