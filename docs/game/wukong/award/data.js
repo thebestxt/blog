@@ -39,7 +39,14 @@ export const awards = [
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image006_S.jpg',
         title: '新种新苗',
         desc: '田中不荒，用时不忙。',
-        content: '在第三回【浮屠界-安身寺】跟随龟将来到苦海后，从土地庙【苦海-苦海北岸】出发，面对土地庙往左沿着海岸走，与辰龙对话并战斗，解锁【如意画轴】后，解锁六六村，将任意采集物种子交给辰龙并收取药材后即可跳杯。'
+        content: '在第三回【浮屠界-安身寺】跟随龟将来到苦海后，从土地庙【苦海-苦海北岸】出发，面对土地庙往左沿着海岸走，与辰龙对话并战斗，解锁【如意画轴】后，解锁六六村，将任意采集物种子交给辰龙并收取药材后即可跳杯。',
+        url: [
+            { title: '这篇攻略', link: 'https://www.gamersky.com/handbook/202408/1803178_10.shtml' }
+        ],
+        hash: [
+            { title: '种子', hash: '种子-data-seeds-length' },
+            { title: '药材', hash: '药材-data-medicines-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image007_S.jpg',
@@ -66,7 +73,10 @@ export const awards = [
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image010_S.jpg',
         title: '好大风呵',
         desc: '大盗不死，圣人不止。',
-        content: '剧情相关奖杯，不用担心错过，击败主线BOSS黄风大圣后跳杯。'
+        content: '剧情相关奖杯，不用担心错过，击败主线BOSS黄风大圣后跳杯。黄风大圣的打法请参考这篇攻略。',
+        url: [
+            { title: '这篇攻略', link: 'https://www.gamersky.com/handbook/202408/1803178_23.shtml' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image011_S.jpg',
@@ -142,6 +152,9 @@ export const awards = [
         content: '击败本作中的6只大青蛙即可跳杯，每章一只。所有青蛙的打法请参考这篇攻略。',
         url: [
             { title: '这篇攻略', link: 'https://www.gamersky.com/handbook/202408/1803178.shtml' },
+        ],
+        hash: [
+            { title: '青蛙', hash: '青蛙-data-frogs-length' }
         ]
 
     },
@@ -160,97 +173,149 @@ export const awards = [
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image021_S.jpg',
         title: '云游有伴',
         desc: '真怪，怎的哪里都能撞见这老头？',
-        content: ''
+        content: '通过在每个地点与葫芦道士对话至台词重复，并且将最初获得的葫芦【老葫芦】升到满阶，最终会在第五回【火焰山-丹灶谷-罗刹宫】内主路另一侧的房间里把满阶老葫芦升成到神珍。'
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image022_S.jpg',
         title: '壮志未酬',
         desc: '冠我以名，报之以命！',
-        content: ''
+        content: '完成马天霸的支线任务即可跳杯。马天霸会出现在1-5每一章中的指定地点，需要按照章节顺序依次找他对话至台词重复，否则不会出现在后续章节。',
+        hash: [
+            { title: '马哥位置', hash: '马哥-data-horse-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image023_S.jpg',
         title: '六根齐聚',
         desc: '打打杀杀，到头来，还不是白忙一场？',
-        content: ''
+        content: '解锁6个根器跳杯，需要进入新游戏+。通关主线并击败第六回最终BOSS后，回到标题界面选择【再入轮回】即可开启新周目，在新周目看完前两个过场动画并触发与序章二郎显圣真君的战斗后即可自动跳杯。实际上每完成一个主线章节都可以获得一个根器，第六回的根器不会在通关时获得，必须要进入新游戏+才能获得。',
+        hash: [
+            { title: '根器', hash: '六根-data-roots-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image024_S.jpg',
         title: '半个不少',
         desc: '魑魅魍魉，神仙佛祖都已誊录在册。',
-        content: ''
+        content: '在游记-影神图中解锁所有小妖、头目、妖王和人物的词条即可跳杯。',
+        hash: [
+            { title: '小妖', hash: '小妖-data-namebook-small-length' },
+            { title: '头目', hash: '头目-data-namebook-boss-length' },
+            { title: '妖王', hash: '妖王-data-namebook-king-length' },
+            { title: '人物', hash: '人物-data-namebook-character-length' },
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image025_S.jpg',
         title: '琳琅满目',
         desc: '四样宝贝，都姓孙了！',
-        content: ''
+        content: '获得4样法宝后跳杯',
+        hash: [
+            { title: '法宝', hash: '法宝-data-magicweapon-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image026_S.jpg',
         title: '法性颇通',
         desc: '诸般术法，本来一体。',
-        content: ''
+        content: '获得一周目的所有法术后，进入新游戏+解锁最后一个法术【救命毫毛】，即可跳杯。',
+        hash: [
+            { title: '法术', hash: '法术-data-magics-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image027_S.jpg',
         title: '物各有主',
         desc: '穿戴停当，使动棍棒，一路打出去！',
-        content: ''
+        content: '在第六回集齐所有神珍大圣套装即可跳杯（包括如意金箍棒），如果没有跳杯，可以再去拿第六回中开宝箱获得的凡品大圣套装。',
+        hash: [
+            { title: '大圣套装', hash: '大圣套装-data-kingsuit-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image028_S.jpg',
         title: '般般件件',
         desc: '天下珍奇玩好之物，尽入袋中。',
-        content: ''
+        content: '集齐所有珍玩即可跳杯（豪华版奖励不计入奖杯）',
+        hash: [
+            { title: '珍玩', hash: '珍玩-data-rubys-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image029_S.jpg',
         title: '当饭吃哩',
         desc: '拿去，拿去。',
-        content: ''
+        content: '集齐所有地图上收集的金丹（包括五蕴丹）即可跳杯，就是地图上可以拾取的增加生命/法力/气力的丹药，出现在地图中的金色小盒子里',
+        hash: [
+            { title: '金丹', hash: '金丹-data-goldmedicines-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image030_S.jpg',
         title: '夹枪带棒',
         desc: '真个是行走的武库，会动的兵器谱！',
-        content: ''
+        content: '铸造所有武器即可跳杯，无法在一周目获得足够铸造所有武器的材料，需要进入新游戏+获得。',
+        hash: [
+            { title: '武器', hash: '武器-data-weapons-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image031_S.jpg',
         title: '衣冠隆盛',
         desc: '足鞋斗笠，绣衫羽衣，无拘无束，随心所欲。',
-        content: ''
+        content: '铸造所有防具（头冠/衣甲/臂甲/腿甲）即可跳杯，无法在一周目获得足够铸造所有防具的材料，需要进入新游戏+获得。例如通天角需要4个但通过击杀BOSS蝜蝂、毒敌大王和通关第四章只能获得三个，就需要二周目继续拿。',
+        hash: [
+            { title: '防具', hash: '防具-data-armors-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image032_S.jpg',
         title: '变化无方',
         desc: '变身化身，样样皆能。',
-        content: ''
+        content: '解锁所有【变化】（共10种）和集齐所有精魄（共54种）即可跳杯。',
+        hash: [
+            { title: '变化', hash: '变化-data-changes-length' },
+            { title: '精魄', hash: '精魄-data-spirits-length' },
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image033_S.jpg',
         title: '饮食周全',
         desc: '异香时果，美酒美器，诸般都有，只待老友。',
-        content: ''
+        content: '集齐所有葫芦、酒品、泡酒物跳杯',
+        hash: [
+            { title: '葫芦', hash: '葫芦-data-gourds-length' },
+            { title: '酒品', hash: '酒品-data-wines-length' },
+            { title: '泡酒物', hash: '泡酒物-data-wineingredients-length' },
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image034_S.jpg',
         title: '心有秘方',
         desc: '这些草头方，可做个全本矣。',
-        content: ''
+        content: '集齐所有丹方（共14张）跳杯。部分丹方需要通过在戌狗处购买获得，根据剧情推进进度来逐步解锁购买，因此建议每推进一段主线剧情就回如意画轴与戌狗对话看货殖是否有红点，有红点就点进去看看是否有新丹方解锁。',
+        hash: [
+            { title: '丹方', hash: '丹方-data-medicinedesigns-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image035_S.jpg',
         title: '种子齐备',
         desc: '边吃边种，多来多送。',
-        content: ''
+        content: '集齐所有种子（可交付种子12个，可收取药材15种）交给辰龙并收取药材即可跳杯。',
+        hash: [
+            { title: '种子', hash: '种子-data-seeds-length' },
+            { title: '药材', hash: '药材-data-medicines-length' }
+        ]
     },
     {
         img: 'http://img1.gamersky.com/image2024/08/20240820_qy_372_1/image036_S.jpg',
         title: '入定蒲团',
         desc: '钟灵毓秀的打坐之地，已尽收眼底。',
-        content: ''
+        content: '找到所有蒲团并打坐即可跳杯。',
+        hash: [
+            { title: '蒲团', hash: '蒲团-data-seats-length' }
+        ]
     }
 ]
 
@@ -1530,6 +1595,557 @@ export const changes = [
     },
 ]
 
+// 精魄
+export const spirits = [
+    {
+      name: "幽魂",
+      level: "特品",
+      from: "第一回【黑风山-苍狼林-林外】土地庙出发，过桥后往右转击败获得"
+    },
+    {
+      name: "无量蝠",
+      level: "特品",
+      from: "第三回【小西天-浮屠界-上层】击败获得"
+    },
+    {
+      name: "不空",
+      level: "特品",
+      from: "第三回【小西天-浮屠界-中层】击败获得"
+    },
+    {
+      name: "不能",
+      level: "特品",
+      from: "第三回【小西天-浮屠界-下层】击败获得"
+    },
+    {
+      name: "不白",
+      level: "特品",
+      from: "第三回【小西天-浮屠界-下层】击败获得"
+    },
+    {
+      name: "不净",
+      level: "特品",
+      from: "第三回【小西天-浮屠界-下层】击败获得"
+    },
+    {
+      name: "老人参精",
+      level: "特品",
+      from: "第三回【小西天-照鉴湖】击败获得"
+    },
+    {
+      name: "疯虎",
+      level: "特品",
+      from: "第二回【黄风岭-卧虎寺】击败获得"
+    },
+    {
+      name: "百目真人",
+      level: "特品",
+      from: "第二回【黄风岭-黄风洞】击败获得"
+    },
+    {
+      name: "波里个浪",
+      level: "特品",
+      from: "第二回【黄风岭-黄风洞】击败获得"
+    },
+    {
+      name: "地狼",
+      level: "特品",
+      from: "第一回【黑风山-黑风洞】击败获得"
+    },
+    {
+      name: "虎伥",
+      level: "特品",
+      from: "第一回【黑风山-黑风洞】击败获得"
+    },
+    {
+      name: "广谋",
+      level: "特品",
+      from: "第一回【黑风山-黑风洞】击败获得"
+    },
+    {
+      name: "泥塑金刚",
+      level: "上品",
+      from: "第一回【黑风山-苍狼林】击败获得"
+    },
+    {
+      name: "赤发鬼",
+      level: "上品",
+      from: "第一回【黑风山-苍狼林】击败获得"
+    },
+    {
+      name: "戒刀僧",
+      level: "上品",
+      from: "第一回【黑风山-苍狼林】击败获得"
+    },
+    {
+      name: "隼居士",
+      level: "上品",
+      from: "第一回【黑风山-翠竹林】击败获得"
+    },
+    {
+      name: "鸦香客",
+      level: "上品",
+      from: "第一回【黑风山-翠竹林】击败获得"
+    },
+    {
+      name: "夜叉奴",
+      level: "上品",
+      from: "第一回【黑风山-翠竹林】击败获得"
+    },
+    {
+      name: "菇男",
+      level: "上品",
+      from: "第一回【黑风山-黑风洞】击败获得"
+    },
+    {
+      name: "巡山鬼",
+      level: "上品",
+      from: "第一回【黑风山-黑风洞】击败获得"
+    },
+    {
+      name: "石双双",
+      level: "上品",
+      from: "第二回【黄风岭-沙门村】击败获得"
+    },
+    {
+      name: "骨悚然",
+      level: "上品",
+      from: "第二回【黄风岭-沙门村】击败获得"
+    },
+    {
+      name: "鼠司空",
+      level: "上品",
+      from: "第二回【黄风岭-沙门村】击败获得"
+    },
+    {
+      name: "鼠禁卫",
+      level: "上品",
+      from: "第二回【黄风岭-沙门村】击败获得"
+    },
+    {
+      name: "狸侍长",
+      level: "上品",
+      from: "第二回【黄风岭-卧虎寺】击败获得"
+    },
+    {
+      name: "疾蝠",
+      level: "上品",
+      from: "第二回【黄风岭-卧虎寺】击败获得"
+    },
+    {
+      name: "狼刺客",
+      level: "上品",
+      from: "第二回【黄风岭-卧虎寺】击败获得"
+    },
+    {
+      name: "鼠弩手",
+      level: "上品",
+      from: "第二回【黄风岭-黄风洞】击败获得"
+    },
+    {
+      name: "虫校尉",
+      level: "上品",
+      from: "第二回【黄风岭-黄风洞】击败获得"
+    },
+    {
+      name: "幽灯鬼",
+      level: "上品",
+      from: "第二回【黄风岭-黄风洞】击败获得"
+    },
+    {
+      name: "蝎驸马（蝎太子）",
+      level: "上品",
+      from: "第三回【小西天-照鉴湖】击败获得"
+    },
+    {
+      name: "百足虫",
+      level: "特品",
+      from: "第三回【小西天-照鉴湖】击败获得"
+    },
+    {
+      name: "儡蜱士",
+      level: "上品",
+      from: "第三回【小西天-照鉴湖】击败获得"
+    },
+    {
+      name: "蜻蜓精",
+      level: "上品",
+      from: "第三回【小西天-照鉴湖】击败获得"
+    },
+    {
+      name: "虫总兵",
+      level: "特品",
+      from: "第三回【小西天-浮屠界】击败获得"
+    },
+    {
+      name: "蛇捕头",
+      level: "上品",
+      from: "第三回【小西天-浮屠界】击败获得"
+    },
+    {
+      name: "青冉冉",
+      level: "上品",
+      from: "第三回【小西天-浮屠界】击败获得"
+    },
+    {
+      name: "蛇司药",
+      level: "上品",
+      from: "第三回【小西天-浮屠界】击败获得"
+    },
+    {
+      name: "琴螂仙",
+      level: "特品",
+      from: "第三回【小西天-雷音寺】击败获得"
+    },
+    {
+      name: "傀蛛士",
+      level: "上品",
+      from: "第三回【小西天-雷音寺】击败获得"
+    },
+    {
+      name: "蘑女",
+      level: "特品",
+      from: "第四回【盘丝岭-盘丝洞】击败获得"
+    },
+    {
+      name: "石父",
+      level: "特品",
+      from: "第四回【盘丝岭-盘丝洞】击败获得"
+    },
+    {
+      name: "黑脸鬼",
+      level: "上品",
+      from: "第四回【盘丝岭-盘丝洞】击败获得"
+    },
+    {
+      name: "鳖宝",
+      level: "上品",
+      from: "第四回【盘丝岭-盘丝洞】击败获得"
+    },
+    {
+      name: "燧统领",
+      level: "特品",
+      from: "第五回【火焰山-翠云山】击败获得"
+    },
+    {
+      name: "地罗刹",
+      level: "上品",
+      from: "第五回【火焰山-翠云山】击败获得"
+    },
+    {
+      name: "雾里云·云里雾",
+      level: "特品",
+      from: "第五回【火焰山-火焰山】击败获得"
+    },
+    {
+      name: "九叶灵芝精",
+      level: "特品",
+      from: "第五回【火焰山-火焰山】击败获得"
+    },
+    {
+      name: "兴烘掀·掀烘兴",
+      level: "特品",
+      from: "第五回【火焰山-火焰山】击败获得"
+    },
+    {
+      name: "燧先锋",
+      level: "特品",
+      from: "第五回【火焰山-火云洞】击败获得"
+    },
+    {
+      name: "火灵元母",
+      level: "特品",
+      from: "第五回【火焰山-火云洞】击败获得"
+    },
+    {
+      name: "牯都督",
+      level: "上品",
+      from: "第五回【火焰山-火云洞】击败获得"
+    },
+    {
+      name: "沙二郎",
+      level: "特品",
+      from: "第五回【火焰山-火云洞】击败获得"
+    }
+  ];
+
+
+  // 葫芦
+  export const gourds = [
+    {
+      name: "燃葫芦",
+      level: "特品",
+      effect: "恢复生命值并提高攻击力",
+      from: "第三回【小西天-极乐谷-一念壁】,从土地庙出发,面对篝火往右侧山崖下方看,可以看到山崖之间横着一条石柱,从山崖边跳到石柱所在的那层,往石柱旁边转视角可以看到一个山洞,进入山洞。沿着唯一的路一直往前走,先从室内到达下雪的室外,再从室外进入室内时,可以看到佛像旁边有一个棺材,打开棺材即可获得。"
+    },
+    {
+      name: "宝莲玉葫芦",
+      level: "特品",
+      effect: "恢复生命值并提高防御力",
+      from: "第三回【小西天-照鉴湖】,从土地庙出发,沿着湖边一直往前走,走到尽头后往左转,可以看到一个山洞,进入山洞。沿着唯一的路一直往前走,可以看到一个冰冻的瀑布,跳到瀑布上方的平台,可以看到一个宝箱,打开宝箱即可获得。"
+    },
+    {
+      name: "争先红葫芦",
+      level: "上品",
+      effect: "恢复生命值并提高移动速度",
+      from: "第三回【小西天-雷音寺】,从土地庙出发,进入雷音寺后往右走,可以看到一个佛像,佛像后面有一个暗门,进入暗门。沿着唯一的路一直往前走,可以看到一个雷电球,击碎雷电球即可获得。"
+    },
+    {
+      name: "五鬼葫芦",
+      level: "上品",
+      effect: "恢复生命值并提高跳跃高度",
+      from: "第四回【盘丝岭-盘丝洞】,从土地庙出发,进入盘丝洞后往左走,可以看到一个蜘蛛网,跳到蜘蛛网上。沿着蜘蛛网一直往上爬,可以看到一个平台,平台上有一个宝箱,打开宝箱即可获得。"
+    },
+    {
+      name: "老葫芦",
+      level: "良品",
+      effect: "恢复生命值并提高生命上限",
+      from: "第五回【火焰山-翠云山】,从土地庙出发,往右走,可以看到一个山洞,进入山洞。沿着唯一的路一直往前走,可以看到一个土堆,挖开土堆即可获得。"
+    },
+    {
+      name: "妙仙葫芦",
+      level: "仙品",
+      effect: "恢复生命值并提高所有属性",
+      from: "第六回【花果山】,完成主线任务后自动获得。"
+    },
+    {
+      name: "湘妃葫芦",
+      level: "仙品",
+      effect: "恢复生命值并提高攻击速度",
+      from: "第四回【盘丝岭-盘丝洞】,完成主线任务后自动获得。"
+    },
+    {
+      name: "彩玉葫芦",
+      level: "特品",
+      effect: "恢复生命值并提高暴击率",
+      from: "第五回【火焰山-火云洞】,从土地庙出发,进入火云洞后往左走,可以看到一个岩浆池,跳过岩浆池。沿着唯一的路一直往前走,可以看到一个火焰球,击碎火焰球即可获得。"
+    },
+    {
+      name: "上清宝葫芦",
+      level: "神珍",
+      effect: "恢复生命值并提高所有属性",
+      from: "第六回【花果山】,完成所有支线任务后自动获得。"
+    },
+    {
+      name: "乾坤彩葫芦",
+      level: "神珍",
+      effect: "恢复生命值并提高所有属性",
+      from: "第六回【花果山】,击败最终BOSS后自动获得。"
+    },
+    {
+      name: "青田葫芦",
+      level: "仙品",
+      effect: "恢复生命值并提高闪避率",
+      from: "第五回【火焰山-火云洞】,完成主线任务后自动获得。"
+    }
+  ];
+  // 酒品
+  export const wines = [
+    {
+      name: "椰子酒",
+      level: "良品",
+      effect: "恢复生命值",
+      from: "初始解锁"
+    },
+    {
+      name: "羔儿酿",
+      level: "上品",
+      effect: "恢复生命值并提高攻击力",
+      from: "第一回【黑风山-苍狼林】击败【泥塑金刚】获得"
+    },
+    {
+      name: "蓝桥风月",
+      level: "仙品",
+      effect: "恢复生命值并提高防御力",
+      from: "第三回【小西天-照鉴湖】击败【蝎驸马】获得"
+    },
+    {
+      name: "琼浆",
+      level: "仙品",
+      effect: "恢复生命值并提高移动速度",
+      from: "第三回【小西天-雷音寺】击败【琴螂仙】获得"
+    },
+    {
+      name: "松醪",
+      level: "特品",
+      effect: "恢复生命值并提高跳跃高度",
+      from: "第四回【盘丝岭-盘丝洞】击败【蘑女】获得"
+    },
+    {
+      name: "无忧醑",
+      level: "仙品",
+      effect: "恢复生命值并提高生命上限",
+      from: "第五回【火焰山-翠云山】击败【燧统领】获得"
+    },
+    {
+      name: "九霞清醑",
+      level: "仙品",
+      effect: "恢复生命值并提高攻击速度",
+      from: "第四回【盘丝岭-盘丝洞】击败【石父】获得"
+    },
+    {
+      name: "龙膏",
+      level: "神珍",
+      effect: "恢复生命值并提高暴击率",
+      from: "第五回【火焰山-火云洞】击败【火灵元母】获得"
+    },
+    {
+      name: "千日醉",
+      level: "神珍",
+      effect: "恢复生命值并提高所有属性",
+      from: "第六回【花果山】击败最终BOSS后自动获得"
+    },
+    {
+      name: "椰子酒（满级）",
+      level: "良品",
+      effect: "恢复生命值30%，持续恢复生命值5秒",
+      from: "椰子酒升级到满级"
+    },
+    {
+      name: "羔儿酿（满级）",
+      level: "上品",
+      effect: "恢复生命值40%，持续恢复生命值5秒，攻击力提升15%，持续30秒",
+      from: "羔儿酿升级到满级"
+    }
+  ];
+//   泡酒物
+export const wineIngredients = [
+    {
+      name: "胆中珠",
+      level: "良品",
+      from: "第一回【翠竹林-白雾泽】土地庙附近，面对土地庙往左穿过大门走木制平台，靠近木制平台旁的山洞时会触发剧情，击败平台上的敌人后解救申猴，对话完毕后即可获得。"
+    },
+    {
+      name: "嫩玉藕",
+      level: "上品",
+      from: "第一回【黑风山-苍狼林】击败【泥塑金刚】获得"
+    },
+    {
+      name: "梭罗琼芽",
+      level: "上品",
+      from: "第一回【黑风山-黑风洞】击败【地狼】获得"
+    },
+    {
+      name: "铁弹",
+      level: "上品",
+      from: "第一回【黑风山-黑风洞】击败【虎伥】获得"
+    },
+    {
+      name: "铜丸",
+      level: "特品",
+      from: "第一回【黑风山-黑风洞】击败【广谋】获得"
+    },
+    {
+      name: "十二重楼胶",
+      level: "特品",
+      from: "第二回【黄风岭-沙门村】击败【疯虎】获得"
+    },
+    {
+      name: "瑶池莲子",
+      level: "上品",
+      from: "第二回【黄风岭-黄风洞】击败【百目真人】获得"
+    },
+    {
+      name: "霹雳角",
+      level: "良品",
+      from: "第二回【黄风岭-黄风洞】击败【波里个浪】获得"
+    },
+    {
+      name: "龟泪",
+      level: "特品",
+      from: "第三回【小西天-照鉴湖】击败【蝎驸马】获得"
+    },
+    {
+      name: "铁骨银参",
+      level: "上品",
+      from: "第三回【小西天-照鉴湖】击败【老人参精】获得"
+    },
+    {
+      name: "甜雪",
+      level: "良品",
+      from: "第三回【小西天-浮屠界】击败【不空】获得"
+    },
+    {
+      name: "青山骨",
+      level: "上品",
+      from: "第三回【小西天-浮屠界】击败【不能】获得"
+    },
+    {
+      name: "虎舍利",
+      level: "上品",
+      from: "第三回【小西天-浮屠界】击败【不白】获得"
+    },
+    {
+      name: "困龙须",
+      level: "特品",
+      from: "第三回【小西天-浮屠界】击败【不净】获得"
+    },
+    {
+      name: "倒马毒钩",
+      level: "上品",
+      from: "第三回【小西天-雷音寺】击败【琴螂仙】获得"
+    },
+    {
+      name: "蜂山石髓",
+      level: "上品",
+      from: "第四回【盘丝岭-盘丝洞】击败【蘑女】获得"
+    },
+    {
+      name: "血杞子",
+      level: "特品",
+      from: "第四回【盘丝岭-盘丝洞】击败【石父】获得"
+    },
+    {
+      name: "紫纹缃核",
+      level: "上品",
+      from: "第四回【盘丝岭-盘丝洞】击败【黑脸鬼】获得"
+    },
+    {
+      name: "清虚道果",
+      level: "上品",
+      from: "第四回【盘丝岭-盘丝洞】击败【鳖宝】获得"
+    },
+    {
+      name: "双冠血",
+      level: "上品",
+      from: "第五回【火焰山-翠云山】击败【燧统领】获得"
+    },
+    {
+      name: "不老藤",
+      level: "上品",
+      from: "第五回【火焰山-翠云山】击败【地罗刹】获得"
+    },
+    {
+      name: "灵台药苗",
+      level: "特品",
+      from: "第五回【火焰山-火焰山】击败【雾里云·云里雾】获得"
+    },
+    {
+      name: "瞌睡虫蜕",
+      level: "特品",
+      from: "第五回【火焰山-火焰山】击败【九叶灵芝精】获得"
+    },
+    {
+      name: "火焰丹头",
+      level: "良品",
+      from: "第五回【火焰山-火焰山】击败【兴烘掀·掀烘兴】获得"
+    },
+    {
+      name: "百花蕤",
+      level: "神珍",
+      from: "第五回【火焰山-火云洞】击败【火灵元母】获得"
+    },
+    {
+      name: "蕙性兰",
+      level: "特品",
+      from: "第五回【火焰山-火云洞】击败【牯都督】获得"
+    },
+    {
+      name: "净瓶柳叶",
+      level: "神珍",
+      from: "第五回【火焰山-火云洞】击败【沙二郎】获得"
+    }
+  ];
 // 丹方
 export const medicineDesigns = [
     { name: '避凶药', desc: '第二回沙门村-村口，完成戌狗支线获得' },
@@ -1550,19 +2166,41 @@ export const medicineDesigns = [
 
 // 种子
 export const seeds = [
-    { name: '龙胆种子、', from: '采集物获得' },
-    { name: '碧藕种子、', from: '采集物获得' },
-    { name: '漱玉花种子、', from: '采集物获得' },
-    { name: '火铃草种子、', from: '采集物获得' },
-    { name: '珠树种子、', from: '采集物获得' },
-    { name: '交梨种子、', from: '采集物获得' },
-    { name: '甘草种子、', from: '采集物获得' },
+    { name: '龙胆种子', from: '采集物获得' },
+    { name: '碧藕种子', from: '采集物获得' },
+    { name: '漱玉花种子', from: '采集物获得' },
+    { name: '火铃草种子', from: '采集物获得' },
+    { name: '珠树种子', from: '采集物获得' },
+    { name: '交梨种子', from: '采集物获得' },
+    { name: '甘草种子', from: '采集物获得' },
     { name: '火枣种子', from: '采集物获得' },
     { name: '地莲种子', from: '击杀小西天中的地莲怪随机掉落' },
     { name: '千年人参种子', from: '击杀BOSS老人参精获得' },
     { name: '猴头菌种子', from: '击杀BOSS蘑女获得' },
     { name: '九叶灵芝草种子', from: '击杀BOSS九叶灵芝精获得' },
 ]
+
+// 药材
+export const medicines = [
+    { name: '聚珍伏虎丸', desc: '第三回小西天戒语廊附近宝箱获得' },
+    { name: '益气膏', desc: '戌狗购买' },
+    { name: '延寿膏', desc: '戌狗购买' },
+    { name: '坚骨药', desc: '第三回苦海-苦海北岸找到辰龙，通过辰龙支线回黄风岭-卧虎寺-地窖与戌狗对话获得' },
+    { name: '避凶药', desc: '第二回沙门村-村口，完成戌狗支线获得' },
+    { name: '交梨', desc: '采集物获得' },
+    { name: '千年人参', desc: '击杀BOSS老人参精获得' },
+    { name: '猴头菌', desc: '击杀BOSS蘑女获得' },
+    { name: '九叶灵芝草', desc: '击杀BOSS九叶灵芝精获得' },
+    { name: '老山参', desc: '采集物获得' },
+    { name: '漱玉花', desc: '采集物获得' },
+    { name: '紫芝', desc: '采集物获得' },
+    { name: '火铃草', desc: '采集物获得' },
+    { name: '龙胆', desc: '采集物获得' },
+    { name: '树珍珠', desc: '采集物获得' },
+    { name: '碧藕', desc: '采集物获得' },
+    { name: '葛草', desc: '采集物获得' },
+    { name: '地涌金莲', desc: '击杀小西天中的地莲怪随机掉落' }
+  ];
 
 // 蒲团
 export const seats = [

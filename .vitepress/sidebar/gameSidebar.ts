@@ -108,30 +108,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'gamerom/'
     },
     {
-        text: '黑神话：悟空',
-        collapsed: false,
-        items: [
-            {
-                text: '关于',
-                link: 'wukong/about.md'
-            },
-            {
-                text: '关卡',
-                link: ''
-            },
-            {
-                text: '物品和道具',
-                link: ''
-            },
-            {
-                text: 'NPC 和 Boss',
-                link: ''
-            },
-            {
-                text: '成就和白金奖杯',
-                link: 'wukong/award/index.md'
-            },
-        ]
+        text: '黑神话悟空：白金奖杯和全图鉴',
+        link: 'wukong/award/index.md'
     }
 ]
 
