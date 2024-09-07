@@ -187,12 +187,10 @@ outline: [2, 3]
     <tr>
         <th>名称</th>
         <th>获取方式</th>
-        <th>描述</th>
     </tr>
     <tr v-for="(v, k) in data.rubys" :key="k">
         <td>{{ v.name }}</td>
         <td>{{ v.from }}</td>
-        <td>{{ v.desc }}</td>
     </tr>
 </table>
 
