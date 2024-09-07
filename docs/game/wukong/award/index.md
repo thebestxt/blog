@@ -186,11 +186,11 @@ outline: [2, 3]
 <table>
     <tr>
         <th>名称</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
     </tr>
     <tr v-for="(v, k) in data.rubys" :key="k">
         <td>{{ v.name }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
     </tr>
 </table>
 
@@ -199,13 +199,13 @@ outline: [2, 3]
 <table>
     <tr>
         <th>名称</th>
-        <th>获取方式</th>
-        <th>效果</th>
+        <!-- <th>获取方式</th> -->
+        <!-- <th>效果</th> -->
     </tr>   
     <tr v-for="(v, k) in data.goldMedicines" :key="k">
         <td>{{ v.name }}</td>
-        <td>{{ v.from }}</td>
-        <td>{{ v.effect }}</td>
+        <!-- <td>{{ v.from }}</td> -->
+        <!-- <td>{{ v.effect }}</td> -->
     </tr>
 </table>
 
@@ -215,13 +215,13 @@ outline: [2, 3]
     <tr>
         <th>名称</th>
         <th>品级</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
         <th>攻略链接</th>
     </tr>
     <tr v-for="(v, k) in data.weapons" :key="k">
         <td>{{ v.name }}</td>
         <td>{{ v.level }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
         <td><a :href="v.link" target="_blank">攻略链接</a></td>
     </tr>
 </table>
@@ -232,13 +232,13 @@ outline: [2, 3]
     <tr>
         <th>名称</th>
         <th>部位</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
         <th>攻略链接</th>
     </tr>
     <tr v-for="(v, k) in data.armors" :key="k">
         <td>{{ v.name }}</td>
         <td>{{ v.part }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
         <td><a :href="v.link" target="_blank">攻略链接</a></td>
     </tr>
 </table>
@@ -262,12 +262,12 @@ outline: [2, 3]
     <tr>
         <th>名称</th>
         <th>品级</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
     </tr>
     <tr v-for="(v, k) in data.spirits" :key="k">
         <td>{{ v.name }}</td>
         <td>{{ v.level }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
     </tr>
 </table>    
 
@@ -278,13 +278,13 @@ outline: [2, 3]
         <th>名称</th>
         <th>品级</th>
         <th>效果</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
     </tr>
     <tr v-for="(v, k) in data.gourds" :key="k">
         <td>{{ v.name }}</td>
         <td>{{ v.level }}</td>
         <td>{{ v.effect }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
     </tr>
 </table>
 
@@ -295,13 +295,13 @@ outline: [2, 3]
         <th>名称</th>
         <th>品级</th>
         <th>效果</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
     </tr>
     <tr v-for="(v, k) in data.wines" :key="k">
         <td>{{ v.name }}</td>
         <td>{{ v.level }}</td>
         <td>{{ v.effect }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
     </tr>
 </table>
 
@@ -311,12 +311,12 @@ outline: [2, 3]
     <tr>
         <th>名称</th>
         <th>品级</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
     </tr>
     <tr v-for="(v, k) in data.wineIngredients" :key="k">
         <td>{{ v.name }}</td>
         <td>{{ v.level }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
     </tr>
 </table>
 
@@ -338,11 +338,11 @@ outline: [2, 3]
 <table>
     <tr>
         <th>名称</th>
-        <th>获取方式</th>
+        <!-- <th>获取方式</th> -->
     </tr>
     <tr v-for="(v, k) in data.seeds" :key="k">
         <td>{{ v.name }}</td>
-        <td>{{ v.from }}</td>
+        <!-- <td>{{ v.from }}</td> -->
     </tr>
 </table>
 
@@ -365,7 +365,7 @@ outline: [2, 3]
 <table>
     <tr>
         <th>名称</th>
-        <th>获取方式</th>
+        <th>攻略链接</th>
     </tr>
     <tr v-for="(v, k) in data.seats" :key="k">
         <td>{{ v.title }}</td>
