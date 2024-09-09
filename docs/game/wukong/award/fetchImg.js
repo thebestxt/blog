@@ -184,13 +184,15 @@ const awards = [
 ]
 
 function fetchAll() {
-    awards.forEach(v => {
-        const outputPath = `./${v.img.split('/').at(-1)}`;
-
-        downloadImage(v.img, outputPath)
-            .then(() => console.log('Image downloaded and saved successfully.'))
-            .catch(error => console.error('Failed to download or save image:', error));
+    const res = awards.map(v => {
+        const outputPath = `${v.img.split('/').at(-1)}`;
+        return {
+            ...v,
+            img: outputPath
+        }
     })
+
+    fs.writeFileSync('./award_ps.json', JSON.stringify(res))
 }
 
 async function downloadImage(imageUrl, outputPath) {
