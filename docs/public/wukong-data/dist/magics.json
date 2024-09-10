@@ -1,0 +1,44 @@
+[
+    {
+        "url": "/wukong/%E5%AE%9A%E8%BA%AB%E6%B3%95",
+        "img": "magics/9e07858da66d097a70c28697f0551e3a.png",
+        "name": "奇术 - 定身法",
+        "originUrl": "https://wiki.biligame.com/wukong/%E5%AE%9A%E8%BA%AB%E6%B3%95"
+    },
+    {
+        "url": "/wukong/%E5%AE%89%E8%BA%AB%E6%B3%95",
+        "img": "magics/1fcd6eeb9c69606a3914020c5dbf061b.png",
+        "name": "奇术 - 安身法",
+        "originUrl": "https://wiki.biligame.com/wukong/%E5%AE%89%E8%BA%AB%E6%B3%95"
+    },
+    {
+        "url": "/wukong/%E7%A6%81%E5%AD%97%E6%B3%95",
+        "img": "magics/1ad4ccea51f56cc5a4346812db7078f9.png",
+        "name": "奇术 - 禁字法",
+        "originUrl": "https://wiki.biligame.com/wukong/%E7%A6%81%E5%AD%97%E6%B3%95"
+    },
+    {
+        "url": "/wukong/%E8%81%9A%E5%BD%A2%E6%95%A3%E6%B0%94",
+        "img": "magics/3931a0ccb957a6693e76ace8d215b50d.png",
+        "name": "身法 - 聚形散气",
+        "originUrl": "https://wiki.biligame.com/wukong/%E8%81%9A%E5%BD%A2%E6%95%A3%E6%B0%94"
+    },
+    {
+        "url": "/wukong/%E9%93%9C%E5%A4%B4%E9%93%81%E8%87%82",
+        "img": "magics/08f79149805613363d0032e46880543e.png",
+        "name": "身法 - 铜头铁臂",
+        "originUrl": "https://wiki.biligame.com/wukong/%E9%93%9C%E5%A4%B4%E9%93%81%E8%87%82"
+    },
+    {
+        "url": "/wukong/%E8%BA%AB%E5%A4%96%E8%BA%AB%E6%B3%95",
+        "img": "magics/c1c06017e0ef4ff8ab8db5c28d8eb071.png",
+        "name": "毫毛 - 身外身法",
+        "originUrl": "https://wiki.biligame.com/wukong/%E8%BA%AB%E5%A4%96%E8%BA%AB%E6%B3%95"
+    },
+    {
+        "url": "/wukong/%E6%95%91%E5%91%BD%E6%AF%AB%E6%AF%9B",
+        "img": "magics/09850aa9fc0c60857ebed415ee9ea535.png",
+        "name": "毫毛 - 救命毫毛",
+        "originUrl": "https://wiki.biligame.com/wukong/%E6%95%91%E5%91%BD%E6%AF%AB%E6%AF%9B"
+    }
+]
