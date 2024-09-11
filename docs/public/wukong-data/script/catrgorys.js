@@ -6,10 +6,7 @@ const fileName = 'categorys'
 
 const strArr = [
     { key: 'award_ps', label: '成就 PlayStation 版' },
-    { key: 'namebook_small', label: '影神图 小妖' },
-    { key: 'namebook_boss', label: '影神图 头目' },
-    { key: 'namebook_king', label: '影神图 妖王' },
-    { key: 'namebook_character', label: '影神图 人物' },
+    { key: 'namebook', label: '影神图' },
     { key: 'rubys', label: '珍玩' },
     { key: 'weapons', label: '武器' },
     { key: 'armors', label: '防具' },
