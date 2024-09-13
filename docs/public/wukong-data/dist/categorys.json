@@ -32,16 +32,8 @@
         "label": "精魄"
     },
     {
-        "key": "gourds",
-        "label": "葫芦"
-    },
-    {
         "key": "wine",
-        "label": "酒"
-    },
-    {
-        "key": "in_wine",
-        "label": "泡酒物"
+        "label": "葫芦、酒、泡酒物"
     },
     {
         "key": "importants",
