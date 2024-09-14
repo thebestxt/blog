@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about'
     },
     {
+        text: '很痛苦',
+        link: 'sopain/'
+    },
+    {
         text: '怕鬼',
         link: 'scare/'
     },
