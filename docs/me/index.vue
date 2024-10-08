@@ -23,7 +23,7 @@ const download = () => {
                     <div class=nametext>{{ data.name }}</div>
                     <div class=position>求职意向：{{ pagePosition }}</div>
                 </div>
-                <img class="photo" :src="data.photo" />
+                <!-- <img class="photo" :src="data.photo" /> -->
             </div>
 
             <div class=profile>
@@ -59,6 +59,7 @@ const download = () => {
                     <div class="company">
                         {{ v.companyName }}({{ v.during[0][0] }}.{{ v.during[0][1] }}~{{ v.during[1] == 'today' ? '至今' : `${v.during[1][0]}.${v.during[1][1]}` }})
                     </div>
+                    <div class="leave-reason" v-if="v.leaveReason">离职原因：{{ v.leaveReason && v.leaveReason.label }}</div>
                     <div class="position">工作岗位：{{ v.position.label }}</div>
                     <div class="work-content">工作内容：{{ v.content }}</div>
                 </div>

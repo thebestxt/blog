@@ -32,7 +32,7 @@ export interface BaseValueLabelDataItem {
 }
 export interface WorkPositionItem extends BaseValueLabelDataItem {
     key: string,
-    value: 'php' | 'vue' | 'all',
+    value: 'php' | 'vue' | 'all' | 'front',
     // label: string,
     color: string
 }
@@ -51,7 +51,8 @@ export interface WorkItem {
         [number, number] | 'today'
     ],
     position: WorkPositionItem,
-    content: string
+    content: string,
+    leaveReason?: LeaveReasonItem
 }
 
 
@@ -71,8 +72,8 @@ export enum SkillCategory {
     SDK         = '类库',
     TOOL        = '工具',
     CLI         = '命令行工具',
-    CICD        = '版本控制/自动化部署',
-    COMPOSE     = '服务编排' 
+    CICD        = 'CI/CD',
+    COMPOSE     = '服务' 
 }
 
 export interface SkillItem extends BaseValueLabelDataItem {
@@ -114,3 +115,10 @@ export interface SkillListGroupItem {
 }
 
 export type SkillListGroup = SkillListGroupItem[]
+
+export interface LeaveReasonItem {
+    label: string,
+    value: string
+}
+
+export type LeaveReasons = LeaveReasonItem[]
