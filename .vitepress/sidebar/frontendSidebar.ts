@@ -6,6 +6,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'frontend/'
     },
     {
+        text: '面试题汇总',
+        collapsed: false,
+        items: [
+            { text: 'web 前端', link: 'question_summary_frontend/' }
+        ]
+    },
+    {
         text: 'HTML',
         collapsed: false,
         items: [
