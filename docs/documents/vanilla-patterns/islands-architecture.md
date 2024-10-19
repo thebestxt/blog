@@ -99,7 +99,7 @@ import { SocialButtons } from '../../components/SocialButtons.js';
 </html>
 ```
 
-```SocialButtons.js
+```js SocialButtons.js
 import { useState } from "preact/hooks";
 
 export function SocialButtons() {

@@ -1,4 +1,5 @@
 import { DefaultTheme } from "vitepress";
+import WukongData from '../../docs/game/wukong/data/index.js'
 
 const sidebar: DefaultTheme.SidebarItem[] = [
     {
@@ -108,8 +109,11 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'gamerom/'
     },
     {
-        text: '黑神话悟空：白金奖杯和全图鉴',
-        link: 'wukong/award/index.md'
+        text: '黑神话悟空 全图鉴',
+        items: [
+            { text: '关于：黑神话悟空 全图鉴', link: 'wukong/index.md' },
+            ...WukongData.categorys.map(v => ({ text: `${v.label}`, link: `wukong/${v.key}.md` }))
+        ]
     }
 ]
 
