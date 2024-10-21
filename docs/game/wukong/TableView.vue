@@ -13,8 +13,8 @@ const props = defineProps({
     }
 })
 
-// const wukongDataUrlPrefix = ref("https://thebestxt.cc/wukong-data/dist")
-const wukongDataUrlPrefix = ref("http://localhost:5173/wukong-data/dist")
+const wukongDataUrlPrefix = ref("https://thebestxt.cc/wukong-data/dist")
+// const wukongDataUrlPrefix = ref("http://localhost:5173/wukong-data/dist")
 const displayMode = computed(() => {
     switch (props.category) {
         case 'award_ps':
