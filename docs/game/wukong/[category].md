@@ -10,6 +10,7 @@ onMounted(() => {
     const find = WukongData.categorys.find(v => v.key === params.value.category)
     if (find && find.label) {
         categoryFindTitle.value = find.label
+        document.title = find.label
     }
 })
 

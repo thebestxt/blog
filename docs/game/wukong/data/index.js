@@ -15,6 +15,8 @@ import seeds from './seeds.json'
 import sprites from './sprites.json'
 import weapons from './weapons.json'
 import wine from './wine.json'
+import wines from './wines.json'
+
 
 export default {
     armors,
@@ -22,9 +24,7 @@ export default {
     babys,
     categorys,
     changes,
-    gourds,
     importants,
-    in_wine,
     magics,
     medicine_design,
     metals,
@@ -33,5 +33,5 @@ export default {
     seeds,
     sprites,
     weapons,
-    wine,
+    wines,
 }
