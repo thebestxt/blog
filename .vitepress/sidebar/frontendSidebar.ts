@@ -9,7 +9,23 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '面试题汇总',
         collapsed: false,
         items: [
-            { text: 'web 前端', link: 'question_summary_frontend/' }
+            { text: '关于：面试题汇总', link: 'question_summary/index.md' },
+            { text: 'web 前端', link: 'question_summary/frontend.md' }
+        ]
+    },
+    {
+        text: '前端核心原理',
+        collapsed: false,
+        items: [
+            {
+                text: '浏览器渲染原理', link: 'browser_render/',
+                items: [
+                    { text: '面试题', link: 'browser_render/meeting_question.md' },
+                    { text: '代码', link: 'browser_render/code.md' },
+                    { text: 'CSS 属性值的计算过程', link: 'browser_render/css_calc.md' },
+                    { text: 'CSS 包含块', link: 'browser_render/css_include_block.md' },
+                ]
+            }
         ]
     },
     {
