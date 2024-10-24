@@ -17,6 +17,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '前端核心原理',
         collapsed: false,
         items: [
+            { text: '事件循环', link: 'event_loop/' },
             {
                 text: '浏览器渲染原理', link: 'browser_render/',
                 items: [
@@ -43,7 +44,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: 'CSS 下划线动画', link: 'css_dline_anim.md' },
             { text: 'Houdini API', link: 'houdini/' },            
             { text: '文字描边', link: 'text_shadow/' },            
-            { text: '判断函数是否标记了 async', link: 'async_await/' },            
         ]
     },
     {
@@ -64,7 +64,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: 'FLIP 动画', link: 'flip-animation.md' },
             { text: '交换两个变量的值', link: 'swap-variable.md' },
             { text: '原型链', link: 'js_prototype/' },
-            { text: 'console', link: 'js_console/' },
+            { text: 'console', link: 'js_console.md' },
+            { text: '判断函数是否标记了 async', link: 'async_await/' },            
+
         ]
     },
     {
