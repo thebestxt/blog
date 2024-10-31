@@ -8,4 +8,4 @@
 # ssh root@huaweiyun.xt "rm -rf /data/www/hikari/xt_knowledge_library/.vitepress && unzip /data/www/hikari/xt_knowledge_library/dist.zip -d /data/www/hikari/xt_knowledge_library/"
 
 echo "服务器拉取代码"
-ssh root@huaweiyun.xt "cd /data/www/hikari/xt_knowledge_library && git pull"
+ssh root@aliyunDb.xt "cd /data/www/hikari/xt_knowledge_library && git pull"
