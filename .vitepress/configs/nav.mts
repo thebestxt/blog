@@ -18,12 +18,18 @@ let nav: DefaultTheme.NavItem[] = [
       { text: '工具箱', link: '/toolbox/', activeMatch: '/toolbox/' },
     ])
   },
-  // { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
-  { text: '游戏房', link: '/game/', activeMatch: '/game/' },
+  {
+    ...childItemGenerate('爱好', [
+      { text: '记录', link: '/acg_log/', activeMatch: '/acg_log/' },
+      { text: '玩机', link: '/pages/devices/', activeMatch: '/pages/devices/' },
+      { text: '游戏房', link: '/game/', activeMatch: '/game/' },
+      { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
+  // { text: '生活博客', link: '/z/', activeMatch: '/z/' },
+    ])
+  },
+
   { text: '友情链接', link: '/pages/friends' },
   { text: '作品站', link: '/pages/children'},
-  // { text: '生活博客', link: '/z/', activeMatch: '/z/' },
-  // 
   { text: '关于', link: '/pages/about', activeMatch: '/pages/about|/me|/pages/papperhouse' }
 ]
 export default nav
