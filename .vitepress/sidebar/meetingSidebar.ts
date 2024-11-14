@@ -13,9 +13,11 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '2024-09 公司解散后找工作',
         collapsed: false,
         items: [
-            { text: '2024-10 沈阳 科东 前端', link: 'sy_houpu/index.md' },
-            { text: '2024-10 出口成章 前端', link: 'chukou/index.md' },
-            { text: '2024-10 DEX 全栈偏前端', link: 'dex/index.md' },
+            { text: '面试完了统一展示', link: '' },
+            // { text: '2024-11 沈阳 东软汉枫 前端', link: 'neosoft_hf/index.md' },
+            // { text: '2024-10 沈阳 科东 前端', link: 'sy_houpu/index.md' },
+            // { text: '2024-10 出口成章 前端', link: 'chukou/index.md' },
+            // { text: '2024-10 DEX 全栈偏前端', link: 'dex/index.md' },
         ]
     },
     {
