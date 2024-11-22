@@ -66,6 +66,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '原型链', link: 'js_prototype/' },
             { text: 'console', link: 'js_console.md' },
             { text: '判断函数是否标记了 async', link: 'async_await/' },            
+            { text: 'call、apply、bind', link: 'call_apply_bind/' },            
 
         ]
     },
