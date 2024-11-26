@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about'
     },
     {
+        text: '大连十年记',
+        link: 'byedl/'
+    },
+    {
         text: '很痛苦',
         link: 'sopain/'
     },
@@ -25,14 +29,14 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '睡了又醒',
         link: 'a_sleep/'
     },
-    {
-        text: '终于',
-        link: 'finally2/'
-    },
-    {
-        text: '终于',
-        link: 'finally/'
-    },
+    // {
+    //     text: '终于',
+    //     link: 'finally2/'
+    // },
+    // {
+    //     text: '终于',
+    //     link: 'finally/'
+    // },
     {
         text: '两年',
         link: '2years_with_2gou/'
@@ -72,10 +76,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '过去正在慢慢过去',
         link: 'past_pasting/'
-    },
-    {
-        text: '这世界的光',
-        link: 'lights/'
     },
     {
         text: '这世界的光',
