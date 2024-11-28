@@ -59,4 +59,9 @@ provide('onAfterRouteChange', onAfterRouteChange)
     margin: 10px 0;
     border-radius: 50%;
 }
+.VPLink.link.link[rel="divide_bottom"] {
+    border-bottom: 1px solid var(--vp-c-divider);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
 </style>

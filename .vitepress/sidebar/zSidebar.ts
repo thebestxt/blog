@@ -3,7 +3,8 @@ import { DefaultTheme } from "vitepress";
 const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '关于生活分区',
-        link: 'about'
+        link: 'about',
+        rel: 'divide_bottom'
     },
     {
         text: '大连十年记',
@@ -96,6 +97,26 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '终于搭好了手机写博客',
         link: 'phone_write/'
+    },
+    {
+        text: '记忆湖底',
+        collapsed: false,
+        items: [
+            { text: '关于：记忆湖底', link: 'bottom_of_memories_lake/about/index.md' },
+            { text: '过去的住处', link: 'bottom_of_memories_lake/houses/index.md' },
+            { text: '小区退群发言', link: 'bottom_of_memories_lake/esc_area_group/index.md' },
+            { text: '互联派离职申请', link: 'bottom_of_memories_lake/esc_hlp/index.md' },
+            { text: '科目二和科目三考试技巧', link: 'bottom_of_memories_lake/drive_learn_note/index.md' },
+            { text: '招生就业处老师采访', link: 'bottom_of_memories_lake/zhangxi_teacher_meeting/index.md' },
+            { text: '互联派分享会', link: 'bottom_of_memories_lake/hlp_share/index.md' },
+            { text: 'Verse 1', link: 'bottom_of_memories_lake/verse1/index.md' },
+            { text: '仟源科技离职信', link: 'bottom_of_memories_lake/esc_qianyuan_letter/index.md' },
+            { text: 'Tiger 老师毕业前最后的会', link: 'bottom_of_memories_lake/tiger_thelast_metting/index.md' },
+            { text: '2017 年暑假家教时间表', link: 'bottom_of_memories_lake/family_teacher_2017/index.md' },
+            { text: '大连工业大学 2015 年上半年作息时间表', link: 'bottom_of_memories_lake/dlpu_timetable_2015/inedx.md' },
+            { text: '报志愿之前双哥开会', link: 'bottom_of_memories_lake/before_college_shuangbro/index.md' },
+            { text: '高中同学名单', link: 'bottom_of_memories_lake/classmates_highschool/index.md' },
+        ]
     },
     {
         text: '迄今为止 之前',
