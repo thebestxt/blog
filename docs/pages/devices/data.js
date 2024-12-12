@@ -62,6 +62,9 @@ export default [
             { date: '2024.6', title: 'Canon EF 35mm f/2', image: 'ef35f2.jpg'},
             { date: '2024.6', title: 'YN EF 50mm F1.8 II', image: 'ynef50.webp'},
             { date: '2024.6', title: 'YN EF 35mm F2', image: 'ynef35.webp'},
+            { date: '2024.12', title: 'FUJIFILM X-T50', image: 'xt50.jpg'},
+            { date: '2024.12', title: 'Viltrox AF 33/1.4 XF', image: 'viltrox3314.jpeg'},
+            { date: '2024.12', title: 'Tamron 18-300mm F/3.5-6.3', image: 'tamron18300.jpeg'},
         ]
     },
 ]
