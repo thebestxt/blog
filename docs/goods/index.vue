@@ -1,8 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { ElForm, ElFormItem, ElButton, ElCard, ElTag, ElCollapse, ElCollapseItem, ElAffix } from 'element-plus';
+import { ElForm, ElFormItem, ElButton, ElCard, ElTag, ElAffix, ElDialog } from 'element-plus';
 import data from './data.js'
 
+const showSearch = ref(false)
 const search = ref({
     ip: [],
     type: [],
@@ -46,29 +47,25 @@ const handleReset = () => {
 
 <template>
     <div class="goods-container" style="margin-top: 50px;">
-        <el-affix :offset="50">
-            <div class="search-row" style="margin: 0 0 20px 0;">
-                <el-collapse>
-                    <el-collapse-item title="按 IP、类型、角色等搜索">
-                        <ElForm inline>
-                            <ElFormItem label="ip">
-                                <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.ip.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in ipOptins" :key="k" @click="tagToogle(v, search.ip)">{{ v }}</ElTag>
-                            </ElFormItem>
-                            <ElFormItem label="类型">
-                                <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.type.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in typeOptions" :key="k" @click="tagToogle(v, search.type)">{{ v }}</ElTag>
-                            </ElFormItem>
-                            <ElFormItem label="角色">
-                                <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.chararter.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in chararterOptions" :key="k" @click="tagToogle(v, search.chararter)">{{ v }}</ElTag>
-                            </ElFormItem>
-                            <ElFormItem>
-                                <ElButton type="primary" @click="handleReset">重置搜索</ElButton>
-                            </ElFormItem>
-                        </ElForm>
-                    </el-collapse-item>
-                </el-collapse>
-                
-            </div>
-        </el-affix>
+        <ElAffix :offset="50">
+            <ElButton style="margin: 0 0 20px 0;" type="primary" block @click="() => showSearch = true">按 IP、类型、角色等搜索</ElButton>
+        </ElAffix>
+        <ElDialog title="按 IP、类型、角色等搜索" width="80%" v-model="showSearch">
+            <ElForm inline>
+                <ElFormItem label="ip">
+                    <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.ip.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in ipOptins" :key="k" @click="tagToogle(v, search.ip)">{{ v }}</ElTag>
+                </ElFormItem>
+                <ElFormItem label="类型">
+                    <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.type.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in typeOptions" :key="k" @click="tagToogle(v, search.type)">{{ v }}</ElTag>
+                </ElFormItem>
+                <ElFormItem label="角色">
+                    <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.chararter.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in chararterOptions" :key="k" @click="tagToogle(v, search.chararter)">{{ v }}</ElTag>
+                </ElFormItem>
+                <ElFormItem>
+                    <ElButton type="primary" @click="handleReset">重置搜索</ElButton>
+                </ElFormItem>
+            </ElForm>
+        </ElDialog>
         <div class="list">
             <ElCard v-for="(v, k) in list" :key="k" style="max-width: 480px; margin-bottom: 20px;">
                 <template #header>{{ v.ip }} {{ v.brand }} {{ v.type }} {{ v.chararter.join(' ') }}</template>
