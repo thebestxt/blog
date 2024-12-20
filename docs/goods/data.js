@@ -511,4 +511,44 @@ export default [
         chararter: ['布丁狗'],
         img: ['DSCF1987.png'],
     },
+    {
+        title: '',
+        ip: 'Chiikawa',
+        brand: '名创优品',
+        type: '冰箱贴',
+        chararter: ['乌萨奇'],
+        img: ['_DSF2342.JPG'],
+    },
+    {
+        title: '',
+        ip: '原神',
+        brand: '',
+        type: '挂件',
+        chararter: ['刻晴'],
+        img: ['_DSF2343.JPG'],
+    },
+    {
+        title: '瑞幸 X 原神联动亚克力挂件',
+        ip: '原神',
+        brand: '瑞幸',
+        type: '亚克力挂件',
+        chararter: ['克洛琳德'],
+        img: ['_DSF2344.JPG', '_DSF2345.JPG'],
+    },
+    {
+        title: '瑞幸 X 原神联动亚克力挂件',
+        ip: '原神',
+        brand: '瑞幸',
+        type: '亚克力挂件',
+        chararter: ['希格雯'],
+        img: ['_DSF2346.JPG', '_DSF2347.JPG'],
+    },
+    {
+        title: '',
+        ip: 'Chiikawa',
+        brand: '',
+        type: '对战卡',
+        chararter: ['乌萨奇'],
+        img: ['_DSF2348.JPG']
+    }
 ]

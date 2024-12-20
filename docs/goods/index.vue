@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { ElForm, ElFormItem, ElSelect, ElOption, ElButton, ElCard } from 'element-plus';
+import { ElForm, ElFormItem, ElButton, ElCard, ElTag, ElCollapse, ElCollapseItem, ElAffix } from 'element-plus';
 import data from './data.js'
 
 const search = ref({
@@ -11,7 +11,7 @@ const search = ref({
 const ipOptins = computed(() => [...new Set(data.map(v => v.ip))])
 const typeOptions = computed(() => [...new Set(data.map(v => v.type))])
 const chararterOptions = computed(() => [...new Set(data.reduce((pre, cur) => [...cur.chararter, ...pre], []))])
-const imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods/{url}-super_compress'
+const imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods/compress-{url}'
 const list = computed(() => {
     let res = [...data]
     if (search.value.ip && search.value.ip.length > 0) {
@@ -26,6 +26,17 @@ const list = computed(() => {
     return res.map(v => ({...v, img: v.img.map(vv => imageDomainTemplate.replaceAll('{url}', vv))}))
 })
 
+const tagToogle = (v, stack) => {
+    const findIndex = stack.findIndex(vv => vv === v)
+    if (findIndex > -1) {
+        stack.splice(findIndex, 1)
+    } else {
+        stack.push(v)
+    }
+}
+const handleImageClick = (vv) => {
+    window.open(vv)
+}
 const handleReset = () => {
     search.value.ip = []
     search.value.type = []
@@ -35,28 +46,29 @@ const handleReset = () => {
 
 <template>
     <div class="goods-container" style="margin-top: 50px;">
-        <div class="search-row">
-            <ElForm inline>
-                <ElFormItem label="ip">
-                    <ElSelect style="min-width: 100px;" v-model="search.ip" clearable placeholder="点击选择" multiple>
-                        <ElOption v-for="(v, k) in ipOptins" :key="k" :label="v" :value="v"></ElOption>
-                    </ElSelect>
-                </ElFormItem>
-                <ElFormItem label="类型">
-                    <ElSelect style="min-width: 100px;" v-model="search.type" clearable placeholder="点击选择" multiple>
-                        <ElOption v-for="(v, k) in typeOptions" :key="k" :label="v" :value="v"></ElOption>
-                    </ElSelect>
-                </ElFormItem>
-                <ElFormItem label="角色">
-                    <ElSelect style="min-width: 100px;" v-model="search.chararter" clearable placeholder="点击选择" multiple>
-                        <ElOption v-for="(v, k) in chararterOptions" :key="k" :label="v" :value="v"></ElOption>
-                    </ElSelect>
-                </ElFormItem>
-                <ElFormItem>
-                    <ElButton type="primary" @click="handleReset">重置搜索</ElButton>
-                </ElFormItem>
-            </ElForm>
-        </div>
+        <el-affix :offset="50">
+            <div class="search-row" style="margin: 0 0 20px 0;">
+                <el-collapse>
+                    <el-collapse-item title="按 IP、类型、角色等搜索">
+                        <ElForm inline>
+                            <ElFormItem label="ip">
+                                <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.ip.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in ipOptins" :key="k" @click="tagToogle(v, search.ip)">{{ v }}</ElTag>
+                            </ElFormItem>
+                            <ElFormItem label="类型">
+                                <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.type.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in typeOptions" :key="k" @click="tagToogle(v, search.type)">{{ v }}</ElTag>
+                            </ElFormItem>
+                            <ElFormItem label="角色">
+                                <ElTag style="margin-right: 10px; margin-bottom: 10px;" :effect="search.chararter.includes(v) ? 'dark' : 'plain'" v-for="(v, k) in chararterOptions" :key="k" @click="tagToogle(v, search.chararter)">{{ v }}</ElTag>
+                            </ElFormItem>
+                            <ElFormItem>
+                                <ElButton type="primary" @click="handleReset">重置搜索</ElButton>
+                            </ElFormItem>
+                        </ElForm>
+                    </el-collapse-item>
+                </el-collapse>
+                
+            </div>
+        </el-affix>
         <div class="list">
             <ElCard v-for="(v, k) in list" :key="k" style="max-width: 480px; margin-bottom: 20px;">
                 <template #header>{{ v.ip }} {{ v.brand }} {{ v.type }} {{ v.chararter.join(' ') }}</template>
@@ -64,7 +76,8 @@ const handleReset = () => {
                     v-for="(vv, kk) in v.img"
                     :key="kk"
                     :src="vv"
-                    style="width: 100%"
+                    style="width: 100%; margin-bottom: 10px;"
+                    @click="handleImageClick(vv)"
                 />
             </ElCard>
         </div>
