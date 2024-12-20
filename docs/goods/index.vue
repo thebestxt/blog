@@ -80,3 +80,8 @@ const handleReset = () => {
         </div>
     </div>
 </template>
+<style lang="scss">
+.el-dialog__title {
+    font-family: '';
+}
+</style>
