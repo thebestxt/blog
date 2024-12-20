@@ -13,11 +13,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '2024-09 公司解散后找工作',
         collapsed: false,
         items: [
-            { text: '面试完了统一展示', link: '' },
-            // { text: '2024-11 沈阳 东软汉枫 前端', link: 'neosoft_hf/index.md' },
-            // { text: '2024-10 沈阳 科东 前端', link: 'sy_houpu/index.md' },
-            // { text: '2024-10 出口成章 前端', link: 'chukou/index.md' },
-            // { text: '2024-10 DEX 全栈偏前端', link: 'dex/index.md' },
+            { text: '2024-11 沈阳 东软汉枫 前端', link: 'neosoft_hf/index.md' },
+            { text: '2024-10 沈阳 科东 前端', link: 'sy_houpu/index.md' },
+            { text: '2024-10 大连 出口成章 前端', link: 'chukou/index.md' },
+            { text: '2024-10 大连 DEX 全栈偏前端', link: 'dex/index.md' },
         ]
     },
     {
@@ -25,28 +24,28 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         collapsed: false,
         items: [
             {
-                text: '2024-7 DeNA web 全栈', link: 'dena/meeting.md'
+                text: '2024-7 大连 得游 web 全栈', link: 'dena/meeting.md'
             },
             {
-                text: '2024-6 世纪鲲鹏 前端',
+                text: '2024-6 大连 世纪鲲鹏 前端',
                 items: [
                     { text: '准备', link: 'kp_2/pre.md' },
                     { text: '面试', link: 'kp_2/prod.md' }
                 ]
             },
             {
-                text: '2024-5 长亮科技 前端',
+                text: '2024-5 大连 长亮科技 前端',
                 items: [
                     { text: '准备', link: 'changliang/pre.md' },
                     { text: '面试', link: 'changliang/meeting.md' },
                 ]
             },
             {
-                text: '2024-3 阿尔泰克 外派中检 前端',
+                text: '2024-3 大连 中检 前端',
                 link: 'ccic/'
             },
             {
-                text: '2024-3 世纪鲲鹏 前端',
+                text: '2024-3 大连 世纪鲲鹏 前端',
                 link: 'kp_round1/'
             },
             {
@@ -60,10 +59,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         collapsed: false,
         items: [
             {
-                text: '毕马威 前端'
+                text: '大连 毕马威 前端'
             },
             {
-                text: '华信 前端',
+                text: '大连 华信 前端',
             }
         ]
     },
@@ -72,7 +71,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         collapsed: false,
         items: [
             {
-                text: '互联派 PHP 后端'
+                text: '大连 互联派 PHP 后端'
             }
         ]
     },
