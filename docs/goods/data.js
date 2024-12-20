@@ -77,7 +77,7 @@ export default [
         brand: '',
         type: '徽章',
         chararter: ['哥玛兽'],
-        img: ['_DSF2271.JPG'],
+        img: ['_DSF2271.png'],
     },
     {
         title: '',
@@ -501,7 +501,7 @@ export default [
         brand: '',
         type: '公仔',
         chararter: ['Chip', 'Dale'],
-        img: ['DSCF1985.JPG'],
+        img: ['DSCF1985.png'],
     },
     {
         title: '',
@@ -509,6 +509,6 @@ export default [
         brand: '',
         type: '公仔',
         chararter: ['布丁狗'],
-        img: ['DSCF1987.JPG'],
+        img: ['DSCF1987.png'],
     },
 ]
