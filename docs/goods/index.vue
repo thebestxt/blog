@@ -4,7 +4,7 @@ import { ElForm, ElFormItem, ElButton, ElCard, ElTag, ElAffix, ElDialog } from '
 import my_data from './data.js'
 import ergou_data from '../ergou_goods/ergou_data.js'
 
-let data = []
+let data = ref([])
 let imageDomainTemplate = ''
 
 const showSearch = ref(false)
@@ -13,12 +13,12 @@ const search = ref({
     type: [],
     character: []
 })
-const ipOptins = computed(() => [...new Set(data.map(v => v.ip))])
-const typeOptions = computed(() => [...new Set(data.map(v => v.type))])
-const characterOptions = computed(() => [...new Set(data.reduce((pre, cur) => [...cur.character, ...pre], []))])
+const ipOptins = computed(() => [...new Set(data.value.map(v => v.ip))])
+const typeOptions = computed(() => [...new Set(data.value.map(v => v.type))])
+const characterOptions = computed(() => [...new Set(data.value.reduce((pre, cur) => [...cur.character, ...pre], []))])
 
 const list = computed(() => {
-    let res = [...data]
+    let res = [...data.value]
     if (search.value.ip && search.value.ip.length > 0) {
         res = res.filter(v => search.value.ip.includes(v.ip))
     }
@@ -49,11 +49,12 @@ const handleReset = () => {
 }
 onMounted(() => {
     const url = location.href
-    if (url.indexOf('ergou_goods')) {
-        data = ergou_data
+    
+    if (url.indexOf('ergou_goods') > -1) {
+        data.value = ergou_data
         imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods_ergou/compress-{url}'
     } else {
-        data = my_data
+        data.value = my_data
         imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods/compress-{url}'
     }
 })
