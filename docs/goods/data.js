@@ -4,7 +4,7 @@ export default [
         ip: '原神',
         brand: '必胜客',
         type: '书签',
-        chararter: ['夜兰'],
+        character: ['夜兰'],
         img: ['_DSF2258.JPG']
     },
     {
@@ -12,7 +12,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '书签',
-        chararter: ['佐仓 双叶'],
+        character: ['佐仓 双叶'],
         img: ['_DSF2260.JPG'],
     },
     {
@@ -20,7 +20,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '拍立得',
-        chararter: ['摩尔加纳'],
+        character: ['摩尔加纳'],
         img: ['_DSF2262.JPG'],
     },
     {
@@ -28,7 +28,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '拍立得',
-        chararter: ['高卷 杏', '新岛 真', '佐仓 双叶', '奥村 春'],
+        character: ['高卷 杏', '新岛 真', '佐仓 双叶', '奥村 春'],
         img: ['_DSF2263.JPG'],
     },
     {
@@ -36,7 +36,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '拍立得',
-        chararter: ['新岛 真'],
+        character: ['新岛 真'],
         img: ['_DSF2264.JPG'],
     },
     {
@@ -44,7 +44,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '拍立得',
-        chararter: ['摩尔加纳'],
+        character: ['摩尔加纳'],
         img: ['_DSF2266.JPG'],
     },
     {
@@ -52,7 +52,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '拍立得',
-        chararter: ['摩尔加纳'],
+        character: ['摩尔加纳'],
         img: ['_DSF2268.JPG'],
     },
     {
@@ -60,7 +60,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '文件夹',
-        chararter: ['乌萨奇', '小八', '吉伊'],
+        character: ['乌萨奇', '小八', '吉伊'],
         img: ['_DSF2269.JPG'],
     },
     {
@@ -68,7 +68,7 @@ export default [
         ip: '龙珠',
         brand: '',
         type: '徽章',
-        chararter: ['布尔玛'],
+        character: ['布尔玛'],
         img: ['_DSF2270.JPG'],
     },
     {
@@ -76,7 +76,7 @@ export default [
         ip: '数码宝贝',
         brand: '',
         type: '徽章',
-        chararter: ['哥玛兽'],
+        character: ['哥玛兽'],
         img: ['_DSF2271.png'],
     },
     {
@@ -84,7 +84,7 @@ export default [
         ip: '原神',
         brand: '',
         type: '塑料卡片',
-        chararter: ['温迪', '雷电影', '空', '荧', '钟离', '派蒙'],
+        character: ['温迪', '雷电影', '空', '荧', '钟离', '派蒙'],
         img: ['_DSF2272.JPG'],
     },
     {
@@ -92,7 +92,7 @@ export default [
         ip: '超级马里奥',
         brand: '',
         type: '一番赏',
-        chararter: ['马里奥'],
+        character: ['马里奥'],
         img: ['_DSF2273.JPG'],
     },
     {
@@ -100,7 +100,7 @@ export default [
         ip: '原神',
         brand: '',
         type: '色纸',
-        chararter: ['达达利亚'],
+        character: ['达达利亚'],
         img: ['_DSF2274.JPG'],
     },
     {
@@ -108,7 +108,7 @@ export default [
         ip: '数码宝贝',
         brand: '',
         type: '钥匙扣',
-        chararter: ['武之内 空'],
+        character: ['武之内 空'],
         img: ['_DSF2275.JPG'],
     },
     {
@@ -116,7 +116,7 @@ export default [
         ip: '七宝奇谋',
         brand: '',
         type: '徽章',
-        chararter: [],
+        character: [],
         img: ['_DSF2276.JPG'],
     },
     {
@@ -124,7 +124,7 @@ export default [
         ip: '龙珠',
         brand: '',
         type: '亚克力挂件',
-        chararter: ['孙悟饭', '布尔玛', '库林'],
+        character: ['孙悟饭', '布尔玛', '库林'],
         img: ['_DSF2277.JPG'],
     },
     {
@@ -132,7 +132,7 @@ export default [
         ip: '干物妹！小埋',
         brand: '',
         type: '徽章',
-        chararter: ['海老名 菜菜'],
+        character: ['海老名 菜菜'],
         img: ['_DSF2278.JPG'],
     },
     {
@@ -140,7 +140,7 @@ export default [
         ip: '干物妹！小埋',
         brand: '',
         type: '徽章',
-        chararter: ['土间 埋'],
+        character: ['土间 埋'],
         img: ['_DSF2280.JPG'],
     },
     {
@@ -148,7 +148,7 @@ export default [
         ip: '干物妹！小埋',
         brand: '',
         type: '徽章',
-        chararter: ['土间 埋'],
+        character: ['土间 埋'],
         img: ['_DSF2281.JPG'],
     },
     {
@@ -156,7 +156,7 @@ export default [
         ip: '干物妹！小埋',
         brand: '',
         type: '徽章',
-        chararter: ['土间 埋'],
+        character: ['土间 埋'],
         img: ['_DSF2282.JPG'],
     },
     {
@@ -164,7 +164,7 @@ export default [
         ip: '干物妹！小埋',
         brand: '',
         type: '徽章',
-        chararter: ['土间 埋'],
+        character: ['土间 埋'],
         img: ['_DSF2283.JPG'],
     },
     {
@@ -172,7 +172,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '徽章',
-        chararter: ['摩尔加纳'],
+        character: ['摩尔加纳'],
         img: ['_DSF2284.JPG'],
     },
     {
@@ -180,7 +180,7 @@ export default [
         ip: '原神',
         brand: '',
         type: '徽章',
-        chararter: ['神里 绫华'],
+        character: ['神里 绫华'],
         img: ['_DSF2285.JPG'],
     },
     {
@@ -188,7 +188,7 @@ export default [
         ip: 'JOJO 的奇妙冒险',
         brand: '',
         type: '徽章',
-        chararter: ['空条 承太郎'],
+        character: ['空条 承太郎'],
         img: ['_DSF2286.JPG'],
     },
     {
@@ -196,7 +196,7 @@ export default [
         ip: '绝区零',
         brand: '麦当劳',
         type: '徽章',
-        chararter: ['猫宫又奈'],
+        character: ['猫宫又奈'],
         img: ['_DSF2287.JPG'],
     },
     {
@@ -204,7 +204,7 @@ export default [
         ip: '绝区零',
         brand: '麦当劳',
         type: '徽章',
-        chararter: ['妮可·德玛拉'],
+        character: ['妮可·德玛拉'],
         img: ['_DSF2288.JPG'],
     },
     {
@@ -212,7 +212,7 @@ export default [
         ip: '绝区零',
         brand: '麦当劳',
         type: '徽章',
-        chararter: ['安比·德玛拉'],
+        character: ['安比·德玛拉'],
         img: ['_DSF2290.JPG'],
     },
     {
@@ -220,7 +220,7 @@ export default [
         ip: '绝区零',
         brand: '麦当劳',
         type: '徽章',
-        chararter: ['比利·奇德'],
+        character: ['比利·奇德'],
         img: ['_DSF2292.JPG'],
     },
     {
@@ -228,7 +228,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '徽章',
-        chararter: ['摩尔加纳'],
+        character: ['摩尔加纳'],
         img: ['_DSF2289.JPG'],
     },
     {
@@ -236,7 +236,7 @@ export default [
         ip: '龙珠',
         brand: '',
         type: '徽章',
-        chararter: ['悟天克斯'],
+        character: ['悟天克斯'],
         img: ['_DSF2291.JPG'],
     },
     {
@@ -244,7 +244,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '对战卡',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2293.JPG'],
     },
     {
@@ -252,7 +252,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '明信片',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2294.JPG', '_DSF2295.JPG'],
     },
     {
@@ -260,7 +260,7 @@ export default [
         ip: '火影忍者',
         brand: '',
         type: '杯垫',
-        chararter: ['宇智波 佐助', '宇智波 鼬'],
+        character: ['宇智波 佐助', '宇智波 鼬'],
         img: ['_DSF2296.JPG'],
     },
     {
@@ -268,7 +268,7 @@ export default [
         ip: '火影忍者',
         brand: '',
         type: '杯垫',
-        chararter: ['日向 雏田'],
+        character: ['日向 雏田'],
         img: ['_DSF2297.JPG'],
     },
     {
@@ -276,7 +276,7 @@ export default [
         ip: '火影忍者',
         brand: '',
         type: '杯垫',
-        chararter: ['犬冢 牙', '油女 志乃', '赤丸', '日向 雏田'],
+        character: ['犬冢 牙', '油女 志乃', '赤丸', '日向 雏田'],
         img: ['_DSF2298.JPG'],
     },
     {
@@ -284,7 +284,7 @@ export default [
         ip: '火影忍者',
         brand: '',
         type: '杯垫',
-        chararter: ['漩涡 鸣人', '漩涡 玖辛奈'],
+        character: ['漩涡 鸣人', '漩涡 玖辛奈'],
         img: ['_DSF2299.JPG'],
     },
     {
@@ -292,7 +292,7 @@ export default [
         ip: '火影忍者',
         brand: '',
         type: '杯垫',
-        chararter: ['一尾 守鹤', '二尾 又旅', '三尾 矶抚', '四尾 孙悟空', '五尾 穆王', '六尾 犀犬', '七尾 重明', '八尾 牛鬼', '九尾 九喇嘛'],
+        character: ['一尾 守鹤', '二尾 又旅', '三尾 矶抚', '四尾 孙悟空', '五尾 穆王', '六尾 犀犬', '七尾 重明', '八尾 牛鬼', '九尾 九喇嘛'],
         img: ['_DSF2300.JPG'],
     },
     {
@@ -300,7 +300,7 @@ export default [
         ip: '火影忍者',
         brand: '',
         type: '杯垫',
-        chararter: ['弥彦', '漩涡 长门', '小南'],
+        character: ['弥彦', '漩涡 长门', '小南'],
         img: ['_DSF2301.JPG'],
     },
     {
@@ -308,7 +308,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['小八', '吉伊', '乌萨奇'],
+        character: ['小八', '吉伊', '乌萨奇'],
         img: ['_DSF2302.JPG', '_DSF2303.JPG'],
     },
     {
@@ -316,7 +316,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['小八'],
+        character: ['小八'],
         img: ['_DSF2304.JPG', '_DSF2305.JPG'],
     },
     {
@@ -324,7 +324,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['吉伊'],
+        character: ['吉伊'],
         img: ['_DSF2308.JPG', '_DSF2309.JPG'],
     },
     {
@@ -332,7 +332,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2311.JPG', '_DSF2312.JPG'],
     },
     {
@@ -340,7 +340,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2313.JPG', '_DSF2314.JPG'],
     },
     {
@@ -348,7 +348,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['獭狮'],
+        character: ['獭狮'],
         img: ['_DSF2317.JPG', '_DSF2318.JPG'],
     },
     {
@@ -356,7 +356,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['小八', '吉伊'],
+        character: ['小八', '吉伊'],
         img: ['_DSF2319.JPG'],
     },
     {
@@ -364,7 +364,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['吉伊'],
+        character: ['吉伊'],
         img: ['_DSF2321.JPG', '_DSF2322.JPG'],
     },
     {
@@ -372,7 +372,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['獭狮'],
+        character: ['獭狮'],
         img: ['_DSF2323.JPG', '_DSF2324.JPG'],
     },
     {
@@ -380,7 +380,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '贴纸',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2325.JPG'],
     },
     {
@@ -388,7 +388,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '书签',
-        chararter: ['乌萨奇', '吉伊', '小八'],
+        character: ['乌萨奇', '吉伊', '小八'],
         img: ['_DSF2327.JPG'],
     },
     {
@@ -396,7 +396,7 @@ export default [
         ip: 'Chiikawa',
         brand: '唯品会',
         type: '化妆包',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2328.JPG'],
     },
     {
@@ -404,7 +404,7 @@ export default [
         ip: '原神',
         brand: '',
         type: '手办',
-        chararter: ['刻晴'],
+        character: ['刻晴'],
         img: ['_DSF2329.JPG'],
     },
     {
@@ -412,7 +412,7 @@ export default [
         ip: '茶杯头',
         brand: '',
         type: '盲盒',
-        chararter: ['蔬菜三人组'],
+        character: ['蔬菜三人组'],
         img: ['_DSF2330.JPG'],
     },
     {
@@ -420,7 +420,7 @@ export default [
         ip: '女神异闻录 5',
         brand: '',
         type: '景品',
-        chararter: ['佐仓 双叶', '摩尔加纳'],
+        character: ['佐仓 双叶', '摩尔加纳'],
         img: ['_DSF2331.JPG'],
     },
     {
@@ -428,7 +428,7 @@ export default [
         ip: '数码宝贝',
         brand: '',
         type: '盲盒',
-        chararter: ['加布兽'],
+        character: ['加布兽'],
         img: ['_DSF2332.JPG'],
     },
     {
@@ -436,7 +436,7 @@ export default [
         ip: '干物妹！小埋',
         brand: '',
         type: '盲盒',
-        chararter: ['土间 埋'],
+        character: ['土间 埋'],
         img: ['_DSF2333.JPG'],
     },
     {
@@ -444,7 +444,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '摆件',
-        chararter: ['乌萨奇', '小八', '吉伊'],
+        character: ['乌萨奇', '小八', '吉伊'],
         img: ['_DSF2334.JPG'],
     },
     {
@@ -452,7 +452,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '公仔',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2335.JPG'],
     },
     {
@@ -460,7 +460,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '小夜灯',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2336.JPG', '_DSF2337.JPG'],
     },
     {
@@ -468,7 +468,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '摆件',
-        chararter: ['乌萨奇', '小八', '吉伊'],
+        character: ['乌萨奇', '小八', '吉伊'],
         img: ['_DSF2338.JPG'],
     },
     {
@@ -476,7 +476,7 @@ export default [
         ip: 'Chiikawa',
         brand: '名创优品',
         type: '盲盒',
-        chararter: ['小八'],
+        character: ['小八'],
         img: ['_DSF2339.JPG'],
     },
     {
@@ -484,7 +484,7 @@ export default [
         ip: '龙珠',
         brand: '',
         type: '亚克力立牌',
-        chararter: ['界王神', '孙悟饭', '孙悟天', '撒旦先生', '魔人布欧', '悟天克斯', '比克', '孙悟空', '特兰克斯'],
+        character: ['界王神', '孙悟饭', '孙悟天', '撒旦先生', '魔人布欧', '悟天克斯', '比克', '孙悟空', '特兰克斯'],
         img: ['_DSF2340.JPG'],
     },
     {
@@ -492,7 +492,7 @@ export default [
         ip: '龙珠',
         brand: '',
         type: '亚克力立牌',
-        chararter: ['孙悟空（基纽队长）', '孙悟饭'],
+        character: ['孙悟空（基纽队长）', '孙悟饭'],
         img: ['_DSF2340.JPG'],
     },
     {
@@ -500,7 +500,7 @@ export default [
         ip: 'Chip\'n Dale',
         brand: '',
         type: '公仔',
-        chararter: ['Chip', 'Dale'],
+        character: ['Chip', 'Dale'],
         img: ['DSCF1985.png'],
     },
     {
@@ -508,7 +508,7 @@ export default [
         ip: '三丽鸥',
         brand: '',
         type: '公仔',
-        chararter: ['布丁狗'],
+        character: ['布丁狗'],
         img: ['DSCF1987.png'],
     },
     {
@@ -516,7 +516,7 @@ export default [
         ip: 'Chiikawa',
         brand: '名创优品',
         type: '冰箱贴',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2342.JPG'],
     },
     {
@@ -524,7 +524,7 @@ export default [
         ip: '原神',
         brand: '',
         type: '挂件',
-        chararter: ['刻晴'],
+        character: ['刻晴'],
         img: ['_DSF2343.JPG'],
     },
     {
@@ -532,7 +532,7 @@ export default [
         ip: '原神',
         brand: '瑞幸',
         type: '亚克力挂件',
-        chararter: ['克洛琳德'],
+        character: ['克洛琳德'],
         img: ['_DSF2344.JPG', '_DSF2345.JPG'],
     },
     {
@@ -540,7 +540,7 @@ export default [
         ip: '原神',
         brand: '瑞幸',
         type: '亚克力挂件',
-        chararter: ['希格雯'],
+        character: ['希格雯'],
         img: ['_DSF2346.JPG', '_DSF2347.JPG'],
     },
     {
@@ -548,7 +548,7 @@ export default [
         ip: 'Chiikawa',
         brand: '',
         type: '对战卡',
-        chararter: ['乌萨奇'],
+        character: ['乌萨奇'],
         img: ['_DSF2348.JPG']
     }
 ]
