@@ -53,8 +53,6 @@ const handleMode3ItemClick = v => {
 }
 
 const processImageUrl = url => {
-    console.log('props.category', props.category)
-    
     switch (props.category) {
         case 'namebook': 
             return `${wukongDataUrlPrefix.value}/namebook_${mode2Model.value}/${url}`

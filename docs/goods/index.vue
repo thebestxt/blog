@@ -1,19 +1,11 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { ElForm, ElFormItem, ElButton, ElCard, ElTag, ElAffix, ElDialog } from 'element-plus';
 import my_data from './data.js'
 import ergou_data from '../ergou_goods/ergou_data.js'
 
-const url = location.href
 let data = []
 let imageDomainTemplate = ''
-if (url.indexOf('ergou_goods')) {
-    data = ergou_data
-    imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods_ergou/compress-{url}'
-} else {
-    data = my_data
-    imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods/compress-{url}'
-}
 
 const showSearch = ref(false)
 const search = ref({
@@ -55,6 +47,16 @@ const handleReset = () => {
     search.value.type = []
     search.value.character = []
 }
+onMounted(() => {
+    const url = location.href
+    if (url.indexOf('ergou_goods')) {
+        data = ergou_data
+        imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods_ergou/compress-{url}'
+    } else {
+        data = my_data
+        imageDomainTemplate = 'https://image-space.thebestxt.cc/website/goods/compress-{url}'
+    }
+})
 </script>
 
 <template>
