@@ -83,7 +83,7 @@ onMounted(() => {
         </ElDialog>
         <div class="goods-list">
             <ElCard class="goods-card" v-for="(v, k) in list" :key="k">
-                <template #header>{{ v.ip }} {{ v.brand }} {{ v.type }} {{ v.character.join(' ') }}</template>
+                <template #header>{{ v.ip }} {{ v.brand }} {{ v.type }} {{ v.character.join(' ') }} {{ v.title }}</template>
                 <img
                     v-for="(vv, kk) in v.img"
                     :key="kk"
