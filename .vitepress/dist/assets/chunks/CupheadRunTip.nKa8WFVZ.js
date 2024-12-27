@@ -1,1 +1,0 @@
-import{am as s,j as t,k as c,l as e}from"./framework.B_bwvurm.js";const o={},n={class:"cuphead-run-tip"},_=e("div",null,"这关是「跑图关」，过关过程中不攻击任何敌人，跑到终点后可以获得 P 评分。",-1),a=e("div",null,"全部 6 个跑图关都获得 P 评分可以获得成就 【和平主义者】。",-1),r=[_,a];function d(i,l){return t(),c("div",n,r)}const u=s(o,[["render",d]]);export{u as C};

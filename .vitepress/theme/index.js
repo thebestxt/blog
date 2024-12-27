@@ -6,7 +6,7 @@ import Me from '../../docs/me/index.vue'
 import CupheadBiliVideoIframe from '../../docs/game/cuphead/BiliVideoIframe.vue'
 import CupheadAwardBrand from '../../docs/game/cuphead/awards/AwardBrand.vue'
 import LongPicCapture from '../../components/LongPicCapture.vue'
-import Goods from '../../docs/goods/index.vue'
+// import Goods from '../../docs/sssssgoods/index.vue'
 
 import MyLayout from './MyLayout.vue'
 
@@ -17,7 +17,7 @@ export default {
     app.component('DateFromFormatter', DateFromFormatter)
     app.component('LongPicCapture', LongPicCapture)
     app.component('Me', Me)
-    app.component('Goods', Goods)
+    // app.component('Goods', Goods)
     
     app.component('CupheadBiliVideoIframe', CupheadBiliVideoIframe)
     app.component('CupheadAwardBrand', CupheadAwardBrand)
