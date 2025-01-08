@@ -89,6 +89,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '基于 Tarui 的 JsBridge', link: 'rust/tauri-jsbridge' }
         ]
     },
+    {
+        text: 'WebAssembly',
+        collapsed: false,
+        items: [
+            { text: 'Vite + Vue + Web Assembly', link: 'wasm-vite/' }
+        ]
+    },
     // {
     //     text: 'Webpack & Vite',
     //     collapsed: false,

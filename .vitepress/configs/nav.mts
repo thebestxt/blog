@@ -24,7 +24,7 @@ let nav: DefaultTheme.NavItem[] = [
       { text: '玩机', link: '/pages/devices/', activeMatch: '/pages/devices/' },
       { text: '游戏房', link: '/game/', activeMatch: '/game/' },
       { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
-      { text: '吃谷', link: '/goods/index', activeMatch: '/goods/index' },
+      // { text: '吃谷', link: '/goods/index', activeMatch: '/goods/index' },
   // { text: '生活博客', link: '/z/', activeMatch: '/z/' },
     ])
   },
