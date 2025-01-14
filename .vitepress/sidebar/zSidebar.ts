@@ -7,6 +7,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         rel: 'divide_bottom'
     },
     {
+        text: '总是要被生活操一次',
+        link: 'lifefuck/'
+    },
+    {
         text: '大连十年记',
         link: 'byedl/'
     },
@@ -30,14 +34,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '睡了又醒',
         link: 'a_sleep/'
     },
-    // {
-    //     text: '终于',
-    //     link: 'finally2/'
-    // },
-    // {
-    //     text: '终于',
-    //     link: 'finally/'
-    // },
     {
         text: '两年',
         link: '2years_with_2gou/'
