@@ -10,18 +10,18 @@ main:
       # 导入环境变量，https://docs.cnb.cool/zh/env.html
       imports: https://cnb.cool/thebestxt/secret/-/blob/main/ALIYUN_DB_ENV.yml
       stages:
-        - name: install pnpm
-          script:
-            - npm install pnpm -g
-        - name: install project
-          script:
-            - pnpm install
-        - name: build dist
-          script:
-            - pnpm run build
-        - name: zip file
-          script:
-            - tar -czvf dist.tar.gz ./.vitepress/dist
+        # - name: install pnpm
+        #   script:
+        #     - npm install pnpm -g
+        # - name: install project
+        #   script:
+        #     - pnpm install
+        # - name: build dist
+        #   script:
+        #     - pnpm run build
+        # - name: zip file
+        #   script:
+        #     - tar -czvf dist.tar.gz ./.vitepress/dist
         - name: check file
           script:
             - ls -la
@@ -36,9 +36,8 @@ main:
               - ${SERVER_HOST}
             username: ${SERVER_USER}
             password: ${SERVER_PASS}
-            port: 22
-            target: /test
-            source: ./dist.tar.gz
+            target: /data/www/xt_knowledge_library
+            source: ./.cnb.yml
 
         #   # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
         - name: run ssh command
