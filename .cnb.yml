@@ -31,9 +31,9 @@ main:
         - name: copy dist to production server
           settings:
             host:
-              - ${SERVER_HOST}
-            username: ${SERVER_USER}
-            key: ${SSH_KEY}
+              - $SERVER_HOST
+            username: $SERVER_USER
+            key: $SSH_KEY
             target: /test
             source: ./.cnb.yml
             rm: true
