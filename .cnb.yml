@@ -36,7 +36,7 @@ main:
             username: ${SERVER_USER}
             password: ${SERVER_PASS}
             port: 22
-            target: /data/www/hikari/xt_knowledge_library
+            target: /test
             source: ./dist.tar.gz
 
         #   # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
