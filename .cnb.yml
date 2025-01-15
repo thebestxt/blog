@@ -21,13 +21,12 @@ main:
             - pnpm run build
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
-        - name: 使用 scp 复制文件
-          image: tencentcom/scp
+        - name: copy dist to production server
           settings:
             host:
               - ${SERVER_HOST}
             username: ${SERVER_USER}
-            key: ${SERVER_PASS}
+            password: ${SERVER_PASS}
             port: 22
             target: /data/www/hikari/xt_knowledge_library/.vitepress
             source: ./vitepress/dist
