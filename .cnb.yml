@@ -6,7 +6,7 @@ main:
         - name: install pnpm
           script: npm install pnpm -g
         - name: install
-          script: pnpm run install
+          script: pnpm install
         - name: build
           script: pnpm run build
         - name: deploy
