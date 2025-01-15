@@ -24,6 +24,7 @@ main:
         #     - tar -czvf dist.tar.gz ./.vitepress/dist
         - name: check file
           script:
+            - echo "check file step"
             - ls -la
             - ls ./.vitepress -la
         
@@ -53,11 +54,19 @@ main:
             port: 22
             command_timeout: 2m
             script: |
+              echo "cd test"
               cd /test
+              pwd
               ls
+              echo "/data/www"
               cd /data/www
+              pwd
               ls
+              echo "hikari"
               cd hikari
+              pwd
               ls
+              echo "xt_knowledge_library"
               cd xt_knowledge_library
+              pwd
               ls
