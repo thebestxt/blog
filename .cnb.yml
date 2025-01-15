@@ -27,7 +27,7 @@ main:
             - ls -la
             - ls ./.vitepress -la
         
-          https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
+          # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
         - name: copy dist to production server
           settings:
             host:
