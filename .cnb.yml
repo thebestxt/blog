@@ -23,11 +23,11 @@ main:
           script:
             - cd ./.vitepress
             - tar -czvf dist.tar.gz ./dist
-        # - name: check file
-        #   script:
-        #     - echo "check file step"
-        #     - ls -la
-        #     - ls ./.vitepress -la
+        - name: check file
+          script:
+            - echo "check file step"
+            - ls -la
+            - ls ./.vitepress -la
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
         - name: copy dist to production server
