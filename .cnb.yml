@@ -22,6 +22,11 @@ main:
         - name: zip file
           script:
             - tar -czvf dist.tar.gz ./.vitepress/dist
+        - name: check file
+          script:
+            - ls -la
+            - ls ./.vitepress -la
+            - ls ./.vitepress/dist -la
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
         - name: copy dist to production server
