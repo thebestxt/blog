@@ -21,7 +21,7 @@ main:
             - pnpm run build
         - name: zip file
           script:
-            - cd ./vitepress
+            - cd ./.vitepress
             - tar -czvf dist.tar.gz ./dist
         # - name: check file
         #   script:
@@ -41,7 +41,7 @@ main:
             key: $SSH_KEY
             target: /data/www/hikari/xt_knowledge_library
             source:
-              - ./vitepress/dist.tar.gz
+              - ./.vitepress/dist.tar.gz
 
           # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
         - name: unzip dist
