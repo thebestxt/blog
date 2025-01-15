@@ -39,12 +39,14 @@ main:
             port: 22
             username: $SERVER_USER
             key: $SSH_KEY
+            rm: true
             target: /data/www/hikari/xt_knowledge_library
             source:
               - ./.vitepress/dist.tar.gz
 
           # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
         - name: unzip dist
+          imports: https://cnb.cool/thebestxt/secret/-/blob/main/ALIYUN_DB_ENV.yml
           image: tencentcom/ssh
           settings:
             host:
@@ -55,4 +57,5 @@ main:
             command_timeout: 2m
             script: |
               cd /data/www/hikari/xt_knowledge_library
+              tar -zxvf dist.tar.gz
               ls
