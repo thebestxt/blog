@@ -19,6 +19,9 @@ main:
         - name: build dist
           script:
             - pnpm run build
+        - name: check dist
+          script:
+            - ls -la
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
         - name: copy dist to production server
