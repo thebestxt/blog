@@ -28,15 +28,25 @@ main:
             - ls ./.vitepress -la
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
-        - name: copy dist to production server
+        # - name: copy dist to production server
+        #   settings:
+        #     host:
+        #       - ${SERVER_HOST}
+        #     username: ${SERVER_USER}
+        #     password: ${SERVER_PASS}
+        #     target: /test
+        #     source: ./.cnb.yml
+        #     rm: true
+        - name: echo file
+          image: tencentcom/scp
           settings:
-            host:
-              - ${SERVER_HOST}
-            username: ${SERVER_USER}
-            password: ${SERVER_PASS}
-            target: /test
-            source: ./.cnb.yml
-            rm: true
+            host: 39.101.77.158
+            username: root
+            password: k9v&cpFrW6#S&jYaR$xM=NDv
+            port: 22
+            target: /test/release
+            source:
+              - ./.cnb.yml
 
         #   # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
         - name: run ssh command
@@ -49,7 +59,6 @@ main:
             port: 22
             command_timeout: 2m
             script: |
-              echo ${SERVER_PASS} ${SERVER_USER} ${SERVER_HOST}
               cd /test
               ls
               cd /data/www
