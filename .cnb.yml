@@ -1,8 +1,13 @@
-# 分支名
 main:
-  # 事件名
   push:
-    # 要执行的任务
-    - stages:
-        - name: echo
-          script: echo "hello world"
+    - docker:
+        image: node:20
+      stages:
+        - name: install pnpm
+          script: npm install pnpm -g
+        - name: install
+          script: pnpm run install
+        - name: build
+          script: pnpm run build
+        - name: deploy
+          script: ls && ls ~/.ssh
