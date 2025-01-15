@@ -40,16 +40,21 @@ main:
             source: ./dist.tar.gz
 
         #   # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
-        # - name: 通过 ssh 执行命令
-        #   image: tencentcom/ssh
-        #   settings:
-        #     host:
-        #       - ${REMOTE_HOST}
-        #     username: ${REMOTE_USERNAME}
-        #     key: ${PRIVATE_KEY}
-        #     port: ${REMOTE_PORT}
-        #     command_timeout: 2m
-        #     script: |
-        #       cd /test/target
-        #       nohup java -jar ./maven-deploy-0.1-SNAPSHOT.jar > output.log 2>&1 &
-        #       echo done
+        - name: run ssh command
+          image: tencentcom/ssh
+          settings:
+            host:
+              - ${SERVER_HOST}
+            username: ${SERVER_USER}
+            password: ${SERVER_PASS}
+            port: 22
+            command_timeout: 2m
+            script: |
+              cd /test
+              ls
+              cd /data/www
+              ls
+              cd hikari
+              ls
+              cd xt_knowledge_library
+              ls
