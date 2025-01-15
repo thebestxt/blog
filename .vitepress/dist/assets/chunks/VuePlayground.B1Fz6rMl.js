@@ -1,1 +1,0 @@
-import{j as t,k as a,l as r,O as c}from"./framework.1EeXcJXo.js";const n=["href"],o=["src"],i={__name:"VuePlayground",props:["src"],setup(s){const e=s;return(_,l)=>(t(),a(c,null,[r("a",{target:"_blank",href:e.src},"在演练场中查看代码",8,n),r("iframe",{src:e.src,style:{width:"100%","min-height":"400px","margin-top":"10px"}},null,8,o)],64))}};export{i as _};
