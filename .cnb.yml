@@ -8,7 +8,7 @@ main:
         #   - /root/.m2:copy-on-write
       
       # 导入环境变量，https://docs.cnb.cool/zh/env.html
-      imports: https://cnb.cool/thebestxt/secret/-/blob/main/ALIYUN_DB_ENV.yml
+      # imports: https://cnb.cool/thebestxt/secret/-/blob/main/ALIYUN_DB_ENV.yml
       stages:
         # - name: install pnpm
         #   script:
@@ -30,43 +30,50 @@ main:
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
         - name: copy dist to production server
+        #   settings:
+        #     host:
+        #       - $SERVER_HOST
+        #     username: $SERVER_USER
+        #     key: $SSH_KEY
+        #     target: /test
+        #     source: ./.cnb.yml
+        #     rm: true
+          imports: https://cnb.cool/thebestxt/secret/-/blob/main/ALIYUN_DB_ENV.yml
+          image: tencentcom/scp
           settings:
-            host:
+            host: 
               - $SERVER_HOST
+            port: 22
             username: $SERVER_USER
             key: $SSH_KEY
             target: /test
-            source: ./.cnb.yml
-            rm: true
-        # - name: upload dist
-        #   script:
-        #     - ls -la
-        #     - ls ./.vitepress -la
+            source:
+              - ./.cnb.yml
 
         #   # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
-        - name: run ssh command
-          image: tencentcom/ssh
-          settings:
-            host:
-              - $SERVER_HOST
-            username: $SERVER_USER
-            key: $SSH_KEY
-            port: 22
-            command_timeout: 2m
-            script: |
-              echo "cd test"
-              cd /test
-              pwd
-              ls
-              echo "/data/www"
-              cd /data/www
-              pwd
-              ls
-              echo "hikari"
-              cd hikari
-              pwd
-              ls
-              echo "xt_knowledge_library"
-              cd xt_knowledge_library
-              pwd
-              ls
+        # - name: run ssh command
+        #   image: tencentcom/ssh
+        #   settings:
+        #     host:
+        #       - $SERVER_HOST
+        #     username: $SERVER_USER
+        #     key: $SSH_KEY
+        #     port: 22
+        #     command_timeout: 2m
+        #     script: |
+        #       echo "cd test"
+        #       cd /test
+        #       pwd
+        #       ls
+        #       echo "/data/www"
+        #       cd /data/www
+        #       pwd
+        #       ls
+        #       echo "hikari"
+        #       cd hikari
+        #       pwd
+        #       ls
+        #       echo "xt_knowledge_library"
+        #       cd xt_knowledge_library
+        #       pwd
+        #       ls
