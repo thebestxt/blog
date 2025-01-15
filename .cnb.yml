@@ -28,7 +28,7 @@ main:
             username: ${SERVER_USER}
             password: ${SERVER_PASS}
             port: 22
-            target: /data/www/hikari/xt_knowledge_library
+            target: /data/www/hikari/xt_knowledge_library/
             source: ./vitepress/dist
 
         #   # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
