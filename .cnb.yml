@@ -16,9 +16,9 @@ main:
         - name: install project
           script:
             - pnpm install
-        # - name: build dist
-        #   script:
-        #     - pnpm run build
+        - name: build dist
+          script:
+            - pnpm run build
         - name: zip file
           script:
             - cd ./.vitepress
