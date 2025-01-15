@@ -8,7 +8,7 @@ main:
         #   - /root/.m2:copy-on-write
       
       # 导入环境变量，https://docs.cnb.cool/zh/env.html
-      imports: https://cnb.cool/thebestxt/secret/-/git/raw/main/ALIYUN_DB_ENV.yml
+      imports: https://cnb.cool/thebestxt/secret/-/blob/main/ALIYUN_DB_ENV.yml
       stages:
         - name: install pnpm
           script:
