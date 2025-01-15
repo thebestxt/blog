@@ -22,8 +22,8 @@ main:
         - name: zip file
           script:
             - cd ./.vitepress
-            # - tar -czvf dist.tar.gz ./dist
-            - tar -czvf dist.tar.gz ./configs
+            - tar -czvf dist.tar.gz ./dist
+            # - tar -czvf dist.tar.gz ./configs
         - name: check file
           script:
             - echo "check file step"
@@ -57,9 +57,7 @@ main:
             port: 22
             command_timeout: 2m
             script: |
-              cd /data/www/hikari/xt_knowledge_library
-              ls
               cd /data/www/hikari/xt_knowledge_library/.vitepress
               ls
               tar -zxvf dist.tar.gz
-              ls
+              mv dist/* ..
