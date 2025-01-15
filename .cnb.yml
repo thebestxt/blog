@@ -21,23 +21,16 @@ main:
             - pnpm run build
         - name: zip file
           script:
-            - tar -czvf dist.tar.gz ./.vitepress/dist
-        - name: check file
-          script:
-            - echo "check file step"
-            - ls -la
-            - ls ./.vitepress -la
+            - cd ./vitepress
+            - tar -czvf dist.tar.gz ./dist
+        # - name: check file
+        #   script:
+        #     - echo "check file step"
+        #     - ls -la
+        #     - ls ./.vitepress -la
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
         - name: copy dist to production server
-        #   settings:
-        #     host:
-        #       - $SERVER_HOST
-        #     username: $SERVER_USER
-        #     key: $SSH_KEY
-        #     target: /test
-        #     source: ./.cnb.yml
-        #     rm: true
           imports: https://cnb.cool/thebestxt/secret/-/blob/main/ALIYUN_DB_ENV.yml
           image: tencentcom/scp
           settings:
@@ -48,32 +41,18 @@ main:
             key: $SSH_KEY
             target: /data/www/hikari/xt_knowledge_library
             source:
-              - ./dist.tar.gz
+              - ./vitepress/dist.tar.gz
 
-        #   # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
-        # - name: run ssh command
-        #   image: tencentcom/ssh
-        #   settings:
-        #     host:
-        #       - $SERVER_HOST
-        #     username: $SERVER_USER
-        #     key: $SSH_KEY
-        #     port: 22
-        #     command_timeout: 2m
-        #     script: |
-        #       echo "cd test"
-        #       cd /test
-        #       pwd
-        #       ls
-        #       echo "/data/www"
-        #       cd /data/www
-        #       pwd
-        #       ls
-        #       echo "hikari"
-        #       cd hikari
-        #       pwd
-        #       ls
-        #       echo "xt_knowledge_library"
-        #       cd xt_knowledge_library
-        #       pwd
-        #       ls
+          # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
+        - name: unzip dist
+          image: tencentcom/ssh
+          settings:
+            host:
+              - $SERVER_HOST
+            username: $SERVER_USER
+            key: $SSH_KEY
+            port: 22
+            command_timeout: 2m
+            script: |
+              cd /data/www/hikari/xt_knowledge_library
+              ls
