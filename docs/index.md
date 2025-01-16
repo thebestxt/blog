@@ -28,7 +28,7 @@ features:
 ---
 
 <script setup>
-import RecentlyUpdateContent from './recentlyUpdateContent.vue'
+import RecentlyUpdateContent from '../components/recentlyUpdateContent.vue'
 </script>
 
 <RecentlyUpdateContent />
