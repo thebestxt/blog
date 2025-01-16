@@ -44,47 +44,12 @@ navbar: false
 
 图片是用 佳能 EOS R10 拍摄，光圈统一使用 5.6。因为前面要拍视频后面要拍提词板，实在忙不过来了。
 
-点击下面的按钮查看列表。由于文件特别大，将要可能因为加载视频花费流量之前我会给出提醒。
-
 视频最好是直接下载，因为预览很卡，因为文件太大了 👉👈。
+
+::: info
+即日起不提供 cdn 下载，请使用下面的百度网盘链接。
+:::
 
 ## 开始
 
-<ElButton type="primary" @click="handleJump('/pages/vae20240803/videos')">视频列表</ElButton>
-<ElButton type="primary" @click="handleJumpWithMessage('/pages/vae20240803/images')">图片列表</ElButton>
-
-如果你正在用电脑，或者你会使用手机下载文件，我更推荐你
-
-<ElButton type="primary" @click="handleJump('/pages/vae20240803/urls')">查看全部下载链接</ElButton>
-
-## 下载方法
-
-### 电脑用户
-
-直接点下载按钮就行了。
-
-### 苹果用户
-
-使用 safari 浏览器打开这个网站，在「预览和下载」页面中点击下载，此时视频会自己在全屏播放。
-
-![alt text](image.png)
-
-点击这个按钮使用画中画播放。
-
-![alt text](image-1.png)
-
-然后下面的菜单会弹出来，往下滑选择「储存到文件」。
-
-![alt text](image-2.png)
-
-找到合适的位置，点右上角「存储」。
-
-![alt text](image-3.png)
-
-然后到手机自带的「文件」app 中查看，视频文件应该已经在下载了。
-
-下载完成后在「文件」app 中可以把视频存储到相册。
-
-### 安卓用户
-
-应该打开视频长按就能保存吧。。
+> 链接: https://pan.baidu.com/s/16sHLLZDj1Bng_X1s-UY72Q?pwd=75nf 提取码: 75nf 复制这段内容后打开百度网盘手机App，操作更方便哦
