@@ -5,7 +5,7 @@ import { useRouter } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 
 import MusicPlayer from '../../components/MusicPlayer.vue'
-import CommentArea from '../../components/CommentArea.vue'
+// import CommentArea from '../../components/CommentArea.vue'
 
 const { Layout } = DefaultTheme
 const router = useRouter()
@@ -50,7 +50,7 @@ provide('onAfterRouteChange', onAfterRouteChange)
         <MusicPlayer></MusicPlayer>
     </template>
     <template #doc-after>
-      <CommentArea></CommentArea>
+      <!-- <CommentArea></CommentArea> -->
     </template>
   </Layout>
 </template>
