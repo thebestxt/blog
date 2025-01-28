@@ -23,7 +23,7 @@ let nav: DefaultTheme.NavItem[] = [
       // { text: '记录', link: '/acg_log/', activeMatch: '/acg_log/' },
       { text: '游戏房', link: '/game/', activeMatch: '/game/' },
       { text: '用过的设备', link: '/pages/devices/', activeMatch: '/pages/devices/' },
-      // { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
+      { text: '摄影站', link: '/photo/photo/', activeMatch: '/photo/photo/' },
       // { text: '吃谷', link: '/goods/index', activeMatch: '/goods/index' },
   // { text: '生活博客', link: '/z/', activeMatch: '/z/' },
     ])

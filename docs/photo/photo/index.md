@@ -1,7 +1,9 @@
-# 摄影学习笔记
+---
+PhotoLayout: true
+---
 
-24年初买富士 XT30ii 未果，扭头购入 EOS R10。
+<script setup>
+    import Index from './index.vue'
+</script>
 
-于是开此分区，记录摄影学习历程。
-
-后期不知道会不会放摄影集。
+<Index/>

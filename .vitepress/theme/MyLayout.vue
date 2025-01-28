@@ -1,7 +1,7 @@
 <script setup>
 import SparkMD5 from "spark-md5"
 import { provide, ref } from 'vue'
-import { useRouter } from 'vitepress'
+import { useRouter, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 
 import MusicPlayer from '../../components/MusicPlayer.vue'
@@ -9,7 +9,6 @@ import MusicPlayer from '../../components/MusicPlayer.vue'
 
 const { Layout } = DefaultTheme
 const router = useRouter()
-
 const xtVpRouterBeforeChangeStack = ref({})
 router.onBeforeRouteChange = to => {
     Object.values(xtVpRouterBeforeChangeStack.value).forEach(v => {
@@ -42,7 +41,10 @@ provide('onAfterRouteChange', onAfterRouteChange)
 </script>
 
 <template>
-  <Layout>
+  <template v-if="$frontmatter.PhotoLayout === true">
+    <Content></Content>
+  </template>
+  <Layout v-else>
     <!-- <template #nav-bar-content-after>
       <ElButton type="primary" size="small">登录 thebestxt.cc</ElButton>
     </template> -->
