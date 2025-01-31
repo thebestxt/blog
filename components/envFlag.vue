@@ -1,6 +1,6 @@
 <script setup>
     import { ref, computed, onMounted } from 'vue'
-    const env = ref('dev')
+    const env = ref('')
     const envMap = {
         dev: {
             text: '开发环境',
