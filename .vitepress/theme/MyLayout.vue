@@ -5,6 +5,7 @@ import { useRouter, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 
 import MusicPlayer from '../../components/MusicPlayer.vue'
+import envFlag from '../../components/envFlag.vue'
 // import CommentArea from '../../components/CommentArea.vue'
 
 const { Layout } = DefaultTheme
@@ -41,6 +42,8 @@ provide('onAfterRouteChange', onAfterRouteChange)
 </script>
 
 <template>
+    <envFlag />
+    <!-- 相册页面单独处理 -->
   <template v-if="$frontmatter.PhotoLayout === true">
     <Content></Content>
   </template>
@@ -49,7 +52,7 @@ provide('onAfterRouteChange', onAfterRouteChange)
       <ElButton type="primary" size="small">登录 thebestxt.cc</ElButton>
     </template> -->
     <template #nav-bar-content-after>
-        <MusicPlayer></MusicPlayer>
+        <!-- <MusicPlayer></MusicPlayer> -->
     </template>
     <template #doc-after>
       <!-- <CommentArea></CommentArea> -->

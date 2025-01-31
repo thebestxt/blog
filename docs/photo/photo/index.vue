@@ -55,6 +55,9 @@ const handleAlbumClick = (album) => {
 
 const theme = ref('dark')
 const toggleTheme = () => theme.value = theme.value === 'light' ? 'dark' : 'light'
+const handleBack = () => {
+    history.back()
+}
 onMounted(() => {
     console.log('data', data)
     
@@ -72,7 +75,7 @@ onMounted(() => {
             <div class="left-draw-handle" @click="toggleLeftFraw">
                 <el-icon class="left-draw-handle-arrow" size="20px" color="white"><ArrowRight /></el-icon>
             </div>
-
+            <div class="back" @click="handleBack">返回</div>
             <div class="albums-title">相册列表</div>
             <div class="albums">
                 <div
@@ -208,11 +211,20 @@ onMounted(() => {
             transition: all ease-in-out 0.3s;
         }
 
+        .back {
+            font-size: small;
+            color: white;
+            font-weight: 600;
+            margin: 50px 20px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
         .albums-title {
             font-size: x-large;
             color: white;
             font-weight: 600;
             margin: 50px 20px;
+            margin-top: 10px;
         }
         .albums {
             display: flex;
