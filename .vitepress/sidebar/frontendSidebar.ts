@@ -67,14 +67,19 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: 'console', link: 'js_console.md' },
             { text: '判断函数是否标记了 async', link: 'async_await/' },            
             { text: 'call、apply、bind', link: 'call_apply_bind/' },            
+            { text: '跨域方式', link: 'basejs/cors' },            
 
         ]
     },
     {
-        text: 'Vue',
+        text: 'Vue 与项目工程化',
         collapsed: false,
         items: [
             { text: 'Vue 基础', link: 'basevue/' },
+            { text: '响应式', link: 'basevue/reactive' },
+            { text: 'Vue v2/v3 差异', link: 'basevue/vue2diff' },
+            { text: '权限控制设计', link: 'basevue/permission' },
+            { text: 'webpack 优化项', link: 'basevue/webpack_optimization' },
             // { text: 'Vue 组件间传值', link: 'components_params/' },
             { text: '以窗口为单位的后台管理系统', link: 'backend_like_window.md' },
 

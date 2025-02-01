@@ -404,6 +404,19 @@ const tableRef = ref(null)
 ```
 :::
 
+### 组件间通信方式 {#components-attr-methods}
+
++ 本质：单项数据流
+
++ 父向子使用 props 传数据，子向父使用 emit 调用方法。
+
++ 子孙祖先间传值：
+    + 使用 props 和 emit 逐层透传，效率低，维护成本高。
+    + 使用状态库：Vuex 或 Pinia。
+    + 使用 event bus，适合简单场景。项目复杂了难以溯源，不易维护。
+    + Vue 3 中使用 provide 和 inject。
+    + 使用 Teleport：不易维护。
+
 ## 事件
 
 
