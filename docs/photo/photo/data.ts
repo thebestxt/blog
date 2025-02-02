@@ -621,6 +621,93 @@ const res: AlbumItem[] = [
                 url: 'IMG_3201.JPG'
             }
         ]
+    },
+    {
+        title: '原料库演出夜',
+        createTime: '2024年11月',
+        position: '沈阳 原料库',
+        items: JSON.parse(`[
+            {
+                "title": "月升",
+                "describe": "",
+                "url": "97f44490f555096b97e24aa07eb12224.JPG"
+            },
+            {
+                "title": "月升 2",
+                "describe": "",
+                "url": "7257f0975efc82fafdfd1f943ee0bf7d.JPG"
+            },
+            {
+                "title": "月升 3",
+                "describe": "",
+                "url": "205e5e44be6d6eec27671e06add5dfbc.JPG"
+            },
+            {
+                "title": "烟囱",
+                "describe": "",
+                "url": "4b7a91e6ada3fec54d30e78b26bfa5fc.JPG"
+            },
+            {
+                "title": "国旗",
+                "describe": "",
+                "url": "e8eaeda753a1c01782f2fcbc03675e70.JPG"
+            },
+            {
+                "title": "聚餐",
+                "describe": "",
+                "url": "bb37d2f47949cb46604e0d8c7d9394df.JPG"
+            },
+            {
+                "title": "夜晚的街",
+                "describe": "",
+                "url": "b473af90437d18b40c2f929d75da8bd4.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "a421fef7bfd3477dd5ad861983b51579.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "d274fa5364faef9eed4dda5afce04861.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "8105b72de24a29a00c4dcc8821442585.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "5fb4a5c52ad0d07675a1fc9be6ee3225.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "52ad3bf3f23e3eab720ab0ce3f9c513c.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "919b36fcb9f4d2f5f18942e5af3bf59b.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "c637ca66838164515554177c79cfa7f8.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "8a515a301a644cd0ef10bd62cadb9823.JPG"
+            },
+            {
+                "title": "",
+                "describe": "",
+                "url": "002b17ca0440621a80cbd9d5bf0e5a06.JPG"
+            }
+        ]`)
     }
 ]
 

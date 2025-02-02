@@ -2,3 +2,7 @@ node_modules
 .vitepress/cache
 .vitepress/dist
 .DS_Store
+docs/photo/photo/dist/*
+docs/photo/photo/source/*
+docs/photo/photo/qiniu.js
+docs/photo/photo/data_*.json
