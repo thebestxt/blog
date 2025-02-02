@@ -24,7 +24,7 @@ features:
   - title: 📃 作品站
     details: 这里是我的 <a class="link" href="/pages/children">作品站</a><br/>虽然菜，但还没放弃创造。
   - title: 🐱 为什么是 .cc
-    details: 因为 CC 是我的大白猫啦
+    details: <测试>因为 CC 是我的大白猫啦
 ---
 
 <script setup>
