@@ -2,13 +2,20 @@
 import Playground from './playground.vue'
 </script>
 
-# Flyweight Pattern
+# 享元模式
+<!-- # Flyweight Pattern -->
 
-The flyweight pattern is a useful way to conserve memory when we’re creating a large number of similar objects.
+在创建大量的相似对象时，享元模式是一个有效的节省内存的方式。
 
-In our application, we want users to be able to add books. All books have a `title`, an `author`, and an `isbn` number! However, a library usually doesn’t have just one copy of a book: it usually has multiple copies of the same book.
+<!-- The flyweight pattern is a useful way to conserve memory when we’re creating a large number of similar objects. -->
 
-It wouldn’t be very useful to create a new book instance each time if there are multiple copies of the exact same book. Instead, we want to create multiple instances of the `Book` constructor, that represent a single book.
+在我们的应用中，我们想要用户可以添加书籍。每一本书都有 `title`、`author`、`isbn` 属性。然而通常在一个图书馆中，同一本书不会只有一份，而是有多份副本。
+
+<!-- In our application, we want users to be able to add books. All books have a `title`, an `author`, and an `isbn` number! However, a library usually doesn’t have just one copy of a book: it usually has multiple copies of the same book. -->
+
+如果同一本书有多份副本，那么每次都创建新的书籍实例就没什么用了。相反，我们希望创建 `Book` 构造函数的多个实例，它们代表一本书。
+
+<!-- It wouldn’t be very useful to create a new book instance each time if there are multiple copies of the exact same book. Instead, we want to create multiple instances of the `Book` constructor, that represent a single book. -->
 
 ```js
 class Book {
@@ -20,7 +27,9 @@ class Book {
 }
 ```
 
-Let’s create the functionality to add new books to the list. If a book has the same ISBN number, thus is the exact same book type, we don’t want to create an entirely new `Book` instance. Instead, we should first check whether this book already exists.
+我们来创建一个将新书添加到列表中的功能。如果两本书有相同的 ISBN 号，那么它们是完全相同的书籍类型，这时我们将不会创建一个全新的 Book 实例。所以我们应该首先检查这本书是否已经存在。
+
+<!-- Let’s create the functionality to add new books to the list. If a book has the same ISBN number, thus is the exact same book type, we don’t want to create an entirely new `Book` instance. Instead, we should first check whether this book already exists. -->
 
 ```js
 const books = new Map();
@@ -34,7 +43,9 @@ const createBook = (title, author, isbn) => {
 };
 ```
 
-If it doesn’t contain the book’s ISBN number yet, we’ll create a new book and add its ISBN number to the `isbnNumbers` set.
+如果当前 ISBN 不存在，我们将会创建一本新的书，并且将当前 ISBN 号放进 `isbnNumbers` 集合中。
+
+<!-- If it doesn’t contain the book’s ISBN number yet, we’ll create a new book and add its ISBN number to the `isbnNumbers` set. -->
 
 ```js
 const createBook = (title, author, isbn) => {

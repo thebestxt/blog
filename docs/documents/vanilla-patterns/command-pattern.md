@@ -50,15 +50,21 @@ manager.trackOrder("1234");
 manager.cancelOrder("1234");
 ```
 
+然而，在 `manager` 实例上直接调用方法也是有缺点的。例如后面我们可能会修改某些方法名，或者更改某一些方法的功能。
 
+<!-- However, there are downsides to invoking the methods directly on the `manager` instance. It could happen that we decide to rename certain methods later on, or the functionality of the methods change. -->
 
-However, there are downsides to invoking the methods directly on the `manager` instance. It could happen that we decide to rename certain methods later on, or the functionality of the methods change.
+假设我们想要把 `placeOrder` 重命名为 `addOrder`，这意味着我们在项目中的任何位置都不能再调用 `placeOrder`。这在大型的程序中将会变得非常棘手。所以我们需要将方法和 `manager` 对象解耦，为每个命令创建单独的命令函数。
 
-Say that instead of calling it `placeOrder`, we now rename it to `addOrder`! This would mean that we would have to make sure that we don’t call the `placeOrder` method anywhere in our codebase, which could be very tricky in larger applications. Instead, we want to decouple the methods from the `manager` object, and create separate command functions for each command!
+<!-- Say that instead of calling it `placeOrder`, we now rename it to `addOrder`! This would mean that we would have to make sure that we don’t call the `placeOrder` method anywhere in our codebase, which could be very tricky in larger applications. Instead, we want to decouple the methods from the `manager` object, and create separate command functions for each command! -->
 
-Let’s refactor the `OrderManager` class: instead of having the `placeOrder`, cancelOrder and `trackOrder` methods, it will have one single method: `execute`. This method will execute any command it’s given.
+我们来重构 `OrderManager` 类。我们不再需要 `placeOrder`, `cancelOrder` 和 `trackOrder` 方法，取而代之的，我们只需要一个方法 `excute`。这个方法将会执行任何传入的命令。
 
-Each command should have access to the `orders` of the manager, which we’ll pass as its first argument.
+<!-- Let’s refactor the `OrderManager` class: instead of having the `placeOrder`, `cancelOrder` and `trackOrder` methods, it will have one single method: `execute`. This method will execute any command it’s given. -->
+
+任何命令都应该可以访问 `OrderManager` 下的 `order`，我们将把命令作为第一个参数传入 `excute` 方法。
+
+<!-- Each command should have access to the `orders` of the manager, which we’ll pass as its first argument. -->
 
 ```javascript
 class OrderManager {
@@ -72,7 +78,9 @@ class OrderManager {
 }
 ```
 
-We need to create three `Commands` for the order manager:
+我们需要为订单管理器创建三个 `命令 Commands`：
+
+<!-- We need to create three `Commands` for the order manager: -->
 
 + `PlaceOrderCommand`
 + `CancelOrderCommand`
@@ -88,33 +96,46 @@ class Command {
 function PlaceOrderCommand(order, id) {
   return new Command((orders) => {
     orders.push(id);
-    return `You have successfully ordered ${order} (${id})`;
+    // return `You have successfully ordered ${order} (${id})`;
+    return `你已经成功点单 ${order} (${id})`;
   });
 }
 
 function CancelOrderCommand(id) {
   return new Command((orders) => {
     orders = orders.filter((order) => order.id !== id);
-    return `You have canceled your order ${id}`;
+    return `你成功取消了你的订单 ${id}`;
+    // return `You have canceled your order ${id}`;
   });
 }
 
 function TrackOrderCommand(id) {
-  return new Command(() => `Your order ${id} will arrive in 20 minutes.`);
+  return new Command(() => `你的订单 ${id} 将在 20 分钟内送达.`);
+  // return new Command(() => `Your order ${id} will arrive in 20 minutes.`);
 }
 ```
 
-Perfect! Instead of having the methods directly coupled to the `OrderManager` instance, they’re now separate, decoupled functions that we can invoke through the `execute` method that’s available on the OrderManager.
+太棒了！这些方法不再直接与 `OrderManager` 实例耦合，而是变成了独立的、解耦的函数，我们可以通过 `OrderManager` 上的 `execute` 方法调用它们。
+
+<!-- Perfect! Instead of having the methods directly coupled to the `OrderManager` instance, they’re now separate, decoupled functions that we can invoke through the `execute` method that’s available on the OrderManager. -->
 
 <Playground src="https://codesandbox.io/embed/serene-sea-41ixg"/>
 
-## Pros
-The command pattern allows us to decouple methods from the object that executes the operation. It gives you more control if you’re dealing with commands that have a certain lifespan, or commands that should be queued and executed at specific times.
+## 优点
+
+命令模式使得方法和调用方法的实例解耦。当执行的命令具有一定的生命周期，或者需要在队列中执行，抑或是在特定的时间执行，命令模式可以让你对其拥有更多的控制权。
+
+<!-- The command pattern allows us to decouple methods from the object that executes the operation. It gives you more control if you’re dealing with commands that have a certain lifespan, or commands that should be queued and executed at specific times. -->
 
 ## Cons
-The use cases for the command pattern are quite limited, and often adds unnecessary boilerplate to an application.
 
-## References
-+ [Command Design Pattern](https://sourcemaking.com/design_patterns/command) - SourceMaking
-+ [Command Pattern](https://refactoring.guru/design-patterns/command) - Refactoring Guru
-+ [Command Pattern](https://www.carloscaballero.io/design-patterns-command/) - Carlos Caballero
+命令模式的用例收到很大的限制，并且经常会给应用程序添加不必要的样板代码。
+
+
+<!-- The use cases for the command pattern are quite limited, and often adds unnecessary boilerplate to an application. -->
+
+## 引用
+
++ [命令设计模式 Command Design Pattern](https://sourcemaking.com/design_patterns/command) - SourceMaking
++ [命令模式 Command Pattern](https://refactoring.guru/design-patterns/command) - Refactoring Guru
++ [命令模式 Command Pattern](https://www.carloscaballero.io/design-patterns-command/) - Carlos Caballero

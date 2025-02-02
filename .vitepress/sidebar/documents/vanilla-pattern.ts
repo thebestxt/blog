@@ -16,9 +16,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: 'Design Patterns',
         items: [
-            { text: 'Command Pattern', link: 'command-pattern' },
-            { text: 'Factory Pattern', link: 'factory-pattern' },
-            { text: 'Flyweight Pattern', link: 'flyweight-pattern' },
+            { text: '命令模式', link: 'command-pattern' },
+            { text: '工厂模式', link: 'factory-pattern' },
+            { text: '享元模式', link: 'flyweight-pattern' },
             { text: 'Mediator/Middleware Pattern', link: 'mediator-pattern' },
             { text: 'Mixin Pattern', link: 'mixin-pattern' },
             { text: 'Module Pattern', link: 'module-pattern' },
