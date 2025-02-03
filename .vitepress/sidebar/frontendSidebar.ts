@@ -29,13 +29,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             }
         ]
     },
-    {
-        text: 'HTML',
-        collapsed: false,
-        items: [
-            { text: 'HTML 基础', link: 'hcj/' }
-        ]
-    },
+    // {
+    //     text: 'HTML',
+    //     collapsed: false,
+    //     items: [
+    //         { text: 'HTML 基础', link: 'hcj/' }
+    //     ]
+    // },
     {
         text: 'CSS',
         collapsed: false,
@@ -83,6 +83,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             // { text: 'Vue 组件间传值', link: 'components_params/' },
             { text: '以窗口为单位的后台管理系统', link: 'backend_like_window.md' },
 
+        ]
+    },
+    {
+        text: 'Docker',
+        collapsed: false,
+        items: [
+            { text: '使用 docker build 跨平台打包镜像', link: 'docker/crossbuild' },
         ]
     },
     {
