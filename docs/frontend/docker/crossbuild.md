@@ -1,12 +1,8 @@
 ---
-outline: [2, 3]
+outline: [2, 3, 4]
 ---
 
-# 使用 docker build 跨平台打包镜像
-
-::: warning 提示
-还未完成，别参考了。
-:::
+# Docker 跨平台打包镜像
 
 ## 背景
 
@@ -35,6 +31,7 @@ CONTAINER ID   IMAGE             COMMAND                  CREATED          STATU
 
 ```sh
 $ docker container rm 80a9f8001177
+
 80a9f8001177
 ```
 
@@ -51,6 +48,7 @@ xt-memos     latest    663c2552fff5   40 minutes ago   63.7MB
 
 ```sh
 $ docker image rm 663c2552fff5
+
 Untagged: xt-memos:latest
 Deleted: sha256:663c2552fff5fa80e151a61b5e143ae35c29922fc9afd72c6bceb48011558c74
 Deleted: sha256:13f6c9410b18bbdb8665b802fb7acd7a4bf5529cc35ecd518f9c61783b23c02a
@@ -66,25 +64,33 @@ Deleted: sha256:89b59b1b7cb3f80a0c11656016099d1de77e8e2beed2a106ffda752615dfa3d8
 
 ### 1. 本地创建 Dockerfile
 
-```dockerfile
-# 使用已有的基础镜像
-FROM --platform=linux/amd64/v4 neosmemo/memos:stable
+::: code-group
+```dockerfile [Dockerfile]
+# 使用已有的基础镜像，指定平台为 linux/amd64
+FROM --platform=linux/amd64 neosmemo/memos:stable
 
 # 设置容器启动时的工作目录
 WORKDIR /var/opt/memos
 
+# 可选：你可以在这里定义任何额外的安装或配置命令
+# 例如，如果需要安装其他依赖或调整配置文件
+
 # 暴露端口
 EXPOSE 5230
 
-# 设置容器启动时的默认命令
-# 容器会启动时运行 memos 的应用
-CMD ["./memos"]
+# 直接使用 memos 二进制文件作为启动命令
+ENTRYPOINT ["/usr/local/memos/memos"]
+
 ```
+:::
 
 ### 2. 本地构建并打包镜像
 
+#### 2.1. 构建
+
 ```sh
 $ docker build  -t xt-memo .
+
 [+] Building 3.2s (6/6) FINISHED                                                                                          docker:desktop-linux
  => [internal] load build definition from Dockerfile                                                                                      0.0s
  => => transferring dockerfile: 451B                                                                                                      0.0s
@@ -103,10 +109,16 @@ What's Next?
   View summary of image vulnerabilities and recommendations → docker scout quickview
 ```
 
+#### 2.1.2. 打包
+
+```sh
+$ docker save -o xtmemos.tar xt-memo
+```
+
 ### 3. 传到服务器上
 
 ```sh
-$ scp xtmemos.tar root@server_ip:/data/www/memos
+$ scp xtmemos.tar user@server_ip:/data/www/memos
 
 xtmemos.tar     100%   61MB   4.7MB/s   00:1 ~15s
 ```
@@ -131,8 +143,9 @@ Loaded image: xt-memos:latest
 
 ```sh
 $ docker image ls
+
 REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
-xt-memos     latest    663c2552fff5   54 minutes ago   63.7MB
+xt-memo     latest    663c2552fff5   54 minutes ago   63.7MB
 ```
 
 ### 5. 服务器创建 docker-compose.yml
@@ -140,7 +153,7 @@ xt-memos     latest    663c2552fff5   54 minutes ago   63.7MB
 ```yml [docker-compose.yml]
 services:
   memos:
-    image: xt-memos:latest
+    image: xt-memo
     container_name: memos
     volumes:
       - ./memos/:/var/opt/memos
@@ -150,14 +163,61 @@ services:
 
 ```sh
 $ docker compose up
-[+] Running 2/0
- ✔ Container memos                                                                                                                                      Created0.1s
- ! memos The requested image's platform (linux/arm64) does not match the detected host platform (linux/amd64/v4) and no specific platform was requested 0.0s
-Attaching to memos
-Gracefully stopping... (press Ctrl+C again to force)
-Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: exec: "./entrypoint.sh": stat ./entrypoint.sh: no such file or directory: unknown
+
+[+] Running 2/2
+ ✔ Network memos_default  Created                                                                                                         0.1s
+ ✔ Container memo         Created                                                                                                         0.0s
+Attaching to memo
+memo  | ---
+memo  | Server profile
+memo  | version: 0.23.1
+memo  | data: /var/opt/memos
+memo  | dsn: /var/opt/memos/memos_prod.db
+memo  | addr:
+memo  | port: 5230
+memo  | mode: prod
+memo  | driver: sqlite
+memo  | ---
+memo  | Version 0.23.1 has been started on port 5230
+memo  | ---
+memo  | See more in:
+memo  | 👉Website: https://usememos.com
+memo  | 👉GitHub: https://github.com/usememos/memos
+memo  | ---
+memo  |
+memo  | ███╗   ███╗███████╗███╗   ███╗ ██████╗ ███████╗
+memo  | ████╗ ████║██╔════╝████╗ ████║██╔═══██╗██╔════╝
+memo  | ██╔████╔██║█████╗  ██╔████╔██║██║   ██║███████╗
+memo  | ██║╚██╔╝██║██╔══╝  ██║╚██╔╝██║██║   ██║╚════██║
+memo  | ██║ ╚═╝ ██║███████╗██║ ╚═╝ ██║╚██████╔╝███████║
+memo  | ╚═╝     ╚═╝╚══════╝╚═╝     ╚═╝ ╚═════╝ ╚══════╝
 ```
 
-哎~又炸了。
+### 6. 修改 nginx 配置
 
-先吃捞汁去了，回头再研究。
+::: code-group
+```txt [/path/to/nginx/conf/memo.conf]
+server {
+  listen 80;
+  server_name moment.thebestxt.cc;
+  rewrite ^(.*)$ https://${server_name}$1 permanent;
+}
+
+server {
+    listen 443  ssl;
+    
+    ssl_certificate path/to/moment.thebestxt.cc.pem;
+    ssl_certificate_key path/to/moment.thebestxt.cc.key;
+    
+    server_name moment.thebestxt.cc;
+
+    location / {
+        proxy_pass http://localhost:7005;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+```

@@ -89,7 +89,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: 'Docker',
         collapsed: false,
         items: [
-            { text: '使用 docker build 跨平台打包镜像', link: 'docker/crossbuild' },
+            { text: 'docker 跨平台打包镜像', link: 'docker/crossbuild' },
         ]
     },
     {
