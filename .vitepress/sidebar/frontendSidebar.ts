@@ -82,6 +82,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: 'webpack 优化项', link: 'basevue/webpack_optimization' },
             // { text: 'Vue 组件间传值', link: 'components_params/' },
             { text: '以窗口为单位的后台管理系统', link: 'backend_like_window.md' },
+            { text: '使用 vue-loader 在 html 中引入单页面组件', link: 'vue-loader/' },
 
         ]
     },
