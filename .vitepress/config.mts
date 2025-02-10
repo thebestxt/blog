@@ -42,5 +42,9 @@ export default defineConfig({
     outline: {
       label: '本页目录'
     },
+    docFooter: {
+      prev: false,
+      next: false
+    }
   }
 })
