@@ -31,6 +31,6 @@ let nav: DefaultTheme.NavItem[] = [
 
   { text: '友情链接', link: '/pages/friends' },
   { text: '作品站', link: '/pages/children'},
-  { text: '关于', link: '/pages/about', activeMatch: '/pages/about|/me|/pages/papperhouse' }
+  { text: '关于', link: '/pages/about', activeMatch: '/pages/about|/pages/papperhouse' }
 ]
 export default nav

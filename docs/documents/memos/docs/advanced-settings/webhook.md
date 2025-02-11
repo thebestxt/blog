@@ -28,7 +28,7 @@ Webhook 发送的数据包含有关记录及其相关资源和关系的信息，
 <!-- - `creatorId`: Identifier of the memo creator. -->
 - `createTime`：webhook 负载创建的时间戳。
 <!-- - `createTime`: Timestamp of when the webhook payload is created. -->
-- `memo`：记录的详细信息，包含 ID 以及内容。如果你需要记录的更多信息，你可以通过 [Memos API](https://memos.apidocumentation.com/reference#model/v1memo)，使用记录 ID 来获取记录的详情。
+- `memo`：记录的详细信息，包含 ID 以及内容。如果你需要记录的更多信息，你可以通过 [Memos API](/documents/memos/api/)，使用记录 ID 来获取记录的详情。
 <!-- - `memo`: Details about the memo, including its ID, content. If you need more information about the memo, you can use the memo ID to fetch the memo details from the [Memos API](https://memos.apidocumentation.com/reference#model/v1memo). -->
 - `url`：Webhook 的 URL。
 <!-- - `url`: The webhook URL. -->

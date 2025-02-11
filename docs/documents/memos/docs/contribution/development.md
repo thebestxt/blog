@@ -42,7 +42,7 @@ sh scripts/build.sh
 3. 启动前端程序
 <!-- 3. Start frontend -->
 
-```sj
+```sh
 cd web && pnpm i && pnpm dev
 ```
 

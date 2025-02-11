@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: '../',
     },
     {
+        text: '首页',
+        link: 'index',
+    },
+    {
         text: 'Memos 是什么',
         link: 'docs',
     },
