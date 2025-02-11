@@ -2,6 +2,7 @@
 layout: home
 # navbar: false
 # footer: false
+title: Memos 中文文档
 
 hero:
   name: "Memos 中文文档"
