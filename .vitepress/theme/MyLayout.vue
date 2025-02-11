@@ -43,27 +43,33 @@ provide('onAfterRouteChange', onAfterRouteChange)
 
 <template>
     <envFlag />
-    <!-- 相册页面单独处理 -->
-  <template v-if="$frontmatter.PhotoLayout === true">
-    <Content></Content>
-  </template>
-  <Layout v-else>
+    <!-- 一系列需要单独处理的页面 -->
+     <!-- 相册 -->
+    <template v-if="$frontmatter.PhotoLayout === true">
+        <Content></Content>
+    </template>
+    <!-- Memos 文档中的 API 文档 -->
+    <template v-if="$frontmatter.MemosApiDoc === true">
+        <Content></Content>
+    </template>
+    <Layout v-else>
     <!-- <template #nav-bar-content-after>
       <ElButton type="primary" size="small">登录 thebestxt.cc</ElButton>
     </template> -->
-    <template #nav-bar-content-after>
-        <!-- <MusicPlayer></MusicPlayer> -->
-    </template>
-    <template #doc-after>
-      <!-- <CommentArea></CommentArea> -->
-    </template>
-  </Layout>
+        <template #nav-bar-content-after>
+            <!-- <MusicPlayer></MusicPlayer> -->
+        </template>
+        <template #doc-after>
+            <!-- <CommentArea></CommentArea> -->
+        </template>
+    </Layout>
 </template>
 <style lang="scss">
 .VPImage.image-src {
     margin: 10px 0;
     border-radius: 50%;
 }
+
 .VPLink.link.link[rel="divide_bottom"] {
     border-bottom: 1px solid var(--vp-c-divider);
     padding-bottom: 10px;
