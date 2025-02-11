@@ -1,10 +1,18 @@
 <!-- <script src="https://image-space.thebestxt.cc/website/js/redoc.standalone.js"></script> -->
 <script setup>
-import { ref } from 'vue'
-import { RedocContainer } from "@oognuyh/redoc-vue3"
+import { ref, onMounted } from 'vue'
+let RedocContainer = null 
+
+// import {  } from "@oognuyh/redoc-vue3"
 
 const redocOptions = ref({
     hideDownloadButton: false
+})
+
+onMounted(() => {
+    import('@oognuyh/redoc-vue3').then((module) => {
+        RedocContainer = module.RedocContainer
+    })
 })
 </script>
 <template>
