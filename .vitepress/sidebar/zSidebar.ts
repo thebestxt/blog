@@ -6,11 +6,11 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about',
         rel: 'divide_bottom'
     },
-    {
-        text: 'QQ空间未来版',
-        link: 'qzone/',
-        rel: 'divide_bottom'
-    },
+    // {
+    //     text: 'QQ空间未来版',
+    //     link: 'qzone/',
+    //     rel: 'divide_bottom'
+    // },
     {
         text: '总是要被生活操一次',
         link: 'lifefuck/'
