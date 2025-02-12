@@ -13,8 +13,9 @@ let nav: DefaultTheme.NavItem[] = [
     ...childItemGenerate('技术博客', [
       { text: '技术学习', link: '/frontend/frontend/', activeMatch: '/frontend/' },
       { text: '面试笔记', link: '/meeting/meeting/', activeMatch: '/meeting/' },
-      { text: '旧博客归档', link: '/archive/', activeMatch: '/archive/' },
+      { text: '开源贡献', link: '/frontend/opensource/', activeMatch: '/frontend/opensource/' },
       { text: '文档站', link: '/documents/', activeMatch: '/documents/' },
+      { text: '旧博客归档', link: '/archive/', activeMatch: '/archive/' },
       { text: '工具箱', link: '/toolbox/', activeMatch: '/toolbox/' },
     ])
   },
