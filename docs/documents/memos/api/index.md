@@ -1,10 +1,6 @@
 ---
-sidebar: false
-aside: false
-outline: false
-footer: false
 pageClass: memos-api
-MemosApiDoc: true
+layout: free
 ---
 <script setup>
 import Index from './index.vue'

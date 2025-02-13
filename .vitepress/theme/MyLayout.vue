@@ -1,43 +1,50 @@
 <script setup>
-import SparkMD5 from "spark-md5"
-import { provide, ref } from 'vue'
+// import SparkMD5 from "spark-md5"
+import { provide, ref, onMounted } from 'vue'
 import { useRouter, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-
-import MusicPlayer from '../../components/MusicPlayer.vue'
 import envFlag from '../../components/envFlag.vue'
+
+// import MusicPlayer from '../../components/MusicPlayer.vue'
 // import CommentArea from '../../components/CommentArea.vue'
+
+import { useWebsiteLog } from "../../components/websiteLog.js"
+const websiteLog = useWebsiteLog()
 
 const { Layout } = DefaultTheme
 const router = useRouter()
-const xtVpRouterBeforeChangeStack = ref({})
+// const xtVpRouterBeforeChangeStack = ref({})
 router.onBeforeRouteChange = to => {
-    Object.values(xtVpRouterBeforeChangeStack.value).forEach(v => {
-        v && v(to)
-    })
+    websiteLog.log()
+    // Object.values(xtVpRouterBeforeChangeStack.value).forEach(v => {
+    //     v && v(to)
+    // })
 }
-const onBeforeRouteChange = (fn, label = null) => {
-    if (!label) {
-        label = SparkMD5.hash(`${Date.parse(new Date())}`)
-    }
-    xtVpRouterBeforeChangeStack.value[label] = fn
-}
-provide('onBeforeRouteChange', onBeforeRouteChange)
+// const onBeforeRouteChange = (fn, label = null) => {
+//     if (!label) {
+//         label = SparkMD5.hash(`${Date.parse(new Date())}`)
+//     }
+//     xtVpRouterBeforeChangeStack.value[label] = fn
+// }
+// provide('onBeforeRouteChange', onBeforeRouteChange)
 
-const xtVpRouterAfterChangeStack = ref({})
+// const xtVpRouterAfterChangeStack = ref({})
 router.onAfterRouteChanged = to => {
     Object.values(xtVpRouterAfterChangeStack.value).forEach(v => {
         v && v(to)
     })
 }
-const onAfterRouteChange = (fn, label = null) => {
-    if (!label) {
-        label = SparkMD5.hash(`${Date.parse(new Date())}`)
-    }
-    xtVpRouterAfterChangeStack.value[label] = fn
-}
-provide('onAfterRouteChange', onAfterRouteChange)
+// const onAfterRouteChange = (fn, label = null) => {
+//     if (!label) {
+//         label = SparkMD5.hash(`${Date.parse(new Date())}`)
+//     }
+//     xtVpRouterAfterChangeStack.value[label] = fn
+// }
+// provide('onAfterRouteChange', onAfterRouteChange)
 
+onMounted(() => {
+    websiteLog.log()
+})
 
 </script>
 
@@ -45,11 +52,7 @@ provide('onAfterRouteChange', onAfterRouteChange)
     <envFlag />
     <!-- 一系列需要单独处理的页面 -->
      <!-- 相册 -->
-    <template v-if="$frontmatter.PhotoLayout === true">
-        <Content></Content>
-    </template>
-    <!-- Memos 文档中的 API 文档 -->
-    <template v-if="$frontmatter.MemosApiDoc === true">
+    <template v-if="$frontmatter.layout === 'free'">
         <Content></Content>
     </template>
     <Layout v-else>
