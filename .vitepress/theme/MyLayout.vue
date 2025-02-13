@@ -29,11 +29,11 @@ router.onBeforeRouteChange = to => {
 // provide('onBeforeRouteChange', onBeforeRouteChange)
 
 // const xtVpRouterAfterChangeStack = ref({})
-router.onAfterRouteChanged = to => {
-    Object.values(xtVpRouterAfterChangeStack.value).forEach(v => {
-        v && v(to)
-    })
-}
+// router.onAfterRouteChanged = to => {
+    // Object.values(xtVpRouterAfterChangeStack.value).forEach(v => {
+    //     v && v(to)
+    // })
+// }
 // const onAfterRouteChange = (fn, label = null) => {
 //     if (!label) {
 //         label = SparkMD5.hash(`${Date.parse(new Date())}`)
