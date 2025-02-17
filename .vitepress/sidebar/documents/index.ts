@@ -1,3 +1,4 @@
+import Base from './base'
 import VsCodeEstension from './vscode-extension'
 import VuePartterns from './vue-patterns'
 import VanillaPatterns from './vanilla-pattern'
@@ -5,6 +6,10 @@ import MosC from './mos-c'
 import Memos from './memos'
 
 export default {
+    '/documents/': {
+        base: '/documents/',
+        items: [ ...Base ]
+    },
     '/documents/vscode-extension-doc/': {
         base: '/documents/vscode-extension-doc/',
         items: [ ...VsCodeEstension ]
