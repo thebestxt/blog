@@ -8,7 +8,7 @@ hero:
   name: "Memos 中文文档"
   tagline: 轻松捕捉和分享你的想法
   image:
-    src: https://www.usememos.com/logo-rounded.png
+    src: image-1.png
     alt: Memos
   actions:
     - theme: brand
@@ -34,3 +34,9 @@ features:
   - title: 强大的 RESTful API
     details: 与第三方应用程序无缝集成，并通过我们的 RESTful API 绽放新的可能。
 ---
+
+<style>
+  .VPImage.image-src[alt="Memos"] {
+    width: 40%;
+  }
+</style>
