@@ -12,6 +12,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     //     rel: 'divide_bottom'
     // },
     {
+        text: '记两次很傻的梦',
+        link: 'sbdream2/'
+    },
+    {
         text: '总是要被生活操一次',
         link: 'lifefuck/'
     },
