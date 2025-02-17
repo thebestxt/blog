@@ -8,7 +8,7 @@ hero:
   name: "Memos 中文文档"
   tagline: 轻松捕捉和分享你的想法
   image:
-    src: image-1.png
+    src: /memos/image-1.png
     alt: Memos
   actions:
     - theme: brand
