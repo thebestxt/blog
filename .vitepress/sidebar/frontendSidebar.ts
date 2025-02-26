@@ -14,6 +14,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
+        text: '基础工具',
+        collapsed: false,
+        items: [
+            { text: 'Vim', link: 'vimlearn/vimlearn' }
+        ]
+    },
+    {
         text: '前端核心原理',
         collapsed: false,
         items: [
