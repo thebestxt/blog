@@ -32,7 +32,7 @@ date: 2019-07-29 11:10:06
 
 ## 大神链接
 
-[0xJacky](https://jackyu.cn/?from=thebestxt.cc)
+[AW - Creative Developer Freelance - France](https://wodniack.dev/?from=thebestxt.cc)
 
 [土豆不好吃：Remember me](https://dmesg.app/about-me/?from=thebestxt.cc)
 
