@@ -12,6 +12,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     //     rel: 'divide_bottom'
     // },
     {
+        text: '30 岁的第一天',
+        link: 'firstday_of_age30/'
+    },
+    {
         text: '记两次很傻的梦',
         link: 'sbdream2/'
     },
