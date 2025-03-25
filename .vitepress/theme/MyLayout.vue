@@ -7,6 +7,7 @@ import envFlag from '../../components/envFlag.vue'
 
 // import MusicPlayer from '../../components/MusicPlayer.vue'
 // import CommentArea from '../../components/CommentArea.vue'
+// import Chatroom from '../../components/chatroom.vue'
 
 import { useWebsiteLog } from "../../components/websiteLog.js"
 const websiteLog = useWebsiteLog()
@@ -50,6 +51,7 @@ onMounted(() => {
 
 <template>
     <envFlag />
+    <!-- <Chatroom></Chatroom> -->
     <!-- 一系列需要单独处理的页面 -->
      <!-- 相册 -->
     <template v-if="$frontmatter.layout === 'free'">
