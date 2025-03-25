@@ -90,7 +90,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             // { text: 'Vue 组件间传值', link: 'components_params/' },
             { text: '以窗口为单位的后台管理系统', link: 'backend_like_window.md' },
             { text: '使用 vue-loader 在 html 中引入单页面组件', link: 'vue-loader/' },
-            { text: 'Angular 基础', link: 'angular/base.md' }
+            { text: 'Angular 基础', link: 'angular/base.md' },
+            { text: '记一次小程序伴随换服务器和数据库迁移的新版上线', link: 'calendar_v2_upgrade/' }
         ]
     },
     {
