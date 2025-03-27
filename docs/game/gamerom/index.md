@@ -13,6 +13,22 @@ pageClass: gamerom-index
 
 下列资源均从[老男人游戏网](https://www.oldmantvg.net?form=thebestxt.cc)搬运，并上传到七牛云 CDN 提供下载。如有侵权，请[通过邮件](/pages/about#联系方式)联系我删除。
 
+## 搬运日志
+
+::: info 搬运日志
+
+搬运次号：2
+
+搬运时间：2025 年 03 月 27 日
+
+本次搬运：
+
+SFC 中文游戏合集 (共个)
+
+SFC 官方原版合集 (共个)
+
+:::
+
 ::: info 搬运日志
 
 搬运次号：1

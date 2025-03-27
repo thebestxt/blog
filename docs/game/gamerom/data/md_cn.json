@@ -1,15 +1,5 @@
 [
     {
-        "key": "gamerom/md_cn/",
-        "hash": "Fto5o-5ea0sNMlW_75VgGJCv2AcJ",
-        "fsize": 0,
-        "mimeType": "application/qiniu-object-manager",
-        "putTime": 17246605717384644,
-        "type": 0,
-        "status": 0,
-        "md5": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    {
         "key": "gamerom/md_cn/shengzhanfengyun.zip",
         "hash": "Fq13tz-EHiC7bu2m-qe9jPfjc7_x",
         "fsize": 468654,

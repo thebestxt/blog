@@ -1,15 +1,5 @@
 [
     {
-        "key": "gamerom/fc_cn/",
-        "hash": "Fto5o-5ea0sNMlW_75VgGJCv2AcJ",
-        "fsize": 0,
-        "mimeType": "application/qiniu-object-manager",
-        "putTime": 17246581250302648,
-        "type": 0,
-        "status": 0,
-        "md5": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    {
         "key": "gamerom/fc_cn/1942(简)[6502](JU)[STG](0.62Mb).zip",
         "hash": "FvkTWGw4vNvhcqIdfMFztOnm2qvv",
         "fsize": 59358,

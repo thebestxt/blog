@@ -1,15 +1,5 @@
 [
     {
-        "key": "gamerom/fc_nointro/",
-        "hash": "Fto5o-5ea0sNMlW_75VgGJCv2AcJ",
-        "fsize": 0,
-        "mimeType": "application/qiniu-object-manager",
-        "putTime": 17246602311525264,
-        "type": 0,
-        "status": 0,
-        "md5": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    {
         "key": "gamerom/fc_nointro/'89 Dennou Kyuusei Uranai (Japan).zip",
         "hash": "Fu0RnD4myS3XWDQEW6IjAph1xpAy",
         "fsize": 130337,

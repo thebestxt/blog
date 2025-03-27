@@ -1,10 +1,15 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 
+import { ElTabPane, ElTabs } from 'element-plus'
+
 import FcCn from './data/fc_cn.json'
 import FcNi from './data/fc_nointro.json'
 import MdCn from './data/md_cn.json'
 import MdNi from './data/md_nointro.json'
+import SfcOfc from './data/sfc_official.json'
+import SfcCn from './data/sfc_cn.json'
+
 
 const dirs = [
     {
@@ -26,10 +31,46 @@ const dirs = [
         label: 'MD 官方原版合集',
         value: 'md_nointro',
         games: MdNi
+    },
+    {
+        label: 'SFC 官方原版合集',
+        value: 'sfc_official',
+        games: SfcOfc
+    },
+    {
+        label: 'SFC 中文游戏合集',
+        value: 'md_cn',
+        games: SfcCn
+    },
+].map(v => {
+    return {
+        ...v,
+        games: v.games.map(game => {
+            return {
+                name: game.key.replaceAll(`gamerom/${v.value}/`, '').replaceAll('.zip', ''),
+                key: game.key,
+                url: `${apiHost}/blog/gamerom/log?data=${btoa(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}&mode=check`,
+                hash: game.hash,
+                fsize: game.fsize,
+                mimeType: game.mimeType
+            }
+        }).filter(v => !!v.name)
     }
-]
-
+})
+const currentDir = ref('fc_cn')
 const list = ref([])
+
+const strToBase64 = (str) => {
+    // 字符串转为 UTF-8 编码的字节数组
+    const encoder = new TextEncoder();
+    const bytes = encoder.encode(str);
+    
+    // 转换字节数组为 base64
+    let binary = '';
+    bytes.forEach(byte => binary += String.fromCharCode(byte));
+    return btoa(binary);
+}
+
 
 // const apiHost = 'http://127.0.0.1:7001'
 const apiHost = 'https://mynbxuanbro.thebestxt.cc'
@@ -42,7 +83,7 @@ const init = () => {
                 return {
                     name: game.key.replaceAll(`gamerom/${dir.value}/`, '').replaceAll('.zip', ''),
                     key: game.key,
-                    url: `${apiHost}/blog/gamerom/log?data=${btoa(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}&mode=check`,
+                    url: `${apiHost}/blog/gamerom/log?data=${strToBase64(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}&mode=check`,
                     hash: game.hash,
                     fsize: game.fsize,
                     mimeType: game.mimeType
@@ -68,39 +109,30 @@ onMounted(() => {
 
 <template>
     <div class="gamerom-container">
-        <div class="column">
-            <h3 class="column-title">导航</h3>
-            <div
-                v-for="(v, k) in list"
+        <el-tabs v-model="currentDir">
+            <el-tab-pane
+                v-for="(v, k) in dirs"
                 :key="k"
-                class="column-item"
-                @click="handleNav(v)">
-                {{ v.label }} (共{{ v.games.length }}个)
-            </div>
-        </div>
-        <div
-            v-for="(v, k) in list"
-            :key="k"
-            class="game-category">
-            <!-- <slot class="category-title" name="categoryTitle" :cv="v.value" :cl="v.label"></slot> -->
-            <h3 :id="`category-title-${v.value}`">{{ v.label }}</h3>
-            <table :class="['game-table', `game-table-${v.value}`]">
-                <tr>
-                    <th>游戏名</th>
-                    <th>Hash</th>
-                    <th>文件大小</th>
-                    <th>文件类型</th>
-                </tr>
-                <tr
-                    v-for="(vv, kk) in v.games"
-                    :key="kk">
-                    <td><a :href="vv.url" target="_blank">{{ vv.name }}</a></td>
-                    <td>{{ vv.hash }}</td>
-                    <td>{{ vv.fsize }}</td>
-                    <td>{{ vv.mimeType }}</td>
-                </tr>
-            </table>
-        </div>
+                :label="`${v.label}(${v.games.length}个)`"
+                :name="v.value">
+                <table :class="['game-table', `game-table-${v.value}`]">
+                    <tr>
+                        <th>游戏名</th>
+                        <th>Hash</th>
+                        <th>文件大小</th>
+                        <th>文件类型</th>
+                    </tr>
+                    <tr
+                        v-for="(vv, kk) in v.games"
+                        :key="kk">
+                        <td><a :href="vv.url" target="_blank">{{ vv.name }}</a></td>
+                        <td>{{ vv.hash }}</td>
+                        <td>{{ vv.fsize }}</td>
+                        <td>{{ vv.mimeType }}</td>
+                    </tr>
+                </table>
+            </el-tab-pane>
+        </el-tabs>
     </div>
 </template>
 
