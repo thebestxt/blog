@@ -39,7 +39,7 @@ const dirs = [
     },
     {
         label: 'SFC 中文游戏合集',
-        value: 'md_cn',
+        value: 'sfc_cn',
         games: SfcCn
     },
 ].map(v => {
