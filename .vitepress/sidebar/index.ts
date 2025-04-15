@@ -3,9 +3,10 @@ import archiveSidebar from './archiveSidebar'
 import meetingSidebar from './meetingSidebar'
 import photoSidebar from './photoSidebar'
 import zSidebar from './zSidebar'
-import gameSidebar from './gameSidebar'
 import Documents from './documents'
 import Toolbox from './toolboxSidebar'
+import Jcc from './jccSidebar'
+import Game from './game'
 
 export default {
     '/frontend/': {
@@ -28,13 +29,14 @@ export default {
         base: '/z/',
         items: zSidebar
     },
-    '/game/': {
-        base: '/game/',
-        items: gameSidebar
+    '/tft/': {
+        base: '/tft/',
+        items: Jcc
     },
     '/toolbox/': {
         base: '/toolbox/',
         items: Toolbox
     },
-    ...Documents
+    ...Documents,
+    ...Game
 }

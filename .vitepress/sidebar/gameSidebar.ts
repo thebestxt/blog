@@ -13,6 +13,11 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '我的游戏历程',
         link: 'history',
+        rel: 'divide_bottom'
+    },
+    {
+        text: '云顶之弈图鉴',
+        link: 'tft/',
     },
     {
         text: '茶杯头 Cuphead Wiki',
@@ -91,25 +96,12 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
-        text: '崩坏：星穹铁道',
-        collapsed: false,
-        items: [
-            {
-                text: '关于：《崩坏：星穹铁道》成就',
-                link: 'sr/index'
-            },
-            {
-                text: '成就列表',
-                link: 'sr/awards/list',
-            }
-        ]
-    },
-    {
         text: '游戏 ROM 收藏',
         link: 'gamerom/'
     },
     {
         text: '黑神话悟空 全图鉴',
+        collapsed: true,
         items: [
             { text: '关于：黑神话悟空 全图鉴', link: 'wukong/index.md' },
             ...WukongData.categorys.map(v => ({ text: `${v.label}`, link: `wukong/${v.key}.md` }))
