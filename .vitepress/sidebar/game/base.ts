@@ -15,6 +15,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         rel: 'divide_bottom'
     },
     {
+        text: '云顶之弈图鉴',
+        link: 'tft/main'
+    },
+    {
         text: '茶杯头 Cuphead Wiki',
         link: 'cuphead/index/'
     },

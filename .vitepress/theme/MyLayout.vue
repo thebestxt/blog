@@ -2,8 +2,12 @@
 // import SparkMD5 from "spark-md5"
 import { provide, ref, onMounted } from 'vue'
 import { useRouter, useData } from 'vitepress'
+
 import DefaultTheme from 'vitepress/theme'
+const { Layout } = DefaultTheme
+
 import envFlag from '../../components/envFlag.vue'
+import TftSidebarSelect from '../../components/TftSidebarSelect.vue'
 
 // import MusicPlayer from '../../components/MusicPlayer.vue'
 // import CommentArea from '../../components/CommentArea.vue'
@@ -12,7 +16,6 @@ import envFlag from '../../components/envFlag.vue'
 import { useWebsiteLog } from "../../components/websiteLog.js"
 const websiteLog = useWebsiteLog()
 
-const { Layout } = DefaultTheme
 const router = useRouter()
 // const xtVpRouterBeforeChangeStack = ref({})
 router.onBeforeRouteChange = to => {
@@ -66,6 +69,9 @@ onMounted(() => {
         </template>
         <template #doc-after>
             <!-- <CommentArea></CommentArea> -->
+        </template>
+        <template #sidebar-nav-before>
+            <TftSidebarSelect></TftSidebarSelect>
         </template>
     </Layout>
 </template>
