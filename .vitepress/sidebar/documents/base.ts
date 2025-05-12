@@ -22,8 +22,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '进行中',
         collapsed: false,
         items: [
+            { text: 'Inquirer 中文文档', link: 'inquirer/' },
             { text: 'JS 设计模式', link: 'vanilla-patterns/about' },
-
         ]
     },
     {

@@ -4,6 +4,7 @@ import VuePartterns from './vue-patterns'
 import VanillaPatterns from './vanilla-pattern'
 import MosC from './mos-c'
 import Memos from './memos'
+import Inquirer from './inquirer'
 
 export default {
     '/documents/': {
@@ -29,6 +30,10 @@ export default {
     '/documents/memos/': {
         base: '/documents/memos/',
         items: [ ...Memos ]
+    },
+    '/documents/inquirer/': {
+        base: '/documents/inquirer/',
+        items: [ ...Inquirer ]
     }
     // 再有其他文档，在这更新一个前缀url，把所有下属的目录都放在其它文件中，导入到这里
 }
