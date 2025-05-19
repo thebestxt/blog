@@ -12,6 +12,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     //     rel: 'divide_bottom'
     // },
     {
+        text: '每次旅行的结尾都是怅然若失的空虚',
+        link: 'qinhuangdao20250519/index.md'
+    },
+    {
         text: '30 岁的第一天',
         link: 'firstday_of_age30/'
     },
