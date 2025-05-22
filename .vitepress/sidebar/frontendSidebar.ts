@@ -79,6 +79,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ]
     },
     {
+        text: 'Angular 1.x',
+        collapsed: false,
+        items: [
+            { text: 'Angular1.x 中的组件封装', link: 'angular1.6-component/' },
+        ]
+    },
+    {
         text: 'Vue 与项目工程化',
         collapsed: false,
         items: [
