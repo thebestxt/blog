@@ -75,6 +75,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '判断函数是否标记了 async', link: 'async_await/' },            
             { text: 'call、apply、bind', link: 'call_apply_bind/' },            
             { text: '跨域方式', link: 'basejs/cors' },            
+            { text: 'CommonJS 导出结果', link: 'commonjs/' },            
 
         ]
     },
