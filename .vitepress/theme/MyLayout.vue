@@ -16,6 +16,8 @@ import TftSidebarSelect from '../../components/TftSidebarSelect.vue'
 import { useWebsiteLog } from "../../components/websiteLog.js"
 const websiteLog = useWebsiteLog()
 
+import CustomCursor from '../../components/CustomCursor.vue'
+
 const router = useRouter()
 // const xtVpRouterBeforeChangeStack = ref({})
 router.onBeforeRouteChange = to => {
@@ -54,6 +56,8 @@ onMounted(() => {
 
 <template>
     <envFlag />
+    <!-- 自定义鼠标指针 -->
+    <CustomCursor/>
     <!-- <Chatroom></Chatroom> -->
     <!-- 一系列需要单独处理的页面 -->
      <!-- 相册 -->
