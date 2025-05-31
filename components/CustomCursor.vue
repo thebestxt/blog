@@ -18,11 +18,8 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-html {
-    cursor: none;
-    &:hover {
-        cursor: none;
-    }
+* {
+   cursor: none !important;
 }
 .custom-cursor {
     width: 35px;
@@ -30,7 +27,6 @@ html {
     position: fixed;
     z-index: 1000;
     margin-left: -12px;
-    transition: transform linear .01s;
     transform-origin: center top;
 }
 </style>
