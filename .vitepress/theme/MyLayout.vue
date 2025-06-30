@@ -55,6 +55,12 @@ onMounted(() => {
 </script>
 
 <template>
+    <!-- 长毛象认证 -->
+    <Teleport to="head">
+        <link rel="me" href="https://m.cmx.im/@thebestxt">Mastodon</link>
+        <meta name="fediverse:creator" content="@thebestxt@m.cmx.im">
+    </Teleport>
+
     <envFlag />
     <!-- 自定义鼠标指针 -->
     <!-- <CustomCursor/> -->
