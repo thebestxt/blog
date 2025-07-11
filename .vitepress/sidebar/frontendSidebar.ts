@@ -76,6 +76,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: 'call、apply、bind', link: 'call_apply_bind/' },            
             { text: '跨域方式', link: 'basejs/cors' },            
             { text: 'CommonJS 导出结果', link: 'commonjs/' },            
+            { text: '对象转原始类型规则', link: 'object2Origin/' },            
 
         ]
     },
