@@ -32,6 +32,12 @@ let nav: DefaultTheme.NavItem[] = [
 
   { text: '友情链接', link: '/pages/friends' },
   { text: '作品站', link: '/pages/children'},
-  { text: '关于', link: '/pages/about', activeMatch: '/pages/about|/pages/papperhouse' }
+  
+  {
+    ...childItemGenerate('关于', [
+      { text: '关于', link: '/pages/about', activeMatch: '/pages/about|/pages/papperhouse' },
+      { text: '我和二狗', link: '/pages/withergou/', activeMatch: '/pages/withergou/' },
+    ])
+  },
 ]
 export default nav

@@ -8,6 +8,8 @@ date: 2019-07-29 11:10:06
 
 [一个 One is all 搬运站](https://mynbxuanbro.thebestxt.cc/oneisall) | [iOS webclip 描述文件](https://mynbxuanbro.thebestxt.cc/public/oneisall/oneisall.mobileconfig)
 
+[许嵩呼吸之野巡回演唱会大连站](/pages/vae20240803/)
+
 ## 友情链接
 
 这里是友情链接
