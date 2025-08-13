@@ -12,6 +12,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     //     rel: 'divide_bottom'
     // },
     {
+        text: '梦到大C',
+        link: 'dreamofc/index.md'
+    },
+    {
         text: '每次旅行的结尾都是怅然若失的空虚',
         link: 'qinhuangdao20250519/index.md'
     },
