@@ -29,7 +29,11 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '黑神话悟空 全图鉴',
         link: 'wukong/'
-    }
+    },
+    {
+        text: '如我所书',
+        link: 'sr/mybook/'
+    },
 ]
 
 export default sidebar
