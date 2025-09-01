@@ -12,6 +12,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     //     rel: 'divide_bottom'
     // },
     {
+        text: '二十年前的一个下午',
+        link: '20yearsago_wed_aftn/index.md'
+    },
+    {
         text: '梦到大C',
         link: 'dreamofc/index.md'
     },
