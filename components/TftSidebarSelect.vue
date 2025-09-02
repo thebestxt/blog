@@ -3,8 +3,6 @@ import { ElSelect, ElOption } from 'element-plus'
 import { useTft } from '../docs/game/tft/scripts/useTft'
 const tft = useTft()
 
-console.log('tft.showVersionSelect', tft.showVersionSelect)
-
 </script>
 <template>
     <div class="tft-sidebar-select-container">

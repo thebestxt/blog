@@ -14,13 +14,13 @@ import TftSidebarSelect from '../../components/TftSidebarSelect.vue'
 // import Chatroom from '../../components/chatroom.vue'
 
 import { useWebsiteLog } from "../../components/websiteLog.js"
-const websiteLog = useWebsiteLog()
 
 // import CustomCursor from '../../components/CustomCursor.vue'
 
 const router = useRouter()
 // const xtVpRouterBeforeChangeStack = ref({})
 router.onBeforeRouteChange = to => {
+    const websiteLog = useWebsiteLog()
     websiteLog.log()
     // Object.values(xtVpRouterBeforeChangeStack.value).forEach(v => {
     //     v && v(to)
@@ -49,6 +49,7 @@ router.onBeforeRouteChange = to => {
 // provide('onAfterRouteChange', onAfterRouteChange)
 
 onMounted(() => {
+    const websiteLog = useWebsiteLog()
     websiteLog.log()
 })
 
