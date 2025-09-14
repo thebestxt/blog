@@ -8,9 +8,17 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     {
         text: '面试题汇总',
         collapsed: false,
+        link: 'question_summary/frontend.md',
+        // items: [
+        //     { text: '关于：面试题汇总', link: 'question_summary/index.md' },
+        //     { text: 'web 前端', link: 'question_summary/frontend.md' }
+        // ]
+    },
+    {
+        text: '零碎记录',
+        collapsed: false,
         items: [
-            { text: '关于：面试题汇总', link: 'question_summary/index.md' },
-            { text: 'web 前端', link: 'question_summary/frontend.md' }
+            { text: 'macOS 上 zsh 终端启动耗时的问题和解决方法', link: 'zsh_startup_slow/index.md' },
         ]
     },
     {
