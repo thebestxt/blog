@@ -12,6 +12,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     //     rel: 'divide_bottom'
     // },
     {
+        text: '初秋',
+        link: 'beginofautomn/index.md'
+    },
+    {
         text: '逐渐磨损',
         link: 'fadeandfade/index.md'
     },
