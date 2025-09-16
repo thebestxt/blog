@@ -24,7 +24,6 @@ export default [
             { date: '2022.10', title: '小米12s pro 白', image: 'mi12spro.webp'},
             { date: '2022.10', title: 'iPhone 14 白', image: 'iPhone_14.webp'},
             { date: '2023.9', title: 'iPhone 15 pro 白', image: 'iPhone_15_Pro.webp'},
-            { date: '2024.10', title: 'Samsung Galaxy Z Fold5', image: 'zfold5.webp'},
         ]
     },
     {
