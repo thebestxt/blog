@@ -133,6 +133,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         items: [
             { text: '关于：记忆湖底', link: 'bottom_of_memories_lake/about/index.md' },
             { text: '过去的住处', link: 'bottom_of_memories_lake/houses/index.md' },
+            { text: '哈尼生日会活动计划', link: 'bottom_of_memories_lake/travelbeijing/index.md' },
             { text: '小区退群发言', link: 'bottom_of_memories_lake/esc_area_group/index.md' },
             { text: '互联派离职申请', link: 'bottom_of_memories_lake/esc_hlp/index.md' },
             { text: '科目二和科目三考试技巧', link: 'bottom_of_memories_lake/drive_learn_note/index.md' },
