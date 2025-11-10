@@ -41,6 +41,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
                     { text: 'CSS 属性值的计算过程', link: 'browser_render/css_calc.md' },
                     { text: 'CSS 包含块', link: 'browser_render/css_include_block.md' },
                 ]
+            },
+            {
+                text: '属性描述符', link: 'property_descriptor/',
+
             }
         ]
     },
