@@ -58,7 +58,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '元素居中', link: 'basecss/css_center' },
             { text: 'CSS 下划线动画', link: 'css_dline_anim.md' },
             { text: 'Houdini API', link: 'houdini/' },            
-            { text: '文字描边', link: 'text_shadow/' },            
+            { text: '文字描边', link: 'text_shadow/' },
+            { text: '图片边框', link: 'image_shadow/' },
         ]
     },
     {
