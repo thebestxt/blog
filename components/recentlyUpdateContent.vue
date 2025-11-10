@@ -72,6 +72,7 @@ const list = computed(() => {
     }
 
     .list {
+        flex-direction: column;
         margin-top: 20px;
 
         :deep(.el-collapse-item__header) {
