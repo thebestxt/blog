@@ -21,7 +21,7 @@ export const name: string = '温宇彤'
 export const photo = '/resume_photo.jpg'
 export const position: string = '前端开发工程师'
 export const downloadUrl: string = 'resume_xt_ow_latest.pdf'
-export const downloadFileName: string = '温宇彤_前端_6年_大连工业大学_2014-2018本科_20241008.pdf'
+export const downloadFileName: string = '温宇彤_前端_7年_大连工业大学2014-2018本科_v20251125.pdf'
 export const profile: Profile = [
     {
         key: 'qw',
@@ -126,26 +126,27 @@ export const works: WorkItem[] = [
     {
         key: 'gh',
         companyName: '毕马威信息技术服务(大连)有限公司',
-        during: [[2021, 12], [2023, 9]],
-        position: findItemFromStack(workPositions, 'vue'),
+        during: [[2021, 12], [2024, 11]],
+        position: findItemFromStack(workPositions, 'front'),
         content: '作为AMS运维组的前端技术成员，为内外部项目提供前端技术支持。包括但不限于前端技术选型、前端业务开发、前端代码优化等。',
         leaveReason: findItemFromStack(leaveReasons, 'fireme_toge')
     },
     {
-        key: 'se',
-        companyName: '独立创业',
-        during: [[2023, 9], [2024, 7]],
-        position: findItemFromStack(workPositions, 'all'),
-        content: '独立创业阶段，通过朋友介绍以及一些互联网平台，接取完整的项目。完成需求评估、工时评估、开发、调试、交付。'
+        key: 'hp',
+        companyName: '沈阳厚普科技有限公司',
+        during: [[2024, 12], [2025, 8]],
+        position: findItemFromStack(workPositions, 'front'),
+        content: '外派至南瑞集团的子公司科东，担任前端开发。负责安管平台客户端开发和维护。',
+        leaveReason: findItemFromStack(leaveReasons, 'self')
     },
     {
-        key: 'op',
-        companyName: '大连得游信息技术有限公司',
-        during: [[2024, 7], [2024, 10]],
-        position: findItemFromStack(workPositions, 'front'),
-        content: '负责公司内部的营销活动开发，内部后台管理系统开发。',
-        leaveReason: findItemFromStack(leaveReasons, 'comp_q')
-    }
+        key: 'cy',
+        companyName: '创业',
+        during: [[2025, 8], 'today'],
+        position: findItemFromStack(workPositions, 'all'),
+        content: '为企业和商家提供互联网解决方案，致力于用互联网的方式解决实际问题。'
+    },
+
 ]
 
 const skills: Skills = [
@@ -439,20 +440,6 @@ export const projects: Projects = [
         urlTitle: '年薪30W+名企offer直通车',
         url: 'https://fm.hlp.ink/user-form/996'
     },
-    // {
-    //     key: 'qp',
-    //     projectName: '定时任务和任务队列',
-    //     describe: '线索数据进入的时候会先进入任务队列，并由任务队列依次执行数据整合，以此保证数据可以有条不紊地依次处理。在中台系统中可以配置一些定时任务，定时任务同样由此任务按时执行。',
-    //     role: '后端开发',
-    //     skills: filterItemsFromStack(skills, ['php', 'es', 'wkm_cron', 'wkm_mysql', 'mysql', 'redis']),
-    // },
-    // {
-    //     key: 'wr',
-    //     projectName: '线索小程序',
-    //     describe: '与前述的表单投放页别无二致，只是以小程序的形态呈现，最终目标都是收集线索。',
-    //     role: '后端开发、小程序开发',
-    //     skills: filterItemsFromStack(skills, ['php', 'es', 'wkm_mysql', 'mysql', 'redis', 'ori-mp']),
-    // },
     {
         key: 'wt',
         projectName: '毕马威智联平台 KCC',
@@ -484,8 +471,8 @@ export const projects: Projects = [
         describe: '使用 PHP 和 Laravel 开发的博客系统，包含内容管理后台，支持文章和页面静态链接，支持自定义主题和二次开发。',
         role: '前端开发',
         skills: filterItemsFromStack(skills, ['php', 'l', 'lm', 'vue']),
-        urlTitle: 'Hikari 2 - 从前从前，有个人爱你很久',
-        url: 'https://hikari2.xtzero.me/'
+        // urlTitle: 'Hikari 2 - 从前从前，有个人爱你很久',
+        // url: 'https://hikari2.xtzero.me/'
     },
     {
         key: 'wo',
@@ -496,15 +483,15 @@ export const projects: Projects = [
         urlTitle: 'Mooncake 2023',
         url: 'https://mooncake.spca.org.hk/'
     },
-    // {
-    //     key: 'qpsl',
-    //     projectName: '悦途人 官网',
-    //     describe: '为悦途人户外开发的官网项目。使用 Anime.js 实现动画效果，使用 Nuxt.js 作为前端框架，完成前端页面的渲染工作。',
-    //     role: '独立开发',
-    //     skills: filterItemsFromStack(skills, ['nuxt', '@m', 'animejs']),
-    //     urlTitle: '悦途人 YTROUTDOOR',
-    //     url: 'http://ytroutdoor.com/'
-    // },
+    {
+        key: 'qpsl',
+        projectName: '悦途人 官网',
+        describe: '为悦途人户外开发的官网项目。使用 Anime.js 实现动画效果，使用 Nuxt.js 作为前端框架，完成前端页面的渲染工作。',
+        role: '独立开发',
+        skills: filterItemsFromStack(skills, ['nuxt', '@m', 'animejs']),
+        urlTitle: '悦途人 YTROUTDOOR',
+        url: 'http://ytroutdoor.com/'
+    },
     {
         key: 'elecdl',
         projectName: '国网辽宁大连供电公司法治工作室',
@@ -513,20 +500,11 @@ export const projects: Projects = [
         skills: filterItemsFromStack(skills, ['egg', 'ele']),
     },
     {
-        key: 'dena_act',
-        projectName: '游戏内 H5 活动页',
-        describe: '为 DeNA 旗下手游制作的一系列 H5 活动页，用户登录后读取游戏信息，进行领取礼包等动作。',
-        role: '前端开发',
-        skills: filterItemsFromStack(skills, ['vue']),
-        urlTitle: '示例：圣斗士星矢手游活动页',
-        url: 'https://h5.mbgadev.cn/seiya2/galaxy/'
-    },
-    {
-        key: 'dena_pangu',
-        projectName: '盘古中台',
-        describe: '为 DeNA 内部提供一系列功能的管理系统，包括游戏内数据操作、礼包制作于发放等',
-        role: '前端开发',
-        skills: filterItemsFromStack(skills, ['vue'])
+        key: 'xmys_mp',
+        projectName: '「指个明路」小程序',
+        describe: '为宏润浩瑞（大连）网络科技技术有限公司开发的黄历小程序，包含黄历、商城、奇门、课程等功能模块。包含前台小程序和后台管理系统。',
+        role: '技术选型，需求梳理，独立开发，服务器运维，测试和部署',
+        skills: filterItemsFromStack(skills, ['egg', 'ele', 'ori-mp']),
     }
 ]
 
