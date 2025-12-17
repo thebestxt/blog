@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 const commonAfterfix = '?from=thebestxt.cc'
 const friends = ref([
+    { title: 'SickGirl_病女', url: 'https://sickgirl.xyz/'} ,
     { title: '尘の个人博客', url: 'https://blog.mcxiaochen.top/link/'} ,
     { title: 'AW - Creative Developer Freelance - France', url: 'https://wodniack.dev/'} ,
     { title: '0xJacky', url: 'https://jackyu.cn/' },
