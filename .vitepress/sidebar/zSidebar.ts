@@ -6,11 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about',
         rel: 'divide_bottom'
     },
-    // {
-    //     text: 'QQ空间未来版',
-    //     link: 'qzone/',
-    //     rel: 'divide_bottom'
-    // },
+    {
+        text: '随时间获得权限真的是很离谱的一件事',
+        link: 'auth_with_age/index.md'
+    },
     {
         text: '初秋',
         link: 'beginofautomn/index.md'
