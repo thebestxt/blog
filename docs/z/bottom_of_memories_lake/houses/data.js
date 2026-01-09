@@ -64,11 +64,27 @@ export default [
         postcode: '116041',
     },
     {
-        title:'第一套房',
-        time: ['2022.5', '#'],
+        title:'第一个房子',
+        time: ['2022.5', '2024.12'],
         mobile: '#',
-        address: '辽宁省 大连市 甘井子区 红#街道',
-        position: '#树街###号#单元#层#号',
+        address: '辽宁省 大连市 甘井子区 红旗街道',
+        position: '柳树街156号4单元5层1号',
         postcode:'116033',
-    }
+    },
+    {
+        title:'第七个家',
+        time: ['2024.12', '2025.12'],
+        mobile: '17640160587',
+        address: '辽宁省 沈阳市 浑南区 白塔河二路',
+        position: '恒大中央广场 46号楼 1单元 2102',
+        postcode:'#',
+    },
+    {
+        title:'第二个房子',
+        time: ['2025.12', '#'],
+        mobile: '#',
+        address: '辽宁省 沈阳市 铁西区 昆明湖街道',
+        position: '友谊城 #号楼#单元#层#号',
+        postcode:'#',
+    },
 ]
