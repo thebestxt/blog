@@ -56,6 +56,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     //     ]
     // },
     {
+        text: 'Node.js 服务端',
+        collapsed: false,
+        items: [
+            { text: 'Egg.js 连接 MySQL8 失败问题', link: 'egg_mysql8/' },
+        ]
+    },
+    {
         text: 'CSS',
         collapsed: false,
         items: [
