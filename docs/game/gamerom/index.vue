@@ -50,6 +50,7 @@ const dirs = [
                 name: game.key.replaceAll(`gamerom/${v.value}/`, '').replaceAll('.zip', ''),
                 key: game.key,
                 url: `${apiHost}/blog/gamerom/log?data=${btoa(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}&mode=check`,
+                tryUrl: `${tryHost}/run/${btoa(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}`,
                 hash: game.hash,
                 fsize: game.fsize,
                 mimeType: game.mimeType
@@ -74,24 +75,26 @@ const strToBase64 = (str) => {
 
 // const apiHost = 'http://127.0.0.1:7001'
 const apiHost = 'https://mynbxuanbro.thebestxt.cc'
-const init = () => {
-    list.value = dirs.map(dir => {
-        return {
-            label: dir.label,
-            value: dir.value,
-            games: dir.games.map(game => {
-                return {
-                    name: game.key.replaceAll(`gamerom/${dir.value}/`, '').replaceAll('.zip', ''),
-                    key: game.key,
-                    url: `${apiHost}/blog/gamerom/log?data=${strToBase64(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}&mode=check`,
-                    hash: game.hash,
-                    fsize: game.fsize,
-                    mimeType: game.mimeType
-                }
-            }).filter(v => !!v.name)
-        }
-    })
-}
+const tryHost = 'http://simulator.thebestxt.cc'
+// const init = () => {
+//     list.value = dirs.map(dir => {
+//         return {
+//             label: dir.label,
+//             value: dir.value,
+//             games: dir.games.map(game => {
+//                 return {
+//                     name: game.key.replaceAll(`gamerom/${dir.value}/`, '').replaceAll('.zip', ''),
+//                     key: game.key,
+//                     url: `${apiHost}/blog/gamerom/log?data=${strToBase64(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}&mode=check`,
+//                     tryUrl: `${tryHost}/run/${strToBase64(JSON.stringify({...game, key: encodeURIComponent(game.key)}))}`,
+//                     hash: game.hash,
+//                     fsize: game.fsize,
+//                     mimeType: game.mimeType
+//                 }
+//             }).filter(v => !!v.name)
+//         }
+//     })
+// }
 
 const handleNav = (v) => {
     const top = document.getElementById(`category-title-${v.value}`).offsetTop
@@ -103,7 +106,7 @@ const handleNav = (v) => {
     })
 }
 onMounted(() => {
-    init()
+    // init()
 })
 </script>
 
@@ -121,14 +124,29 @@ onMounted(() => {
                         <th>Hash</th>
                         <th>文件大小</th>
                         <th>文件类型</th>
+                        <!-- <th v-show="[
+                            'fc_cn',
+                            'fc_nointro',
+                        ].includes(currentDir)">在线玩</th> -->
                     </tr>
                     <tr
                         v-for="(vv, kk) in v.games"
                         :key="kk">
-                        <td><a :href="vv.url" target="_blank">{{ vv.name }}</a></td>
+                        <td>
+                            <a :href="vv.url" target="_blank">{{ vv.name }}</a>
+                            <br>
+                            <a v-show="[
+                                'fc_cn',
+                                'fc_nointro',
+                            ].includes(currentDir)" :href="vv.tryUrl" target="_blank">在线玩</a>
+                        </td>
                         <td>{{ vv.hash }}</td>
                         <td>{{ vv.fsize }}</td>
                         <td>{{ vv.mimeType }}</td>
+                        <!-- <td v-show="[
+                            'fc_cn',
+                            'fc_nointro',
+                        ].includes(currentDir)"><a :href="vv.tryUrl" target="_blank">在线玩</a></td> -->
                     </tr>
                 </table>
             </el-tab-pane>

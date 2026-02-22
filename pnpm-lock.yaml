@@ -29,6 +29,9 @@ importers:
       js-sha256:
         specifier: ^0.11.0
         version: 0.11.0
+      jsnes:
+        specifier: ^1.2.1
+        version: 1.2.1
       markdown-it-mathjax3:
         specifier: ^4.3.2
         version: 4.3.2
@@ -38,6 +41,9 @@ importers:
       qiniu:
         specifier: ^7.14.0
         version: 7.14.0
+      ringbufferjs:
+        specifier: ^2.0.0
+        version: 2.0.0
       sass:
         specifier: ^1.76.0
         version: 1.77.8
@@ -1137,6 +1143,9 @@ packages:
     resolution: {integrity: sha512-wpxZs9NoxZaJESJGIZTyDEaYpl0FKSA+FB9aJiyemKhMwkxQg63h4T1KJgUGHpTqPDNRcmmYLugrRjJlBtWvRA==}
     hasBin: true
 
+  jsnes@1.2.1:
+    resolution: {integrity: sha512-Gn+lnv5B5c/TVwFSc8vzo7amiSogRyfMI9UL7VjYgKDrlTLf7GKuK2WD+t0gEcLbzh/NfMpkIlopzN/3cq760A==}
+
   json-pointer@0.6.2:
     resolution: {integrity: sha512-vLWcKbOaXlO+jvRy4qNd+TI1QUPZzfJj1tpJ3vAXDych5XJf93ftpUKe5pKCrzyIIwgBJcOcCVRUfqQP25afBw==}
 
@@ -1482,6 +1491,9 @@ packages:
 
   rfdc@1.3.1:
     resolution: {integrity: sha512-r5a3l5HzYlIC68TpmYKlxWjmOP6wiPJ1vWv2HeLhNsRZMrCkxeqxiHlQ21oXmQ4F3SiryXBHhAD7JZqvOJjFmg==}
+
+  ringbufferjs@2.0.0:
+    resolution: {integrity: sha512-GCOqTzUsTHF7nrqcgtNGAFotXztLgiePpIDpyWZ7R5I02tmfJWV+/yuJc//Hlsd8G+WzI1t/dc2y/w2imDZdog==}
 
   rollup@4.13.0:
     resolution: {integrity: sha512-3YegKemjoQnYKmsBlOHfMLVPPA5xLkQ8MHLLSw/fBrFaVkEayL51DilPpNNLq1exr98F2B1TzrV0FUlN3gWRPg==}
@@ -2898,6 +2910,8 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
+  jsnes@1.2.1: {}
+
   json-pointer@0.6.2:
     dependencies:
       foreach: 2.0.6
@@ -3256,6 +3270,8 @@ snapshots:
   require-from-string@2.0.2: {}
 
   rfdc@1.3.1: {}
+
+  ringbufferjs@2.0.0: {}
 
   rollup@4.13.0:
     dependencies:
