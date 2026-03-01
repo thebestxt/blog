@@ -10,6 +10,12 @@ export default defineConfig({
   title: "TheBestXT.cc",
   description: "thebestxt.cc",
   
+  head: [
+    [
+      'meta',
+      { name: "google-adsense-account", content: "ca-pub-7124326063252530" }
+    ]
+  ],
   srcDir: './docs',
   markdown: {
     math: true,

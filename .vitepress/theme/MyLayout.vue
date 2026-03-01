@@ -56,17 +56,6 @@ onMounted(() => {
 </script>
 
 <template>
-    <!-- 长毛象认证 -->
-    <Teleport to="head">
-        <link rel="me" href="https://m.cmx.im/@thebestxt">Mastodon</link>
-        <meta name="fediverse:creator" content="@thebestxt@m.cmx.im">
-    </Teleport>
-
-    <!-- adsence 验证 -->
-    <Teleport to="head">
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7124326063252530" crossorigin="anonymous"></script>
-    </Teleport>
-
     <envFlag />
     <!-- 自定义鼠标指针 -->
     <!-- <CustomCursor/> -->
