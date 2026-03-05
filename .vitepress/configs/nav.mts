@@ -16,7 +16,7 @@ let nav: DefaultTheme.NavItem[] = [
       { text: '开源贡献', link: '/frontend/opensource/', activeMatch: '/frontend/opensource/' },
       { text: '文档站', link: '/documents/', activeMatch: '/documents/' },
       { text: '旧博客归档', link: '/archive/', activeMatch: '/archive/' },
-      { text: '工具箱', link: '/toolbox/', activeMatch: '/toolbox/' },
+      { text: '工具箱', link: 'http://tool.thebestxt.cc/', target: '_blank' },
     ])
   },
   {

@@ -18,6 +18,8 @@ date: 2019-07-29 11:10:06
 
 ## 本站外链
 
+[IT 工具箱](http://tool.thebestxt.cc/)
+
 [每日 30 首](https://mynbxuanbro.thebestxt.cc/everyday-song/)
 
 [一个 One is all 搬运站](https://mynbxuanbro.thebestxt.cc/oneisall) | [iOS webclip 描述文件](https://mynbxuanbro.thebestxt.cc/public/oneisall/oneisall.mobileconfig)
