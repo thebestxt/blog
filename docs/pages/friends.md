@@ -17,6 +17,7 @@ date: 2019-07-29 11:10:06
 如果你希望和我交换链接，可以在[这里](/pages/about)找到我联系方式。
 
 ## 本站外链
+[Excalidraw 画板](http://tool.thebestxt.cc/)
 
 [IT 工具箱](http://tool.thebestxt.cc/)
 

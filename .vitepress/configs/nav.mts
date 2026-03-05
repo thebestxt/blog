@@ -20,6 +20,12 @@ let nav: DefaultTheme.NavItem[] = [
     ])
   },
   {
+    ...childItemGenerate('实用工具', [
+      { text: '开发工具箱 IT Tools', link: 'http://tool.thebestxt.cc/', target: '_blank' },
+      { text: '画板 Excalidraw', link: 'http://draw.thebestxt.cc/', target: '_blank' },
+    ])
+  },
+  {
     ...childItemGenerate('爱好', [
       // { text: '记录', link: '/acg_log/', activeMatch: '/acg_log/' },
       { text: '游戏房', link: '/game/about', activeMatch: '/game/' },
