@@ -39,5 +39,7 @@ let nav: DefaultTheme.NavItem[] = [
       { text: '我和二狗', link: '/pages/withergou/', activeMatch: '/pages/withergou/' },
     ])
   },
+
+  { text: '支持', link: '/buymecoffee/' },
 ]
 export default nav
