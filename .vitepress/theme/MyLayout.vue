@@ -10,7 +10,7 @@ import envFlag from '../../components/envFlag.vue'
 import TftSidebarSelect from '../../components/TftSidebarSelect.vue'
 
 // import MusicPlayer from '../../components/MusicPlayer.vue'
-// import CommentArea from '../../components/CommentArea.vue'
+import CommentArea from '../../components/CommentArea.vue'
 // import Chatroom from '../../components/chatroom.vue'
 
 import { useWebsiteLog } from "../../components/websiteLog.js"
@@ -26,27 +26,27 @@ router.onBeforeRouteChange = to => {
     //     v && v(to)
     // })
 }
-// const onBeforeRouteChange = (fn, label = null) => {
-//     if (!label) {
-//         label = SparkMD5.hash(`${Date.parse(new Date())}`)
-//     }
-//     xtVpRouterBeforeChangeStack.value[label] = fn
-// }
-// provide('onBeforeRouteChange', onBeforeRouteChange)
+const onBeforeRouteChange = (fn, label = null) => {
+    if (!label) {
+        label = SparkMD5.hash(`${Date.parse(new Date())}`)
+    }
+    xtVpRouterBeforeChangeStack.value[label] = fn
+}
+provide('onBeforeRouteChange', onBeforeRouteChange)
 
-// const xtVpRouterAfterChangeStack = ref({})
-// router.onAfterRouteChanged = to => {
-    // Object.values(xtVpRouterAfterChangeStack.value).forEach(v => {
-    //     v && v(to)
-    // })
-// }
-// const onAfterRouteChange = (fn, label = null) => {
-//     if (!label) {
-//         label = SparkMD5.hash(`${Date.parse(new Date())}`)
-//     }
-//     xtVpRouterAfterChangeStack.value[label] = fn
-// }
-// provide('onAfterRouteChange', onAfterRouteChange)
+const xtVpRouterAfterChangeStack = ref({})
+router.onAfterRouteChanged = to => {
+    Object.values(xtVpRouterAfterChangeStack.value).forEach(v => {
+        v && v(to)
+    })
+}
+const onAfterRouteChange = (fn, label = null) => {
+    if (!label) {
+        label = SparkMD5.hash(`${Date.parse(new Date())}`)
+    }
+    xtVpRouterAfterChangeStack.value[label] = fn
+}
+provide('onAfterRouteChange', onAfterRouteChange)
 
 onMounted(() => {
     const websiteLog = useWebsiteLog()
@@ -73,7 +73,7 @@ onMounted(() => {
             <!-- <MusicPlayer></MusicPlayer> -->
         </template>
         <template #doc-after>
-            <!-- <CommentArea></CommentArea> -->
+            <CommentArea></CommentArea>
         </template>
         <template #sidebar-nav-before>
             <TftSidebarSelect></TftSidebarSelect>
