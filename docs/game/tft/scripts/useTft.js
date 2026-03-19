@@ -18,15 +18,15 @@ export function useTft() {
         if (route.path.indexOf('game/tft') > -1) {
             showVersionSelect.value = true
         }
-        router.onAfterRouteChanged = to => {
-            console.log('to', to);
+        // router.onAfterRouteChanged = to => {
+        //     console.log('to', to);
             
-            if (to.indexOf('game/tft') > -1) {
-                showVersionSelect.value = true
-            } else {
-                showVersionSelect.value = false
-            }
-        }
+        //     if (to.indexOf('game/tft') > -1) {
+        //         showVersionSelect.value = true
+        //     } else {
+        //         showVersionSelect.value = false
+        //     }
+        // }
     }
 
     /**

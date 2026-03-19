@@ -36,6 +36,7 @@ provide('onBeforeRouteChange', onBeforeRouteChange)
 
 const xtVpRouterAfterChangeStack = ref({})
 router.onAfterRouteChanged = to => {
+    console.log('xtVpRouterAfterChangeStack', xtVpRouterAfterChangeStack, to)
     Object.values(xtVpRouterAfterChangeStack.value).forEach(v => {
         v && v(to)
     })

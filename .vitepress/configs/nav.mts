@@ -21,8 +21,8 @@ let nav: DefaultTheme.NavItem[] = [
   },
   {
     ...childItemGenerate('实用工具', [
-      { text: '开发工具箱 IT Tools', link: 'http://tool.thebestxt.cc/', target: '_blank' },
-      { text: '画板 Excalidraw', link: 'http://draw.thebestxt.cc/', target: '_blank' },
+      { text: '开发工具箱 IT Tools', link: 'http://tool.thebestxt.cc/', target: '_blank', activeMatch: '/tool/' },
+      { text: '画板 Excalidraw', link: 'http://draw.thebestxt.cc/', target: '_blank', activeMatch: '/draw/' },
     ])
   },
   {

@@ -14,10 +14,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'history',
         rel: 'divide_bottom'
     },
-    {
-        text: '云顶之弈图鉴',
-        link: 'tft/main'
-    },
+    // {
+    //     text: '云顶之弈图鉴',
+    //     link: 'tft/main'
+    // },
     {
         text: '茶杯头 Cuphead Wiki',
         link: 'cuphead/index/'
@@ -30,10 +30,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '黑神话悟空 全图鉴',
         link: 'wukong/'
     },
-    {
-        text: '如我所书',
-        link: 'sr/mybook/'
-    },
+    // {
+    //     text: '如我所书',
+    //     link: 'sr/mybook/'
+    // },
 ]
 
 export default sidebar
