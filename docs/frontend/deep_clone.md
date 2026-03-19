@@ -75,8 +75,6 @@ console.log(deepClone(obj))
 
 ```
 
-> 下面的函数是从[狗袋](https://www.yuque.com/yipanyangguang/hiaiql/zeg6xd#XFT7I)那复制来的
-
 ```javascript
 /**
  * @description 深拷贝函数

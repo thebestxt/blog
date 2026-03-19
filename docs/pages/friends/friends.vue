@@ -6,7 +6,7 @@ const friends = ref([
     { title: '尘の个人博客', url: 'https://blog.mcxiaochen.top/link/'} ,
     { title: 'AW - Creative Developer Freelance - France', url: 'https://wodniack.dev/'} ,
     { title: '0xJacky', url: 'https://jackyu.cn/' },
-    { title: '狗袋', url: 'https://zwx.info/' },
+    // { title: '狗袋', url: 'https://zwx.info/' },
     { title: 'Patrick Jun\'s Blog', url: 'https://www.zzboy.cn/' },
     { title: 'Sliver', url: 'https://blog.iret.xyz/' },
     { title: '茶壶', url: 'https://www.cnblogs.com/teapotpot/' },
