@@ -6,77 +6,95 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: '../',
     },
     {
-        text: '首页',
-        link: 'index',
-    },
-    {
         text: '关于：Memos 中文文档',
         link: 'about',
     },
     {
-        text: 'Memos 是什么',
+        text: 'Documentation',
         link: 'docs',
     },
+    { text: 'Getting Started', link: 'getting-started' },
     {
-        text: '安装',
-        link: 'docs/install',
+        text: 'Deploy',
         items: [
-            { text: '容器安装', link: 'docs/install/container-install' },
-            { text: '数据库驱动', link: 'docs/install/database' },
-            { text: '运行时配置', link: 'docs/install/runtime-options' },
-            { text: '升级', link: 'docs/install/upgrade' },
-            { text: '使用 HTTPS', link: 'docs/install/https' },
+            { text: 'Deploy', link: 'deploy/' },
+            { text: 'Binary', link: 'deploy/binary' },
+            { text: 'Docker', link: 'deploy/docker' },
+            { text: 'Docker Compose', link: 'deploy/docker-compose' },
+            { text: 'Build From Source', link: 'deploy/development' },
+            { text: 'Kubernetes', link: 'deploy/kubernetes' },
+            { text: 'Reverse Proxy', link: 'deploy/reverse-proxy' },
         ]
     },
     {
-        text: '开始使用',
+        text: 'Configuration',
         items: [
-            { text: '记录', link: 'docs/getting-started/memo' },
-            { text: '标签', link: 'docs/getting-started/tags' },
-            { text: '资源', link: 'docs/getting-started/resources' },
-            { text: '内容语法', link: 'docs/getting-started/content-syntax' },
-            { text: '捷径', link: 'docs/getting-started/shortcuts' },
+            { text: 'Configuration', link: 'configuration/' },
+            { text: 'Environment Variables', link: 'configuration/environment-variables' },
+            { text: 'Database', link: 'configuration/database' },
+            { text: 'Storage', link: 'configuration/storage' },
+            { text: 'Authentication', link: 'configuration/authentication' },
+            { text: 'Security', link: 'configuration/security' },
         ]
     },
     {
-        text: '高级配置',
+        text: 'Usage',
         items: [
-            { text: 'Cloudflare R2', link: 'docs/advanced-settings/cloudflare-r2' },
-            { text: '自定义样式和脚本', link: 'docs/advanced-settings/custom-style-and-script' },
-            { text: '本地存储', link: 'docs/advanced-settings/local-storage' },
-            { text: '单点登录 SSO', link: 'docs/advanced-settings/sso' },
-            { text: '钩子', link: 'docs/advanced-settings/webhook' },
+            { text: 'Usage', link: 'usage/' },
+            { text: 'Memos', link: 'usage/memos' },
+            { text: 'Attachments', link: 'usage/attachments' },
+            { text: 'Writing Markdown', link: 'usage/writing-markdown' },
+            { text: 'Tags', link: 'usage/tags' },
+            { text: 'Shortcuts', link: 'usage/shortcuts' },
+            { text: 'Sharing', link: 'usage/sharing' },
+            { text: 'Search & Archive', link: 'usage/search-archive' },
         ]
     },
     {
-        text: '安全',
+        text: 'Operations',
         items: [
-            { text: '访问令牌', link: 'docs/security/access-tokens' }
+            { text: 'Operations', link: 'operations/' },
+            { text: 'Architecture', link: 'operations/architecture' },
+            { text: 'Backup & Restore', link: 'operations/backup-restore' },
+            { text: 'Performance Tuning', link: 'operations/performance-tuning' },
         ]
     },
     {
-        text: '集成',
+        text: 'Development',
         items: [
-            { text: 'Telegram 机器人', link: 'docs/integration/telegram-bot' }
+            { text: 'Development', link: 'development/' },
+            { text: 'Setup', link: 'development/setup' },
+            { text: 'Building', link: 'development/building' },
+            { text: 'Testing', link: 'development/testing' },
+            { text: 'Contributing', link: 'development/contributing' },
         ]
     },
     {
-        text: '贡献',
+        text: 'Integrations',
         items: [
-            { text: '社区', link: 'docs/contribution/community' },
-            { text: '开发', link: 'docs/contribution/development' },
-            { text: '文档', link: 'docs/contribution/documentation' }
+            { text: 'Integrations', link: 'integrations/' },
+            { text: 'RSS', link: 'integrations/rss' },
+            { text: 'Telegram Bot', link: 'integrations/telegram-bot' },
+            { text: 'Webhooks', link: 'integrations/webhooks' },
         ]
     },
     {
-        text: '故障排除',
-        link: 'docs/troubleshooting'
+        text: 'Admin',
+        items: [
+            { text: 'Admin', link: 'admin/' },
+            { text: 'Instance Settings', link: 'admin/instance-settings' },
+            { text: 'Users & Roles', link: 'admin/users-roles' },
+            { text: 'Tokens', link: 'admin/tokens' },
+        ]
     },
     {
-        text: 'API 文档',
-        link: 'api/',
-        target: '_blank'
-    }
+        text: 'Troubleshooting',
+        items: [
+            { text: 'Troubleshooting', link: 'troubleshooting/' },
+            { text: 'Common Issues', link: 'troubleshooting/common-issues' },
+        ]
+    },
+    { text: 'FAQ', link: 'faq' },
 ]
 
 export default sidebar

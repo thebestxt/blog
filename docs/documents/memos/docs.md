@@ -1,30 +1,78 @@
-# Memos 是什么
+---
+title: Documentation
+description: Practical guides for installing, configuring, and using Memos.
+---
 
-Memos 是一个隐私优先、轻量级的笔记解决方案，可以轻松捕捉和分享你的想法。
-<!-- Memos is a privacy-first, lightweight note-taking solution that allows you to effortlessly capture and share your ideas. -->
+<script setup>
+import Card from './DocsCard.vue'
+</script>
 
+# Documentation
 
-![alt text](image.png)
+> Practical guides for installing, configuring, and using Memos.
 
-## 关键点
-<!-- ## Key points -->
+Memos is a self-hosted note-taking and knowledge base system built around plain-text Markdown, flexible visibility controls, and lightweight deployment. Start with the quickstart, then move into deployment, configuration, and daily workflows.
 
-+ **开源并免费使用：** Memos 始终坚信一个无限创造知识的未来。所有功能完全免费，你无需支付任何费用。
-<!-- + Open Source and Free to Use: Memos believes in a future where creativity knows no limits. All features are completely free, and you will never incur charges for any content. -->
-+ **轻松实现私有部署：** 使用 Docker 可以在几秒内启动你的实例。尽情享受灵活性、可扩展性，以及对数据隐私的完全掌控。
+## Popular Paths
 
-<!-- + Self-Hosting Made Easy: Set up your instance in seconds using Docker. Enjoy flexibility, scalability, and complete control over your data and privacy. -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+  <Card title="Install in 5 Minutes" href="/docs/getting-started" icon="VideoPlay">
+    Start with the fastest path to a running Memos instance.
+  </Card>
+  <Card title="Docker Deploy" href="/docs/deploy/docker" icon="Box">
+    Run Memos with the shortest production-ready container setup.
+  </Card>
+  <Card title="Docker Compose" href="/docs/deploy/docker-compose" icon="Box">
+    Use a checked-in Compose file for repeatable self-hosted deployments.
+  </Card>
+  <Card title="Reverse Proxy" href="/docs/deploy/reverse-proxy" icon="Lock">
+    Put Memos behind your public domain with TLS and proxy headers.
+  </Card>
+  <Card title="Security Setup" href="/docs/configuration/security" icon="Lock">
+    Lock down authentication, public access, and deployment defaults.
+  </Card>
+  <Card title="Backup & Restore" href="/docs/operations/backup-restore" icon="Coin">
+    Protect your notes with a clear recovery path before you need it.
+  </Card>
+  <Card title="API Reference" href="/docs/api" icon="Monitor">
+    Explore the REST and gRPC APIs for automation and integrations.
+  </Card>
+  <Card title="Webhooks" href="/docs/integrations/webhooks" icon="Link">
+    Connect Memos to the rest of your stack with event-driven workflows.
+  </Card>
+</div>
 
-+ **支持 Markdown 纯文本：** 使用纯文本创建并管理你的笔记，使用 Markdown 轻松控制格式，无需复杂的富文本编辑。
-<!-- + Plain Text with Markdown Support: Create and manage your notes in plain text, utilizing Markdown for easy formatting, without the complications of rich text editing. -->
+## Browse All Docs
 
-+ **轻松定制和共享：** 让你的笔记充满个性，并通过直观的协作功能与他人共享。
-<!-- + Effortless Customization and Sharing: Personalize your notes and share them easily with others through intuitive collaboration features. -->
-
-+ **强大的 RESTful API：** 与第三方应用程序无缝集成，并通过我们的 RESTful API 绽放新的可能。
-<!-- + Powerful RESTful API: Integrate seamlessly with third-party applications and unlock new possibilities through our RESTful API support. -->
-
-## 原版文档
-
-你可以在 [官网文档](https://www.usememos.com/docs) 和 [Github](https://github.com/usememos/memos) 查看到英文的原版文档，本站文档链接也与原版的 URL 一一对应。
-
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+  <Card title="Getting Started" href="/docs/getting-started" icon="VideoPlay">
+    Deploy Memos quickly and create your first memo.
+  </Card>
+  <Card title="Deploy" href="/docs/deploy" icon="Box">
+    Run Memos with Docker, Compose, source builds, or Kubernetes.
+  </Card>
+  <Card title="Configuration" href="/docs/configuration" icon="Setting">
+    Configure runtime flags, database, storage, authentication, and security.
+  </Card>
+  <Card title="Usage" href="/docs/usage" icon="Document">
+    Write memos in Markdown, organize with tags, and work faster with shortcuts.
+  </Card>
+  <Card title="Operations" href="/docs/operations" icon="Share">
+    Plan backups, understand architecture, and tune production performance.
+  </Card>
+  <Card title="Development" href="/docs/development" icon="Cpu">
+    Set up a local environment, build Memos, test changes, and contribute.
+  </Card>
+  <Card title="Integrations" href="/docs/integrations" icon="Extension">
+    RSS, webhooks, and community tools.
+  </Card>
+  <Card title="Admin" href="/docs/admin" icon="Lock">
+    Instance settings and user management.
+  </Card>
+  <Card title="Troubleshooting" href="/docs/troubleshooting" icon="QuestionFilled">
+    Common issues and fixes.
+  </Card>
+  <Card title="API" href="/docs/api" icon="Monitor">
+    REST and gRPC API reference.
+  </Card>
+</div>

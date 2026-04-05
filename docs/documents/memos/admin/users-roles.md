@@ -1,0 +1,15 @@
+---
+title: Users & Roles
+description: Manage users and permissions.
+---
+
+# Users & Roles
+
+> Manage users and permissions.
+
+Memos supports two roles:
+
+- Admin
+- User
+
+Admins can create users, update profiles, and manage access. The first account created during setup becomes an admin.

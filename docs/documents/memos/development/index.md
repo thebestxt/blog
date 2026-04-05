@@ -1,0 +1,29 @@
+---
+title: Development
+description: Local development workflows for contributing to Memos.
+---
+
+<script setup>
+import Card from '../DocsCard.vue'
+</script>
+
+# Development
+
+> Local development workflows for contributing to Memos.
+
+This section is for contributors and maintainers working on the Memos codebase rather than just deploying the application.
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+  <Card title="Setup" href="/docs/development/setup" icon="Settings">
+    Prepare your machine with the required languages and tools.
+  </Card>
+  <Card title="Building" href="/docs/development/building" icon="Code">
+    Produce frontend and backend builds locally.
+  </Card>
+  <Card title="Testing" href="/docs/development/testing" icon="Activity">
+    Run validation before shipping changes.
+  </Card>
+  <Card title="Contributing" href="/docs/development/contributing" icon="Github">
+    Work in a way that makes reviews and maintenance easier.
+  </Card>
+</div>

@@ -3,6 +3,7 @@ import VsCodeEstension from './vscode-extension'
 import VuePartterns from './vue-patterns'
 import VanillaPatterns from './vanilla-pattern'
 import MosC from './mos-c'
+import Memos2025 from './memos2025'
 import Memos from './memos'
 import Inquirer from './inquirer'
 
@@ -30,6 +31,10 @@ export default {
     '/documents/memos/': {
         base: '/documents/memos/',
         items: [ ...Memos ]
+    },
+    '/documents/memos2025/': {
+        base: '/documents/memos2025/',
+        items: [ ...Memos2025 ]
     },
     '/documents/inquirer/': {
         base: '/documents/inquirer/',

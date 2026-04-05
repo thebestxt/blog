@@ -1,0 +1,44 @@
+---
+title: Usage
+description: Daily workflows for writing, organizing, and finding memos.
+---
+
+<script setup>
+import Card from '../DocsCard.vue'
+</script>
+
+# Usage
+
+> Daily workflows for writing, organizing, and finding memos.
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+  <Card title="Memos" href="/docs/usage/memos" icon="FileText">
+    Create, edit, pin, and manage memo visibility.
+  </Card>
+  <Card title="Attachments" href="/docs/usage/attachments" icon="HardDrive">
+    Add screenshots, documents, and other files to your notes.
+  </Card>
+  <Card title="Writing & Markdown" href="/docs/usage/writing-markdown" icon="FileText">
+    Use GitHub Flavored Markdown inside Memos.
+  </Card>
+  <Card title="Tags" href="/docs/usage/tags" icon="Tag">
+    Organize memos with hashtags and reusable filters.
+  </Card>
+  <Card title="Shortcuts" href="/docs/usage/shortcuts" icon="Filter">
+    Save filters for fast access.
+  </Card>
+  <Card title="Sharing" href="/docs/usage/sharing" icon="Share">
+    Understand visibility, public links, and safe sharing habits.
+  </Card>
+  <Card title="Search & Archive" href="/docs/usage/search-archive" icon="Search">
+    Find memos, review archived content, and manage sharing carefully.
+  </Card>
+</div>
+
+Daily usage in Memos usually combines these pieces:
+
+- writing in Markdown
+- organizing with tags
+- filtering with saved shortcuts
+- searching by content or metadata
+- managing visibility for sharing

@@ -1,0 +1,26 @@
+---
+title: Integrations
+description: RSS feeds, webhooks, and community integrations.
+---
+
+<script setup>
+import Card from '../DocsCard.vue'
+</script>
+
+# Integrations
+
+> RSS feeds, webhooks, and community integrations.
+
+Memos includes a small set of built-in integrations and supports community projects.
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: stretch;">
+  <Card title="RSS" href="/docs/integrations/rss" icon="Rss">
+    Built-in RSS feeds for public memos.
+  </Card>
+  <Card title="Webhooks" href="/docs/integrations/webhooks" icon="Link">
+    Receive events when memos change.
+  </Card>
+  <Card title="Telegram Bot" href="/docs/integrations/telegram-bot" icon="MessageCircle">
+    Community integration for Telegram.
+  </Card>
+</div>

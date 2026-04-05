@@ -1,0 +1,37 @@
+---
+title: Configuration
+description: Configure server behavior, storage, authentication, and environment variables.
+---
+
+# Configuration
+
+> Configure server behavior, storage, authentication, and environment variables.
+
+Memos can be configured through command-line flags, `MEMOS_*` environment variables, and instance-level settings managed in the UI or API.
+
+## Common runtime settings
+
+| Flag | Environment | Purpose |
+| --- | --- | --- |
+| `--port` | `MEMOS_PORT` | HTTP port |
+| `--addr` | `MEMOS_ADDR` | bind address |
+| `--unix-sock` | `MEMOS_UNIX_SOCK` | Unix socket path |
+| `--data` | `MEMOS_DATA` | data directory |
+| `--driver` | `MEMOS_DRIVER` | database backend |
+| `--dsn` | `MEMOS_DSN` | database connection string |
+| `--instance-url` | `MEMOS_INSTANCE_URL` | public instance URL |
+| `--demo` | `MEMOS_DEMO` | demo mode |
+
+## Configuration layers
+
+- runtime flags and environment variables control server startup
+- instance settings control storage, registration, and some auth behavior
+- reverse proxy settings affect HTTPS, cookie behavior, and public URL correctness
+
+## Related topics
+
+- [Environment Variables](/docs/configuration/environment-variables)
+- [Database](/docs/configuration/database)
+- [Storage](/docs/configuration/storage)
+- [Authentication](/docs/configuration/authentication)
+- [Security](/docs/configuration/security)

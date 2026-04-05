@@ -1,0 +1,24 @@
+---
+title: RSS
+description: RSS feeds for public memos.
+---
+
+# RSS
+
+> RSS feeds for public memos.
+
+Memos exposes RSS feeds for public memos.
+
+## Explore feed
+
+```
+/explore/rss.xml
+```
+
+## User feed
+
+```
+/u/:username/rss.xml
+```
+
+The user feed contains public memos for that user.

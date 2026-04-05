@@ -5,15 +5,12 @@ layout: home
 title: Memos 中文文档
 
 hero:
-  name: "Memos 中文文档"
-  tagline: 轻松捕捉和分享你的想法
-  image:
-    src: /memos/image-1.png
-    alt: Memos
+  name: "Memos 中文文档 \nCapture freely.\nOwn completely"
+  tagline: A private timeline for your thoughts. <br/>Self-hosted, Markdown-native, <br/>and built to stay out of your way..
   actions:
     - theme: brand
       text: 开始
-      link: /documents/memos/docs.html
+      link: /documents/memos/getting-started
     - theme: alt
       text: Memos 官网
       link: https://www.usememos.com/
@@ -23,20 +20,48 @@ hero:
     - theme: alt
       text: 在线体验
       link: https://demo.usememos.com/
-      
-features:
-  - title: ✨ 开源、免费
-    details: Memos 始终坚信一个无限创造知识的未来。所有功能完全免费，你无需支付任何费用。
-  - title: 📃 轻松实现私有部署
-    details: 使用 Docker 可以在几秒内启动你的实例。尽情享受灵活性、可扩展性，以及对数据隐私的完全掌控。
-  - title: 🐱 支持 Markdown
-    details: 使用纯文本创建并管理你的笔记，使用 Markdown 轻松控制格式，无需复杂的富文本编辑。
-  - title: 强大的 RESTful API
-    details: 与第三方应用程序无缝集成，并通过我们的 RESTful API 绽放新的可能。
 ---
 
-<style>
-  .VPImage.image-src[alt="Memos"] {
-    width: 40%;
-  }
-</style>
+# Memos 中文文档
+
+
+## Start with the pages that explain the product plainly.
+
+Documentation, release notes, product context, and practical entry points for people evaluating Memos for real use.
+
+## Why Memos?
+
+A focused tool for quick capture, plain-text notes, and long-term control over your own data.
+
+## Who Uses Memos?
+
+Developers, writers, self-hosters, and anyone who wants a faster way to save a thought.
+
+[Explore All Use Cases](https://usememos.com/use-cases)
+
+## Built Together, in the Open
+
+Community-driven from day one. Every contributor shapes what Memos becomes.
+
++ 57K+ Github Stars
+
++ 370+ Contributors
+
++ 8.5M+ Docker Pulls
+
++ 80+ Releases
+
+## One Command. Running in Minutes.
+
+A single Docker command gets you from zero to capturing thoughts.
+
+[View all deployment options→](./getting-started)
+
+## Supported by people who want Memos to last.
+
+A small group of sponsors helps keep the project shipping, documented, and available to everyone.
+
+## Type. Save. Done.
+
+A browser-based scratchpad for when you just need to write something down. It stores locally and can sync to Memos when you are ready.
+
