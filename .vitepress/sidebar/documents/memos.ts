@@ -10,88 +10,88 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'about',
     },
     {
-        text: 'Documentation',
+        text: '文档导航',
         link: 'docs',
     },
-    { text: 'Getting Started', link: 'getting-started' },
+    { text: '快速开始', link: 'getting-started' },
     {
-        text: 'Deploy',
+        text: '部署',
         items: [
-            { text: 'Deploy', link: 'deploy/' },
-            { text: 'Binary', link: 'deploy/binary' },
+            { text: '部署', link: 'deploy/' },
+            { text: '二进制', link: 'deploy/binary' },
             { text: 'Docker', link: 'deploy/docker' },
             { text: 'Docker Compose', link: 'deploy/docker-compose' },
-            { text: 'Build From Source', link: 'deploy/development' },
-            { text: 'Kubernetes', link: 'deploy/kubernetes' },
-            { text: 'Reverse Proxy', link: 'deploy/reverse-proxy' },
+            { text: '从源代码构建', link: 'deploy/development' },
+            { text: 'K8s', link: 'deploy/kubernetes' },
+            { text: '反向代理', link: 'deploy/reverse-proxy' },
         ]
     },
     {
-        text: 'Configuration',
+        text: '配置',
         items: [
-            { text: 'Configuration', link: 'configuration/' },
-            { text: 'Environment Variables', link: 'configuration/environment-variables' },
-            { text: 'Database', link: 'configuration/database' },
-            { text: 'Storage', link: 'configuration/storage' },
-            { text: 'Authentication', link: 'configuration/authentication' },
-            { text: 'Security', link: 'configuration/security' },
+            { text: '配置', link: 'configuration/' },
+            { text: '环境变量', link: 'configuration/environment-variables' },
+            { text: '数据库', link: 'configuration/database' },
+            { text: '存储', link: 'configuration/storage' },
+            { text: '认证', link: 'configuration/authentication' },
+            { text: '安全', link: 'configuration/security' },
         ]
     },
     {
-        text: 'Usage',
+        text: '使用',
         items: [
-            { text: 'Usage', link: 'usage/' },
+            { text: '使用', link: 'usage/' },
             { text: 'Memos', link: 'usage/memos' },
-            { text: 'Attachments', link: 'usage/attachments' },
-            { text: 'Writing Markdown', link: 'usage/writing-markdown' },
-            { text: 'Tags', link: 'usage/tags' },
-            { text: 'Shortcuts', link: 'usage/shortcuts' },
-            { text: 'Sharing', link: 'usage/sharing' },
-            { text: 'Search & Archive', link: 'usage/search-archive' },
+            { text: '附件', link: 'usage/attachments' },
+            { text: '写 Markdown', link: 'usage/writing-markdown' },
+            { text: '标签', link: 'usage/tags' },
+            { text: '捷径', link: 'usage/shortcuts' },
+            { text: '分享', link: 'usage/sharing' },
+            { text: '搜索和归档', link: 'usage/search-archive' },
         ]
     },
     {
-        text: 'Operations',
+        text: '运维',
         items: [
-            { text: 'Operations', link: 'operations/' },
-            { text: 'Architecture', link: 'operations/architecture' },
-            { text: 'Backup & Restore', link: 'operations/backup-restore' },
-            { text: 'Performance Tuning', link: 'operations/performance-tuning' },
+            { text: '运维', link: 'operations/' },
+            { text: '架构', link: 'operations/architecture' },
+            { text: '备份和恢复', link: 'operations/backup-restore' },
+            { text: '性能优化', link: 'operations/performance-tuning' },
         ]
     },
     {
-        text: 'Development',
+        text: '开发',
         items: [
-            { text: 'Development', link: 'development/' },
-            { text: 'Setup', link: 'development/setup' },
-            { text: 'Building', link: 'development/building' },
-            { text: 'Testing', link: 'development/testing' },
-            { text: 'Contributing', link: 'development/contributing' },
+            { text: '开发', link: 'development/' },
+            { text: '安装', link: 'development/setup' },
+            { text: '构建', link: 'development/building' },
+            { text: '测试', link: 'development/testing' },
+            { text: '贡献', link: 'development/contributing' },
         ]
     },
     {
-        text: 'Integrations',
+        text: '集成',
         items: [
-            { text: 'Integrations', link: 'integrations/' },
+            { text: '集成', link: 'integrations/' },
             { text: 'RSS', link: 'integrations/rss' },
-            { text: 'Telegram Bot', link: 'integrations/telegram-bot' },
-            { text: 'Webhooks', link: 'integrations/webhooks' },
+            { text: 'Telegram 机器人', link: 'integrations/telegram-bot' },
+            { text: '钩子', link: 'integrations/webhooks' },
         ]
     },
     {
-        text: 'Admin',
+        text: '管理',
         items: [
-            { text: 'Admin', link: 'admin/' },
-            { text: 'Instance Settings', link: 'admin/instance-settings' },
-            { text: 'Users & Roles', link: 'admin/users-roles' },
+            { text: '管理', link: 'admin/' },
+            { text: '实例设置', link: 'admin/instance-settings' },
+            { text: '用户和角色', link: 'admin/users-roles' },
             { text: 'Tokens', link: 'admin/tokens' },
         ]
     },
     {
-        text: 'Troubleshooting',
+        text: '故障排查',
         items: [
-            { text: 'Troubleshooting', link: 'troubleshooting/' },
-            { text: 'Common Issues', link: 'troubleshooting/common-issues' },
+            { text: '故障排查', link: 'troubleshooting/' },
+            { text: '常见问题', link: 'troubleshooting/common-issues' },
         ]
     },
     { text: 'FAQ', link: 'faq' },

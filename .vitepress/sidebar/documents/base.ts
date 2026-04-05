@@ -15,7 +15,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         items: [
             { text: 'Vue 设计模式', link: 'vue-patterns/about' },
             { text: '《C 语言入门代码书》', link: 'mos-c/about' },
-            { text: 'Memos 中文文档', link: 'memos/index' },
+            {
+                text: 'Memos',
+                items: [
+                    { text: 'Memos 中文文档', link: 'memos/index' },
+                    { text: 'Memos 中文文档 2025', link: 'memos2025/index' }
+                ]
+            },
         ]
     },
     {

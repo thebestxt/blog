@@ -1,7 +1,5 @@
 # 关于：Memos 中文文档
 
-<img style="width: 200px; margin: 20px 0;" src="/memos/image-1.png" />
-
 ### 欢迎！
 
 你好！欢迎阅读我翻译的文档，能帮助到你是我的荣幸。
