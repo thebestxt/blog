@@ -6,6 +6,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: '../',
     },
     {
+        text: 'Memos 中文文档',
+        link: './',
+    },
+    {
         text: '关于：Memos 中文文档',
         link: 'about',
     },
