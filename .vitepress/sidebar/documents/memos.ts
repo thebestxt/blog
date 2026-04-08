@@ -45,9 +45,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '使用',
         items: [
             { text: '使用', link: 'usage/' },
-            { text: 'Memos', link: 'usage/memos' },
+            { text: '笔记', link: 'usage/memos' },
             { text: '附件', link: 'usage/attachments' },
-            { text: '写 Markdown', link: 'usage/writing-markdown' },
+            { text: 'Markdown 写作', link: 'usage/writing-markdown' },
             { text: '标签', link: 'usage/tags' },
             { text: '捷径', link: 'usage/shortcuts' },
             { text: '分享', link: 'usage/sharing' },
