@@ -20,8 +20,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     { text: '快速开始', link: 'getting-started' },
     {
         text: '部署',
+        link: 'deploy/',
         items: [
-            { text: '部署', link: 'deploy/' },
             { text: '二进制', link: 'deploy/binary' },
             { text: 'Docker', link: 'deploy/docker' },
             { text: 'Docker Compose', link: 'deploy/docker-compose' },
@@ -32,8 +32,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '配置',
+        link: 'configuration/',
         items: [
-            { text: '配置', link: 'configuration/' },
             { text: '环境变量', link: 'configuration/environment-variables' },
             { text: '数据库', link: 'configuration/database' },
             { text: '存储', link: 'configuration/storage' },
@@ -43,8 +43,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '使用',
+        link: 'usage/',
         items: [
-            { text: '使用', link: 'usage/' },
             { text: '笔记', link: 'usage/memos' },
             { text: '附件', link: 'usage/attachments' },
             { text: 'Markdown 写作', link: 'usage/writing-markdown' },
@@ -56,8 +56,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '运维',
+        link: 'operations/',
         items: [
-            { text: '运维', link: 'operations/' },
             { text: '架构', link: 'operations/architecture' },
             { text: '备份和恢复', link: 'operations/backup-restore' },
             { text: '性能优化', link: 'operations/performance-tuning' },
@@ -65,8 +65,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '开发',
+        link: 'development/',
         items: [
-            { text: '开发', link: 'development/' },
             { text: '安装', link: 'development/setup' },
             { text: '构建', link: 'development/building' },
             { text: '测试', link: 'development/testing' },
@@ -75,8 +75,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '集成',
+        link: 'integrations/',
         items: [
-            { text: '集成', link: 'integrations/' },
             { text: 'RSS', link: 'integrations/rss' },
             { text: 'Telegram 机器人', link: 'integrations/telegram-bot' },
             { text: '钩子', link: 'integrations/webhooks' },
@@ -84,8 +84,8 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '管理',
+        link: 'admin/',
         items: [
-            { text: '管理', link: 'admin/' },
             { text: '实例设置', link: 'admin/instance-settings' },
             { text: '用户和角色', link: 'admin/users-roles' },
             { text: 'Tokens', link: 'admin/tokens' },
