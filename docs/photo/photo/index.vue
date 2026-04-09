@@ -43,7 +43,7 @@ const toggleLeftFraw = () => showLeftDraw.value = !showLeftDraw.value
 const showRightDraw = ref(true)
 const toggleRightDraw = () => showRightDraw.value = !showRightDraw.value
 
-const fit = ref('cover')
+const fit = ref('contain')
 const fitOptions = ref(['cover', 'contain', 'fill', 'none', 'scale-down'])
 const fitPosition = ref('center')
 const fitPositionOptions = ref(['center', 'left', 'right', 'top', 'bottom'])
