@@ -5,15 +5,15 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '技术学习笔记 - 前言',
         link: 'frontend/'
     },
-    {
-        text: '面试题汇总',
-        collapsed: false,
-        link: 'question_summary/frontend.md',
-        // items: [
-        //     { text: '关于：面试题汇总', link: 'question_summary/index.md' },
-        //     { text: 'web 前端', link: 'question_summary/frontend.md' }
-        // ]
-    },
+    // {
+    //     text: '面试题汇总',
+    //     collapsed: false,
+    //     link: 'question_summary/frontend.md',
+    //     items: [
+    //         { text: '关于：面试题汇总', link: 'question_summary/index.md' },
+    //         { text: 'web 前端', link: 'question_summary/frontend.md' }
+    //     ]
+    // },
     {
         text: '零碎记录',
         collapsed: false,
