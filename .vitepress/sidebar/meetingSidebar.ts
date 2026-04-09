@@ -10,11 +10,20 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'intro/'
     },
     {
+        text: '2026-04 春季找工作',
+        collapsed: false,
+        items: [
+            { text: '2026-04 亚康万纬 电网 前端', link: 'yakang/index.md' },
+            { text: '2026-04 思美 电网 前端', link: 'shanggu/index.md' },
+            { text: '2026-03 法朝律师 技术合伙人', link: 'fachao/index.md' },
+        ]
+    },
+    {
         text: '2024-09 公司解散后找工作',
         collapsed: false,
         items: [
             { text: '2024-11 沈阳 东软汉枫 前端', link: 'neosoft_hf/index.md' },
-            { text: '2024-10 沈阳 科东 前端', link: 'sy_houpu/index.md' },
+            { text: '2024-10 沈阳 厚普 科东 前端', link: 'sy_houpu/index.md' },
             { text: '2024-10 大连 出口成章 前端', link: 'chukou/index.md' },
             { text: '2024-10 大连 DEX 全栈偏前端', link: 'dex/index.md' },
         ]
