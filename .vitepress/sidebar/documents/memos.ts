@@ -88,13 +88,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         items: [
             { text: '实例设置', link: 'admin/instance-settings' },
             { text: '用户和角色', link: 'admin/users-roles' },
-            { text: 'Tokens', link: 'admin/tokens' },
+            { text: '令牌', link: 'admin/tokens' },
         ]
     },
     {
         text: '故障排查',
+        link: 'troubleshooting/',
         items: [
-            { text: '故障排查', link: 'troubleshooting/' },
             { text: '常见问题', link: 'troubleshooting/common-issues' },
         ]
     },
