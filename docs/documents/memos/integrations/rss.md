@@ -1,24 +1,29 @@
 ---
 title: RSS
-description: RSS feeds for public memos.
+description: 公开笔记的 RSS 源
 ---
 
 # RSS
 
-> RSS feeds for public memos.
+<!-- > RSS feeds for public memos. -->
+> 公共笔记的 RSS 源
 
-Memos exposes RSS feeds for public memos.
+<!-- Memos exposes RSS feeds for public memos. -->
+Memos 提供公开笔记的 RSS 源。
 
-## Explore feed
+<!-- ## Explore feed -->
+## 浏览源
 
 ```
 /explore/rss.xml
 ```
 
-## User feed
+<!-- ## User feed -->
+## 用户源
 
 ```
 /u/:username/rss.xml
 ```
 
-The user feed contains public memos for that user.
+<!-- The user feed contains public memos for that user. -->
+用户源包含该用户的全部公开笔记。
