@@ -1,5 +1,7 @@
 # DEX 德希 
 
+> 2024-10 
+
 ## JD
 ![alt text](De.png)
 

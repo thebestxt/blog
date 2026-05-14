@@ -4,6 +4,8 @@ outline: [2, 3]
 
 # 厚仁科技 出口成章
 
+> 2024-10 
+
 ## JD
 ![alt text](<scrollingscreenshot 2.png>)
 
