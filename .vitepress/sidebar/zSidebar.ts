@@ -7,6 +7,10 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         rel: 'divide_bottom'
     },
     {
+        text: '心境',
+        link: 'myheart/index.md'
+    },
+    {
         text: '随时间获得权限真的是很离谱的一件事',
         link: 'auth_with_age/index.md'
     },
