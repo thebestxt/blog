@@ -97,7 +97,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '跨域方式', link: 'basejs/cors' },            
             { text: 'CommonJS 导出结果', link: 'commonjs/' },            
             { text: '对象转原始类型规则', link: 'object2Origin/' },            
-
         ]
     },
     {
@@ -123,7 +122,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '记一次小程序伴随换服务器和数据库迁移的新版上线', link: 'calendar_v2_upgrade/' },
             { text: '小程序中使用 Pinia 统一加载 CDN 中的素材', link: 'mpCdnPinia/' },
             { text: '从原生小程序向 VueMini 迁移', link: 'regularMp2VueMini/' },
-
+            { text: '使用 SVG 在前端简单作图', link: 'svg_draw/' },
         ]
     },
     {
