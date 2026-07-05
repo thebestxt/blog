@@ -14,17 +14,18 @@ import CommentArea from '../../components/CommentArea.vue'
 // import Chatroom from '../../components/chatroom.vue'
 
 import { useWebsiteLog } from "../../components/websiteLog.js"
+import { ElWatermark } from 'element-plus'
 
 // import CustomCursor from '../../components/CustomCursor.vue'
 
 const router = useRouter()
-// const xtVpRouterBeforeChangeStack = ref({})
+const xtVpRouterBeforeChangeStack = ref({})
 router.onBeforeRouteChange = to => {
     const websiteLog = useWebsiteLog()
     websiteLog.log()
-    // Object.values(xtVpRouterBeforeChangeStack.value).forEach(v => {
-    //     v && v(to)
-    // })
+    Object.values(xtVpRouterBeforeChangeStack.value).forEach(v => {
+        v && v(to)
+    })
 }
 const onBeforeRouteChange = (fn, label = null) => {
     if (!label) {
@@ -66,20 +67,22 @@ onMounted(() => {
     <template v-if="$frontmatter.layout === 'free'">
         <Content></Content>
     </template>
-    <Layout v-else>
-    <!-- <template #nav-bar-content-after>
-      <ElButton type="primary" size="small">登录 thebestxt.cc</ElButton>
-    </template> -->
-        <template #nav-bar-content-after>
-            <!-- <MusicPlayer></MusicPlayer> -->
-        </template>
-        <template #doc-after>
-            <CommentArea></CommentArea>
-        </template>
-        <template #sidebar-nav-before>
-            <TftSidebarSelect></TftSidebarSelect>
-        </template>
-    </Layout>
+    <ElWatermark content="TheBestXT.cc" v-else>
+        <Layout >
+        <!-- <template #nav-bar-content-after>
+          <ElButton type="primary" size="small">登录 thebestxt.cc</ElButton>
+        </template> -->
+            <template #nav-bar-content-after>
+                <!-- <MusicPlayer></MusicPlayer> -->
+            </template>
+            <template #doc-after>
+                <CommentArea></CommentArea>
+            </template>
+            <template #sidebar-nav-before>
+                <TftSidebarSelect></TftSidebarSelect>
+            </template>
+        </Layout>
+    </ElWatermark>
 </template>
 <style lang="scss">
 .VPImage.image-src {
