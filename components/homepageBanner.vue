@@ -31,17 +31,17 @@ onMounted(() => {
                 开始阅读
                 <ElIcon><ArrowRight></ArrowRight></ElIcon>
             </ElButton>
-            <ElButton class="btn-item" link round color="#2c49a5" size="large" :icon="User" @click="handleJump('/pages/about')">
+            <ElButton class="btn-item btn-link" link round color="#2c49a5" size="large" :icon="User" @click="handleJump('/pages/about')">
                 关于我：XT
             </ElButton>
         </div>
         
         <div class="btns links">
-            <ElButton class="btn-item" link round color="#2c49a5" size="large" :icon="Medal" @click="handleJump('/frontend/opensource/')">开源贡献</ElButton>
-            <ElButton class="btn-item" link round color="#2c49a5" size="large" :icon="SwitchFilled" @click="handleJump('/game/about')">游戏房</ElButton>
+            <ElButton class="btn-item btn-link" link round color="#2c49a5" size="large" :icon="Medal" @click="handleJump('/frontend/opensource/')">开源贡献</ElButton>
+            <ElButton class="btn-item btn-link" link round color="#2c49a5" size="large" :icon="SwitchFilled" @click="handleJump('/game/about')">游戏房</ElButton>
             <!-- <ElButton class="btn-item" link round color="var(--vp-c-brand-1)" size="large" :icon="Picture" @click="handleJump('/photo/photo/')">摄影站</ElButton> -->
-            <ElButton class="btn-item" link round color="#2c49a5" size="large" :icon="Link" @click="handleJump('/pages/friends')">友情链接</ElButton>
-            <ElButton class="btn-item" link round color="#2c49a5" size="large" :icon="Guide" @click="handleJump('/pages/children')">作品站</ElButton>
+            <ElButton class="btn-item btn-link" link round color="#2c49a5" size="large" :icon="Link" @click="handleJump('/pages/friends')">友情链接</ElButton>
+            <ElButton class="btn-item btn-link" link round color="#2c49a5" size="large" :icon="Guide" @click="handleJump('/pages/children')">作品站</ElButton>
         </div>
 
         <div class="footer" v-html="footer.message + footer.copyright"></div>
@@ -101,6 +101,9 @@ onMounted(() => {
         }
         .btn-item:nth-of-type(2) {
             margin-left: 20px;
+        }
+        .btn-item.btn-link {
+            color: #2c49a5;
         }
     }
     .footer {
