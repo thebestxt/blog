@@ -5,23 +5,22 @@ title|作品站
 datetime|2019-07-06 17:48:24
 -->
 
-作品站中收录了一些业余时间里做的小项目，有的是个人项目，有的是给朋友做的项目，有的是为了好玩。
 
-## 项目
+## 项目案例
+
+
+
+## 个人项目
 
 [我的博客](https://thebestxt.cc)
 
 [Hikari：一个简洁、高效、可定制的博客框架](https://github.com/thebestxt/hikari)
 
-[Hikari 2](https://gitee.com/thebestxt/hikari2)
+[Hikari 2](https://gitee.com/xtzero/hikari2)
 
 [荧光灯牌](https://github.com/thebestxt/lightBoard)
 
-[大学印象2020：返利卡后台、商家后台、课表、七牛云demo、语音播报demo](https://github.com/thebestxt/dxever2020)
-
 [第五人格密室逃脱 展示页面和后台管理](https://github.com/thebestxt/escape)
-
-[自动填报大学印象的健康情况](https://github.com/thebestxt/autoHealthyReportForDxever)
 
 [寄一个明信片](https://github.com/thebestxt/xtPostcard_Share)
 
@@ -35,23 +34,13 @@ datetime|2019-07-06 17:48:24
 
 [软件站](https://github.com/thebestxt/software)
 
-[我的毕设](https://github.com/thebestxt/xtFinalDesign)
+[我的毕业设计](https://github.com/thebestxt/xtFinalDesign)
 
-[一个给别人做的毕设](https://github.com/thebestxt/dressUpAsMeituan)
+[给别人做的毕业设计](https://github.com/thebestxt/dressUpAsMeituan)
 
-[fool driver 学车网站](https://github.com/thebestxt/driver)
+[FoolDriver 学车网站](https://github.com/thebestxt/driver)
 
 喵爪小程序| [gitee](https://gitee.com/forever_pet)
-
-## 工具
-
-[php+github自动部署](https://github.com/thebestxt/xtGithubWeebhookCi.php)
-
-## 自己写的文档
-
-[xtCBook](https://github.com/thebestxt/xtCBook) | [已归档到文档站](/documents/mos-c/about.html)
-
-[xtPHPBook](https://github.com/thebestxt/xtPHPBook)
 
 ## 手绘作品集
 
@@ -59,28 +48,28 @@ datetime|2019-07-06 17:48:24
 
 ## 微信表情
 
-[表情形象：白猫大C](http://weixin.qq.com/jumpemoticonstore?token=AAshJxQFAAABAAAAAAC0W2n__Nf0ntSOSaYRaRAAAABQfF0uS5S5suWyaDJKBpGH-qyTZpV08WE_51m8vuHwUwMBAQBOL0pwEiUaj_YljGHd7uXWZut9YVFVmNCZWEC9An9Ynj-u0L2Q9xOnYDUS09JhQNPLx8tORNlPtG9Qj7QNiw)
+[表情形象：白猫大C](http://weixin.qq.com/jumpemoticonstore?token=AAshJxQFAAABAAAAAADj7YjAaV_mwQN-EJJ1ahAAAABQfF0uS5S5suWyaDJKBpGHX6-bgHPo70P5ZU4WabJv13A4c0Ot9YqCfQac1BrwhCg5Z6LLVQCK_iXoil83ykhbCMmXrY1xiWsRum88JhUuJR-tEx9wbOk0gbLBL7nVoxq7jA)
 
 [表情形象：橘猫王密凯](http://weixin.qq.com/jumpemoticonstore?token=AAshJxQFAAABAAAAAAB9Zir0UU9osJH4VaYRaRAAAABQfF0uS5S5suWyaDJKBpGHCkCi22b4hweV_EgnxvDEb-P3si7n--XHmaiugcoySMCrSRB97UukstiZwcYtV3gHuVFczgf35qMbNUtSxwOMCLZmXu3_MTuTDsv2K3t069Fj)
 
 [表情形象：黄金橘狗麦迪](http://weixin.qq.com/jumpemoticonstore?token=AAshJxQFAAABAAAAAAD7uMU4vygdLqz4FqYRaRAAAABQfF0uS5S5suWyaDJKBpGHSuhtT2gFdsrmoRbknxcAPja7JRROu1kaNI4ozLHpekHRJ7AF-OaOABn-tHxbNjDmX7j2YFd3tdWZSZR5PKoTvvjlGjl0zs4lvpYr-Zg2XwJ_)
 
-[白猫大C](https://w.url.cn/s/AVPyTsQ)
+[白猫大C](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/OLsyGKwavwLhRAOuGOTmk23tjRFrhKb/ECOMYiXjYy3NkHPj88XNTLJG9F4ho6618=)
 
-[白猫大C春困篇](https://w.url.cn/s/AAv2W3B)
+[白猫大C春困篇](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/MryeWrYizyhrTr1bnGRpp1VdF9KA7zV+zZc4D4KMO75LqNu94b5kr6Dwh2Htzv1Us=)
 
-[白猫大C新家篇](https://w.url.cn/s/ApWl62R)
+[白猫大C新家篇](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/PP6Iv1ir9EqQU61p2tUHLjbQi864hfi7YQ9/trcEyH+qAXbZppHZjyo3dUPYC8dgY=)
 
-[白猫大C与二狗弟弟](https://w.url.cn/s/ArGO0gK)
+[白猫大C与二狗弟弟](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/MkYaOXTo7mV230/U6IWIX0oowgQU/sEV1vjXy9+X9o4+Ngj39Iu0wQNp+RyV4z/EA=)
 
-[橘猫王密凯 Mickey](https://w.url.cn/s/AVpyBjT)
+[橘猫王密凯 Mickey](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/PyVlFcaWnItw4NQ3TkeTDAVe2WtMfyjySHwL7kj0mGK2CZzvit6S7BDmcA5Kt0x88=)
 
-[王密凯的宇宙旅行](https://w.url.cn/s/AKuCstl)
+[王密凯的宇宙旅行](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/MkrwZtYcVOIgwWzQoIgaTKvwbQWvU5oIdE2T4WOwwtHU4rjE3l+e55Yn67b8b8wP8=)
 
-[白猫大C飞扑篇](https://w.url.cn/s/AzuK2wk)
+[白猫大C飞扑篇](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/P8uP1DMCTLVW2imLrFfeJTd8exFckLEwprW8HkIGntblnr3gqvGb4ekaZn3ejDh3I=)
 
-[黄金橘狗麦迪](https://w.url.cn/s/AgcM74U)
+[黄金橘狗麦迪](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/OjBR2otFS8DgpIsMjnktEoN61KxZhQS+XlJ5Ed9hp5WdsVqVC0IXRF0OcIRa9wR24=)
 
-[王密凯的午后时光](https://w.url.cn/s/AIpwLvT)
+[王密凯的午后时光](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/OzhLVGQvIKSY1JGD7MbQ5nYwjms0T9QYcREtcyFnQabS8lkhgYWUPwefJ5xjKvmNk=)
 
-[橘狗麦迪的朋友圈](https://w.url.cn/s/APxiCjc)
+[橘狗麦迪的朋友圈](https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/P5QpsS8uZ1ydHd20YB5hPxLbqOX/i9tnAYTRN0gL3/gsgr2Sd24UDAV0mfX4NI6yc=)

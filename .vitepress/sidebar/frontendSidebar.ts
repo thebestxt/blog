@@ -123,6 +123,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
             { text: '小程序中使用 Pinia 统一加载 CDN 中的素材', link: 'mpCdnPinia/' },
             { text: '从原生小程序向 VueMini 迁移', link: 'regularMp2VueMini/' },
             { text: '使用 SVG 在前端简单作图', link: 'svg_draw/' },
+            { text: '记一次小程序的生产事故和数据库迁移', link: 'calendar_v4_migration/' },
         ]
     },
     {
