@@ -12,7 +12,7 @@ main:
       stages:
         - name: install pnpm
           script:
-            - npm install pnpm -g
+            - npm install -g pnpm@9
         - name: install project
           script:
             - pnpm install
