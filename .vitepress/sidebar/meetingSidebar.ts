@@ -10,11 +10,12 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         link: 'intro/'
     },
     {
-        text: '2026-4 春季找工作',
+        text: '2026 找工作',
         collapsed: false,
         items: [
             { text: '新加坡 远程 micro1 Frontend Developer (Vue.js)', link: 'micro1/vue.md' },
             { text: '新加坡 远程 micro1 Frontend Developer (HTML, CSS)', link: 'micro1/front-end.md' },
+            { text: '沈鼓集团 前端', link: 'shengu/index.md' },
             { text: '亚康万纬 电网 前端', link: 'yakang/index.md' },
             { text: '思美 电网 前端', link: 'shanggu/index.md' },
             { text: '法朝律师 技术合伙人', link: 'fachao/index.md' },
