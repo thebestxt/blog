@@ -6,6 +6,7 @@ import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
 import { ElDialog, ElDrawer } from 'element-plus'
 
+import GuideFlowEdge from './GuideFlowEdge.vue'
 import GuideFlowGroup from './GuideFlowGroup.vue'
 import GuideFlowNode from './GuideFlowNode.vue'
 import { graphToFlow } from './guideFlowchartLayout.js'
@@ -129,6 +130,9 @@ const popupBind = computed(() => (
         @node-click="onNodeClick"
         @edge-click="onEdgeClick"
       >
+        <template #edge-smoothstep="edgeProps">
+          <GuideFlowEdge v-bind="edgeProps" />
+        </template>
         <template #node-screenshot="nodeProps">
           <GuideFlowNode v-bind="nodeProps" />
         </template>

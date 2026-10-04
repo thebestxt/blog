@@ -162,8 +162,125 @@ export function graphToFlow(graph) {
 
   return {
     nodes: [...laidOuter, ...childNodes],
-    edges: flowEdges,
+    edges: routeOuterEdges(laidOuter, flowEdges),
   }
+}
+
+const EDGE_CLEARANCE = 18
+const HANDLE_GAP = 20
+
+function routeOuterEdges(nodes, edges) {
+  const boxes = nodes.map(nodeBox)
+  const byId = new Map(boxes.map((box) => [box.id, box]))
+
+  return edges.map((edge) => {
+    const source = byId.get(edge.source)
+    const target = byId.get(edge.target)
+    if (!source || !target) {
+      return edge
+    }
+    const centerX = chooseBendX(
+      source,
+      target,
+      boxes.filter((box) => box.id !== source.id && box.id !== target.id),
+    )
+    if (centerX == null) {
+      return edge
+    }
+    return {
+      ...edge,
+      data: {
+        ...edge.data,
+        centerX,
+      },
+    }
+  })
+}
+
+function nodeBox(node) {
+  const width = Number(node.width) || NODE_WIDTH
+  const height = Number(node.height) || NODE_HEIGHT
+  return {
+    id: node.id,
+    x: node.position.x,
+    y: node.position.y,
+    r: node.position.x + width,
+    b: node.position.y + height,
+  }
+}
+
+function chooseBendX(source, target, obstacles) {
+  const sourceX = source.r
+  const sourceY = (source.y + source.b) / 2
+  const targetX = target.x
+  const targetY = (target.y + target.b) / 2
+  const toward = targetX >= sourceX ? 1 : -1
+  const mid = (sourceX + targetX) / 2
+  if (bendIsClear(mid, sourceX, sourceY, targetX, targetY, obstacles)) {
+    return null
+  }
+
+  const candidates = [
+    bendBeforeObstacle(sourceX, sourceY, targetX, toward, obstacles),
+    targetX - toward * (HANDLE_GAP + EDGE_CLEARANCE),
+  ]
+  for (const box of obstacles) {
+    candidates.push(box.x - EDGE_CLEARANCE)
+    candidates.push(box.r + EDGE_CLEARANCE)
+  }
+
+  for (const centerX of candidates) {
+    if (bendIsClear(centerX, sourceX, sourceY, targetX, targetY, obstacles)) {
+      return centerX
+    }
+  }
+  return null
+}
+
+function bendBeforeObstacle(sourceX, sourceY, targetX, toward, obstacles) {
+  let limit = targetX - toward * HANDLE_GAP
+  for (const box of obstacles) {
+    if (sourceY <= box.y - EDGE_CLEARANCE || sourceY >= box.b + EDGE_CLEARANCE) {
+      continue
+    }
+    if (toward > 0 && box.x > sourceX && box.x - EDGE_CLEARANCE < limit) {
+      limit = box.x - EDGE_CLEARANCE
+    }
+    if (toward < 0 && box.r < sourceX && box.r + EDGE_CLEARANCE > limit) {
+      limit = box.r + EDGE_CLEARANCE
+    }
+  }
+  const inner = sourceX + toward * HANDLE_GAP
+  if ((limit - inner) * toward <= 0) {
+    return null
+  }
+  return (inner + limit) / 2
+}
+
+function bendIsClear(centerX, sourceX, sourceY, targetX, targetY, obstacles) {
+  const toward = targetX >= sourceX ? 1 : -1
+  if (toward > 0 && (centerX < sourceX + HANDLE_GAP || centerX > targetX - HANDLE_GAP)) {
+    return false
+  }
+  if (toward < 0 && (centerX > sourceX - HANDLE_GAP || centerX < targetX + HANDLE_GAP)) {
+    return false
+  }
+  return !segmentHits(centerX, sourceY, centerX, targetY, obstacles)
+    && !segmentHits(sourceX, sourceY, centerX, sourceY, obstacles)
+    && !segmentHits(centerX, targetY, targetX, targetY, obstacles)
+}
+
+function segmentHits(x1, y1, x2, y2, boxes) {
+  const left = Math.min(x1, x2)
+  const right = Math.max(x1, x2)
+  const top = Math.min(y1, y2)
+  const bottom = Math.max(y1, y2)
+  return boxes.some((box) => (
+    right > box.x - EDGE_CLEARANCE
+    && left < box.r + EDGE_CLEARANCE
+    && bottom > box.y - EDGE_CLEARANCE
+    && top < box.b + EDGE_CLEARANCE
+  ))
 }
 
 function normalizeGroups(groups, nodeIds) {
