@@ -160,4 +160,38 @@ export default [
       'stage601_18_boss_4_explode',
     ],
   },
+  {
+    id: '502_boss_1',
+    title: 'Boss 1',
+    arrange: {
+      directory: 'row',
+      elements: [1, 4, 2]
+    },
+    nodes: [
+      'stage502_5_boss_1_append',
+      'stage502_6_boss_1_skill_1',
+      'stage502_7_boss_1_skill_2',
+      'stage502_8_boss_1_skill_3',
+      'stage502_9_boss_1_skill_4',
+      'stage502_10_boss_1_stage_2',
+      'stage502_11_boss_1_explode',
+    ],
+  },
+  {
+    id: '502_boss_2',
+    title: 'Boss 2',
+    arrange: {
+      directory: 'row',
+      elements: [4, 2, 1]
+    },
+    nodes: [
+      'stage502_12_boss_2_skill_1',
+      'stage502_13_boss_2_skill_2',
+      'stage502_14_boss_2_skill_3',
+      'stage502_15_boss_2_skill_4',
+      'stage502_16_boss_2_stage_2_skill_1',
+      'stage502_17_boss_2_stage_2_skill_2',
+      'stage502_18_boss_2_explode',
+    ],
+  },
 ]

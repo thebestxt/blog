@@ -272,4 +272,47 @@ export default [
       "target": "ending_1_1",
       "label": ""
     },
+    // 1-2
+    {
+      "id": "stage502_edge_1",
+      "source": "stage4_5_choose",
+      "target": "stage502_1_run_1",
+      "label": "选择：投降"
+    },
+    {
+      "id": "stage502_edge_2",
+      "source": "stage502_1_run_1",
+      "target": "stage502_2_boom",
+      "label": ""
+    },
+    {
+      "id": "stage502_edge_3",
+      "source": "stage502_2_boom",
+      "target": "stage502_3_run_2",
+      "label": ""
+    },
+    {
+      "id": "stage502_edge_4",
+      "source": "stage502_3_run_2",
+      "target": "stage502_4_A_B",
+      "label": ""
+    },
+    {
+      "id": "stage502_edge_5",
+      "source": "stage502_4_A_B",
+      "target": "502_boss_1",
+      "label": ""
+    },
+    {
+      "id": "stage502_edge_6",
+      "source": "502_boss_1",
+      "target": "502_boss_2",
+      "label": ""
+    },
+    {
+      "id": "stage502_edge_7",
+      "source": "502_boss_2",
+      "target": "ending_1_2",
+      "label": ""
+    },
   ]
