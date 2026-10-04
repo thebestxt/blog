@@ -2,6 +2,7 @@ import Base from './base'
 import Wukong from './wukong'
 import Cuphead from './cuphead'
 import Tft from './tft'
+import ContraTheHardCorps from './contra_the_hard_corps'
 
 export default {
     '/game/': {
@@ -15,6 +16,10 @@ export default {
     '/game/cuphead/': {
         base: '/game/cuphead/',
         items: [ ...Cuphead ]
+    },
+    '/game/contra_the_hard_corps/': {
+        base: '/game/contra_the_hard_corps/',
+        items: [ ...ContraTheHardCorps ]
     },
     // '/game/tft/': {
     //     base: '/game/tft/',
