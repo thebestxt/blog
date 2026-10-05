@@ -7,6 +7,9 @@ export const NODE_HEIGHT = 196
 const GROUP_PAD_X = 24
 const GROUP_PAD_Y = 18
 const GROUP_TITLE_HEIGHT = 30
+const OUTER_PAD_X = 36
+const OUTER_PAD_Y = 28
+const OUTER_TITLE_HEIGHT = 48
 const GROUP_GAP_X = 48
 const GROUP_GAP_Y = 80
 
@@ -45,13 +48,17 @@ export function layoutGraph(nodes, edges, direction = 'TB') {
   return nodes.map((node) => {
     const { __layout, ...rest } = node
     const pos = dagreGraph.node(node.id)
+    const width = __layout?.width || rest.width || NODE_WIDTH
+    const height = __layout?.height || rest.height || NODE_HEIGHT
     return {
       ...rest,
+      width,
+      height,
       sourcePosition: isHorizontal ? Position.Right : Position.Bottom,
       targetPosition: isHorizontal ? Position.Left : Position.Top,
       position: {
-        x: pos.x - __layout.width / 2,
-        y: pos.y - __layout.height / 2,
+        x: pos.x - width / 2,
+        y: pos.y - height / 2,
       },
     }
   })
@@ -62,7 +69,8 @@ export function graphToFlow(graph) {
   const sourceNodes = graph?.nodes || []
   const sourceEdges = graph?.edges || []
   const nodeIds = new Set(sourceNodes.map((node) => String(node.id)))
-  const { groups, membership } = normalizeGroups(graph?.groups, nodeIds)
+  const titles = new Map(sourceNodes.map((node) => [String(node.id), node.title || '']))
+  const { innerGroups, outerGroups, parentOf, errors } = normalizeGroups(graph?.groups, nodeIds, titles)
 
   const flowNodes = sourceNodes.map((node) => ({
     id: String(node.id),
@@ -75,33 +83,71 @@ export function graphToFlow(graph) {
     __layout: { width: NODE_WIDTH, height: NODE_HEIGHT },
   }))
   const nodesById = new Map(flowNodes.map((node) => [node.id, node]))
+  const flowEdges = liftEdges(sourceEdges, parentOf)
+  const groupNodesById = new Map()
+  const innerChildren = []
 
-  const childNodes = []
-  const groupNodes = []
-
-  for (const group of groups) {
+  for (const group of innerGroups) {
     const members = group.nodes.map((id) => nodesById.get(id)).filter(Boolean)
-    const internalEdges = sourceEdges.filter((edge) => (
-      membership.get(String(edge.source)) === group.id
-      && membership.get(String(edge.target)) === group.id
-    ))
-    const columns = resolveGroupColumns(group, members.length)
-    const laidChildren = columns
-      ? layoutGroupGrid(members, columns)
-      : group.arrange
-        ? layoutGroupArrange(members, group.arrange)
-        : layoutGraph(
-          members,
-          layoutOrderEdges(group.nodes, internalEdges),
-          group.direction || (direction === 'LR' ? 'TB' : 'LR'),
-        )
-    const bounds = contentBounds(laidChildren)
-    const titleHeight = group.title ? GROUP_TITLE_HEIGHT : 0
-    const width = Math.ceil(bounds.width + GROUP_PAD_X * 2)
-    const height = Math.ceil(bounds.height + GROUP_PAD_Y * 2 + titleHeight)
-    const interactive = Boolean(group.detail || group.screenshot)
+    const placed = placeGroup(group, members, flowEdges, direction)
+    groupNodesById.set(group.id, placed.groupNode)
+    innerChildren.push(...placed.children)
+  }
 
-    groupNodes.push({
+  const outerChildren = []
+  for (const group of outerGroups) {
+    const members = group.nodes.map((id) => groupNodesById.get(id) || nodesById.get(id)).filter(Boolean)
+    const placed = placeGroup(group, members, flowEdges, direction)
+    groupNodesById.set(group.id, placed.groupNode)
+    for (const child of placed.children) {
+      if (child.type === 'group') {
+        groupNodesById.set(child.id, child)
+      } else {
+        outerChildren.push(child)
+      }
+    }
+  }
+
+  const placedShotIds = new Set([...innerChildren, ...outerChildren].map((node) => node.id))
+  const freeNodes = flowNodes.filter((node) => !placedShotIds.has(node.id))
+  const topGroups = [...groupNodesById.values()].filter((node) => !node.parentNode)
+  const nestedGroups = [...groupNodesById.values()].filter((node) => node.parentNode)
+  const outerIds = new Set([...freeNodes, ...topGroups].map((node) => node.id))
+  const outerEdges = flowEdges.filter((edge) => outerIds.has(edge.source) && outerIds.has(edge.target))
+  const laidOuter = layoutGraph([...freeNodes, ...topGroups], outerEdges, direction)
+  const nodes = [...laidOuter, ...nestedGroups, ...outerChildren, ...innerChildren]
+
+  return {
+    nodes,
+    edges: routeOuterEdges(nodes, flowEdges),
+    errors,
+  }
+}
+
+function placeGroup(group, members, flowEdges, direction) {
+  const memberIds = members.map((member) => member.id)
+  const among = flowEdges.filter((edge) => memberIds.includes(edge.source) && memberIds.includes(edge.target))
+  const columns = resolveGroupColumns(group, members.length)
+  const laidChildren = columns
+    ? layoutGroupGrid(members, columns)
+    : group.arrange
+      ? layoutGroupArrange(members, group.arrange)
+      : layoutGraph(
+        members,
+        layoutOrderEdges(memberIds, among),
+        group.direction || (direction === 'LR' ? 'TB' : 'LR'),
+      )
+  const outer = group.level === 2
+  const padX = outer ? OUTER_PAD_X : GROUP_PAD_X
+  const padY = outer ? OUTER_PAD_Y : GROUP_PAD_Y
+  const titleHeight = group.title ? (outer ? OUTER_TITLE_HEIGHT : GROUP_TITLE_HEIGHT) : 0
+  const bounds = contentBounds(laidChildren)
+  const width = Math.ceil(bounds.width + padX * 2)
+  const height = Math.ceil(bounds.height + padY * 2 + titleHeight)
+  const interactive = Boolean(group.detail || group.screenshot)
+
+  return {
+    groupNode: {
       id: group.id,
       type: 'group',
       position: { x: 0, y: 0 },
@@ -109,6 +155,7 @@ export function graphToFlow(graph) {
         title: group.title,
         detail: group.detail,
         screenshot: group.screenshot,
+        level: group.level,
       },
       draggable: false,
       connectable: false,
@@ -118,51 +165,19 @@ export function graphToFlow(graph) {
       height,
       style: interactive ? undefined : { pointerEvents: 'none' },
       __layout: { width, height },
-    })
-
-    for (const child of laidChildren) {
-      childNodes.push({
-        ...child,
+    },
+    children: laidChildren.map((child) => {
+      const { __layout, ...rest } = child
+      return {
+        ...rest,
         parentNode: group.id,
         extent: 'parent',
         position: {
-          x: child.position.x - bounds.minX + GROUP_PAD_X,
-          y: child.position.y - bounds.minY + GROUP_PAD_Y + titleHeight,
+          x: child.position.x - bounds.minX + padX,
+          y: child.position.y - bounds.minY + padY + titleHeight,
         },
-      })
-    }
-  }
-
-  const groupedIds = new Set(childNodes.map((node) => node.id))
-  const freeNodes = flowNodes.filter((node) => !groupedIds.has(node.id))
-  const flowEdges = sourceEdges.flatMap((edge, index) => {
-    const sourceGroup = membership.get(String(edge.source))
-    const targetGroup = membership.get(String(edge.target))
-    const internal = sourceGroup && sourceGroup === targetGroup
-    const source = internal ? String(edge.source) : (sourceGroup || String(edge.source))
-    const target = internal ? String(edge.target) : (targetGroup || String(edge.target))
-    if (!internal && source === target) {
-      return []
-    }
-    return [{
-      id: String(edge.id || `${source}-${target}-${index}`),
-      source,
-      target,
-      label: edge.label || '',
-      data: edge,
-      interactionWidth: 28,
-      updatable: false,
-      class: edge.detail ? 'is-clickable' : '',
-    }]
-  })
-
-  const outerIds = new Set([...freeNodes, ...groupNodes].map((node) => node.id))
-  const outerEdges = flowEdges.filter((edge) => outerIds.has(edge.source) && outerIds.has(edge.target))
-  const laidOuter = layoutGraph([...freeNodes, ...groupNodes], outerEdges, direction)
-
-  return {
-    nodes: [...laidOuter, ...childNodes],
-    edges: routeOuterEdges(laidOuter, flowEdges),
+      }
+    }),
   }
 }
 
@@ -170,7 +185,8 @@ const EDGE_CLEARANCE = 18
 const HANDLE_GAP = 20
 
 function routeOuterEdges(nodes, edges) {
-  const boxes = nodes.map(nodeBox)
+  const nodesById = new Map(nodes.map((node) => [node.id, node]))
+  const boxes = nodes.map((node) => absoluteBox(node, nodesById))
   const byId = new Map(boxes.map((box) => [box.id, box]))
 
   return edges.map((edge) => {
@@ -179,10 +195,27 @@ function routeOuterEdges(nodes, edges) {
     if (!source || !target) {
       return edge
     }
+    const sourceNode = nodesById.get(edge.source)
+    const targetNode = nodesById.get(edge.target)
+    if (sourceNode.sourcePosition !== Position.Right || targetNode.targetPosition !== Position.Left) {
+      return edge
+    }
+    const parentId = sourceNode.parentNode && sourceNode.parentNode === targetNode.parentNode
+      ? sourceNode.parentNode
+      : ''
     const centerX = chooseBendX(
       source,
       target,
-      boxes.filter((box) => box.id !== source.id && box.id !== target.id),
+      boxes.filter((box) => {
+        if (box.id === source.id || box.id === target.id) {
+          return false
+        }
+        const node = nodesById.get(box.id)
+        if (parentId) {
+          return node.parentNode === parentId && node.type === 'group'
+        }
+        return !sourceNode.parentNode && !targetNode.parentNode && !node.parentNode
+      }),
     )
     if (centerX == null) {
       return edge
@@ -197,15 +230,29 @@ function routeOuterEdges(nodes, edges) {
   })
 }
 
-function nodeBox(node) {
+function absoluteBox(node, nodesById) {
+  let x = node.position.x
+  let y = node.position.y
+  let parentId = node.parentNode
+  const seen = new Set([node.id])
+  while (parentId && !seen.has(parentId)) {
+    seen.add(parentId)
+    const parent = nodesById.get(parentId)
+    if (!parent) {
+      break
+    }
+    x += parent.position.x
+    y += parent.position.y
+    parentId = parent.parentNode
+  }
   const width = Number(node.width) || NODE_WIDTH
   const height = Number(node.height) || NODE_HEIGHT
   return {
     id: node.id,
-    x: node.position.x,
-    y: node.position.y,
-    r: node.position.x + width,
-    b: node.position.y + height,
+    x,
+    y,
+    r: x + width,
+    b: y + height,
   }
 }
 
@@ -283,42 +330,207 @@ function segmentHits(x1, y1, x2, y2, boxes) {
   ))
 }
 
-function normalizeGroups(groups, nodeIds) {
-  const membership = new Map()
-  const normalized = []
+function normalizeGroups(groups, nodeIds, titles) {
+  const errors = []
+  const raw = []
+  const seenIds = new Set()
 
   for (const group of groups || []) {
     const id = String(group?.id || '')
-    if (!id || nodeIds.has(id) || normalized.some((item) => item.id === id)) {
+    const level = group?.level == null || group.level === '' ? 1 : Number(group.level)
+    if (!id) {
+      errors.push('有分组没有填写 id')
+      continue
+    }
+    if (nodeIds.has(id)) {
+      errors.push(`分组「${id}」和节点重名`)
+      continue
+    }
+    if (seenIds.has(id)) {
+      errors.push(`分组 id「${id}」重复了`)
+      continue
+    }
+    if (level !== 1 && level !== 2) {
+      errors.push(`分组「${groupLabel(group, id)}」的 level 只能是 1 或 2`)
+      continue
+    }
+    seenIds.add(id)
+    raw.push({ source: group, id, level, title: group.title || '' })
+  }
+
+  const byId = new Map(raw.map((group) => [group.id, group]))
+  const nodeOwner = new Map()
+  const groupOwner = new Map()
+  const innerGroups = []
+  const outerGroups = []
+
+  const labelOf = (id) => {
+    const group = byId.get(id)
+    if (group) {
+      return groupLabel(group, id)
+    }
+    const title = titles.get(id)
+    return title ? `${title}（${id}）` : id
+  }
+
+  for (const group of raw) {
+    if (group.level !== 1) {
       continue
     }
     const memberIds = []
-    for (const nodeId of group.nodes || []) {
+    const seen = new Set()
+    for (const nodeId of group.source.nodes || []) {
       const key = String(nodeId)
-      if (!nodeIds.has(key) || membership.has(key)) {
+      if (seen.has(key)) {
         continue
       }
-      membership.set(key, id)
+      seen.add(key)
+      if (key === group.id) {
+        errors.push(`分组「${labelOf(group.id)}」不能包含自己`)
+        continue
+      }
+      if (byId.has(key)) {
+        errors.push(`一级分组「${labelOf(group.id)}」不能包含分组「${labelOf(key)}」`)
+        continue
+      }
+      if (!nodeIds.has(key)) {
+        errors.push(`分组「${labelOf(group.id)}」里的「${key}」不是节点`)
+        continue
+      }
+      if (nodeOwner.has(key)) {
+        errors.push(`节点「${labelOf(key)}」同时出现在分组「${labelOf(nodeOwner.get(key))}」和「${labelOf(group.id)}」`)
+        continue
+      }
+      nodeOwner.set(key, group.id)
       memberIds.push(key)
     }
-    if (!memberIds.length) {
-      continue
+    if (memberIds.length) {
+      innerGroups.push(finishGroup(group, memberIds))
     }
-    const direction = group.direction === 'LR' || group.direction === 'TB' ? group.direction : ''
-    normalized.push({
-      id,
-      title: group.title || '',
-      detail: group.detail || '',
-      screenshot: group.screenshot || '',
-      direction,
-      columns: positiveInt(group.columns),
-      rows: positiveInt(group.rows),
-      arrange: normalizeArrange(group),
-      nodes: memberIds,
-    })
   }
 
-  return { groups: normalized, membership }
+  const innerIds = new Set(innerGroups.map((group) => group.id))
+  for (const group of raw) {
+    if (group.level !== 2) {
+      continue
+    }
+    const memberIds = []
+    const seen = new Set()
+    for (const nodeId of group.source.nodes || []) {
+      const key = String(nodeId)
+      if (seen.has(key)) {
+        continue
+      }
+      seen.add(key)
+      if (key === group.id) {
+        errors.push(`分组「${labelOf(group.id)}」不能包含自己`)
+        continue
+      }
+      if (byId.has(key)) {
+        const child = byId.get(key)
+        if (child.level !== 1) {
+          errors.push(`分组「${labelOf(key)}」是二级分组，不能再放进「${labelOf(group.id)}」`)
+          continue
+        }
+        if (!innerIds.has(key)) {
+          errors.push(`分组「${labelOf(key)}」没有可用的节点，不能放进「${labelOf(group.id)}」`)
+          continue
+        }
+        if (groupOwner.has(key)) {
+          errors.push(`分组「${labelOf(key)}」同时出现在「${labelOf(groupOwner.get(key))}」和「${labelOf(group.id)}」`)
+          continue
+        }
+        groupOwner.set(key, group.id)
+        memberIds.push(key)
+        continue
+      }
+      if (!nodeIds.has(key)) {
+        errors.push(`分组「${labelOf(group.id)}」里的「${key}」不存在`)
+        continue
+      }
+      if (nodeOwner.has(key)) {
+        errors.push(`节点「${labelOf(key)}」同时出现在分组「${labelOf(nodeOwner.get(key))}」和「${labelOf(group.id)}」`)
+        continue
+      }
+      nodeOwner.set(key, group.id)
+      memberIds.push(key)
+    }
+    if (memberIds.length) {
+      outerGroups.push(finishGroup(group, memberIds))
+    }
+  }
+
+  const parentOf = (id) => nodeOwner.get(id) || groupOwner.get(id) || null
+  return { innerGroups, outerGroups, parentOf, errors }
+}
+
+function groupLabel(group, id) {
+  return group.title ? `${group.title}（${id}）` : id
+}
+
+function finishGroup(group, memberIds) {
+  const direction = group.source.direction === 'LR' || group.source.direction === 'TB'
+    ? group.source.direction
+    : ''
+  return {
+    id: group.id,
+    title: group.title,
+    detail: group.source.detail || '',
+    screenshot: group.source.screenshot || '',
+    level: group.level,
+    direction,
+    columns: positiveInt(group.source.columns),
+    rows: positiveInt(group.source.rows),
+    arrange: normalizeArrange(group.source),
+    nodes: memberIds,
+  }
+}
+
+function liftEdges(edges, parentOf) {
+  const lifted = []
+  for (let index = 0; index < edges.length; index += 1) {
+    const edge = edges[index]
+    const ends = liftEnds(String(edge.source), String(edge.target), parentOf)
+    if (!ends) {
+      continue
+    }
+    lifted.push({
+      id: String(edge.id || `${ends.source}-${ends.target}-${index}`),
+      source: ends.source,
+      target: ends.target,
+      label: edge.label || '',
+      data: edge,
+      interactionWidth: 28,
+      updatable: false,
+      class: edge.detail ? 'is-clickable' : '',
+    })
+  }
+  return lifted
+}
+
+function chainOf(id, parentOf) {
+  const chain = [id]
+  const seen = new Set([id])
+  let parent = parentOf(id)
+  while (parent && !seen.has(parent)) {
+    chain.push(parent)
+    seen.add(parent)
+    parent = parentOf(parent)
+  }
+  return chain
+}
+
+function liftEnds(sourceId, targetId, parentOf) {
+  const source = chainOf(sourceId, parentOf).reverse()
+  const target = chainOf(targetId, parentOf).reverse()
+  let index = 0
+  while (index < source.length && index < target.length && source[index] === target[index]) {
+    index += 1
+  }
+  if (index >= source.length || index >= target.length || source[index] === target[index]) {
+    return null
+  }
+  return { source: source[index], target: target[index] }
 }
 
 function positiveInt(value) {
@@ -375,35 +587,66 @@ function isVerticalArrange(value) {
   return null
 }
 
+function nodeSize(node) {
+  return {
+    width: node.__layout?.width || node.width || NODE_WIDTH,
+    height: node.__layout?.height || node.height || NODE_HEIGHT,
+  }
+}
+
 function layoutGroupArrange(members, arrange) {
-  const cellW = NODE_WIDTH + GROUP_GAP_X
-  const cellH = NODE_HEIGHT + GROUP_GAP_Y
   const planned = arrange.elements.reduce((sum, count) => sum + count, 0)
   const lines = [...arrange.elements]
   if (planned < members.length) {
     lines.push(members.length - planned)
   }
-  const maxCount = Math.max(...lines)
-  const slots = []
+  const lineLayouts = []
   let cursor = 0
+  const crossGap = arrange.vertical ? GROUP_GAP_Y : GROUP_GAP_X
+  const mainGap = arrange.vertical ? GROUP_GAP_X : GROUP_GAP_Y
 
   for (let line = 0; line < lines.length && cursor < members.length; line += 1) {
-    const size = Math.min(lines[line], members.length - cursor)
-    const offset = (maxCount - size) / 2
-    for (let index = 0; index < size; index += 1) {
-      slots.push({
-        memberIndex: cursor,
-        x: arrange.vertical ? line * cellW : (offset + index) * cellW,
-        y: arrange.vertical ? (offset + index) * cellH : line * cellH,
-      })
+    const count = Math.min(lines[line], members.length - cursor)
+    const items = []
+    for (let index = 0; index < count; index += 1) {
+      const member = members[cursor]
+      const size = nodeSize(member)
+      items.push({ member, size })
       cursor += 1
     }
+    const cross = items.reduce((sum, item) => (
+      sum + (arrange.vertical ? item.size.height : item.size.width)
+    ), 0) + crossGap * (items.length - 1)
+    const main = Math.max(...items.map((item) => (
+      arrange.vertical ? item.size.width : item.size.height
+    )))
+    lineLayouts.push({ items, cross, main })
   }
 
-  return slots.map(({ memberIndex, x, y }) => {
-    const { __layout, ...rest } = members[memberIndex]
+  const maxCross = Math.max(...lineLayouts.map((line) => line.cross))
+  const slots = []
+  let mainCursor = 0
+  for (const line of lineLayouts) {
+    let crossCursor = (maxCross - line.cross) / 2
+    for (const item of line.items) {
+      const span = arrange.vertical ? item.size.height : item.size.width
+      slots.push({
+        member: item.member,
+        size: item.size,
+        x: arrange.vertical ? mainCursor : crossCursor,
+        y: arrange.vertical ? crossCursor : mainCursor,
+      })
+      crossCursor += span + crossGap
+    }
+    mainCursor += line.main + mainGap
+  }
+
+  return slots.map(({ member, size, x, y }) => {
+    const { __layout, ...rest } = member
     return {
       ...rest,
+      width: size.width,
+      height: size.height,
       sourcePosition: arrange.vertical ? Position.Right : Position.Bottom,
       targetPosition: arrange.vertical ? Position.Left : Position.Top,
       position: { x, y },
@@ -413,15 +656,35 @@ function layoutGroupArrange(members, arrange) {
 
 function layoutGroupGrid(members, columns) {
   const horizontal = columns > 1
+  const rowCount = Math.max(1, Math.ceil(members.length / columns))
+  const colW = Array(columns).fill(0)
+  const rowH = Array(rowCount).fill(0)
+  members.forEach((node, index) => {
+    const size = nodeSize(node)
+    colW[index % columns] = Math.max(colW[index % columns], size.width)
+    rowH[Math.floor(index / columns)] = Math.max(rowH[Math.floor(index / columns)], size.height)
+  })
+  const colX = [0]
+  const rowY = [0]
+  for (let column = 1; column < columns; column += 1) {
+    colX[column] = colX[column - 1] + colW[column - 1] + GROUP_GAP_X
+  }
+  for (let row = 1; row < rowCount; row += 1) {
+    rowY[row] = rowY[row - 1] + rowH[row - 1] + GROUP_GAP_Y
+  }
+
   return members.map((node, index) => {
     const { __layout, ...rest } = node
+    const size = nodeSize(node)
     return {
       ...rest,
+      width: size.width,
+      height: size.height,
       sourcePosition: horizontal ? Position.Right : Position.Bottom,
       targetPosition: horizontal ? Position.Left : Position.Top,
       position: {
-        x: (index % columns) * (NODE_WIDTH + GROUP_GAP_X),
-        y: Math.floor(index / columns) * (NODE_HEIGHT + GROUP_GAP_Y),
+        x: colX[index % columns],
+        y: rowY[Math.floor(index / columns)],
       },
     }
   })
@@ -480,10 +743,11 @@ function contentBounds(nodes) {
   let maxY = -Infinity
 
   for (const node of nodes) {
+    const size = nodeSize(node)
     minX = Math.min(minX, node.position.x)
     minY = Math.min(minY, node.position.y)
-    maxX = Math.max(maxX, node.position.x + NODE_WIDTH)
-    maxY = Math.max(maxY, node.position.y + NODE_HEIGHT)
+    maxX = Math.max(maxX, node.position.x + size.width)
+    maxY = Math.max(maxY, node.position.y + size.height)
   }
 
   return {

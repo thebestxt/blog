@@ -1,15 +1,16 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { VueFlow } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
-import { ElDialog, ElDrawer } from 'element-plus'
+import { ElDialog, ElDrawer, ElMessageBox } from 'element-plus'
 
 import GuideFlowEdge from './GuideFlowEdge.vue'
 import GuideFlowGroup from './GuideFlowGroup.vue'
 import GuideFlowNode from './GuideFlowNode.vue'
 import { graphToFlow } from './guideFlowchartLayout.js'
+import { markShotsInView } from './guideFlowShots.js'
 import { renderMarkdown } from './guideFlowchartMarkdown.js'
 
 import '@vue-flow/core/dist/style.css'
@@ -18,6 +19,7 @@ import '@vue-flow/controls/dist/style.css'
 import '@vue-flow/minimap/dist/style.css'
 import 'element-plus/es/components/dialog/style/css'
 import 'element-plus/es/components/drawer/style/css'
+import 'element-plus/es/components/message-box/style/css'
 
 const props = defineProps({
   graph: {
@@ -27,6 +29,23 @@ const props = defineProps({
 })
 
 const flow = computed(() => graphToFlow(props.graph))
+let shownGroupError = ''
+
+watch(
+  () => (flow.value.errors || []).join('\n'),
+  (text) => {
+    if (!text || text === shownGroupError || typeof window === 'undefined') {
+      return
+    }
+    shownGroupError = text
+    ElMessageBox.alert(text, '分组数据有误', {
+      type: 'error',
+      customClass: 'guide-flow-group-error',
+      confirmButtonText: '知道了',
+    }).catch(() => {})
+  },
+  { immediate: true },
+)
 const isNarrow = ref(false)
 const popupOpen = ref(false)
 const popup = ref({
@@ -37,20 +56,57 @@ const popup = ref({
   html: '',
 })
 
+const canvasRef = ref(null)
+
 let mediaQuery
+let resizeObserver
+let shotFrame = 0
+let flowViewport = null
 
 const applyViewport = () => {
   isNarrow.value = mediaQuery?.matches ?? false
+}
+
+const applyVisibleShots = () => {
+  const canvas = canvasRef.value
+  if (!canvas || !flowViewport) {
+    return
+  }
+  const rect = canvas.getBoundingClientRect()
+  markShotsInView(flow.value.nodes, flowViewport, rect)
+}
+
+const scheduleVisibleShots = () => {
+  if (shotFrame) {
+    return
+  }
+  shotFrame = requestAnimationFrame(() => {
+    shotFrame = 0
+    applyVisibleShots()
+  })
+}
+
+const onViewportChange = (next) => {
+  flowViewport = next
+  scheduleVisibleShots()
 }
 
 onMounted(() => {
   mediaQuery = window.matchMedia('(max-width: 768px)')
   applyViewport()
   mediaQuery.addEventListener('change', applyViewport)
+  resizeObserver = new ResizeObserver(() => scheduleVisibleShots())
+  if (canvasRef.value) {
+    resizeObserver.observe(canvasRef.value)
+  }
 })
 
 onBeforeUnmount(() => {
   mediaQuery?.removeEventListener('change', applyViewport)
+  resizeObserver?.disconnect()
+  if (shotFrame) {
+    cancelAnimationFrame(shotFrame)
+  }
 })
 
 const openPopup = (next) => {
@@ -111,7 +167,7 @@ const popupBind = computed(() => (
 <template>
   <div class="guide-flowchart">
     <p class="guide-flowchart__hint">滚轮缩放 · 拖动画布 · 点击节点或有说明的连线查看详情</p>
-    <div class="guide-flowchart__canvas">
+    <div ref="canvasRef" class="guide-flowchart__canvas">
       <VueFlow
         :nodes="flow.nodes"
         :edges="flow.edges"
@@ -127,6 +183,7 @@ const popupBind = computed(() => (
         :prevent-scrolling="true"
         :fit-view-on-init="true"
         :default-edge-options="defaultEdgeOptions"
+        @viewport-change="onViewportChange"
         @node-click="onNodeClick"
         @edge-click="onEdgeClick"
       >
@@ -289,5 +346,9 @@ const popupBind = computed(() => (
   display: grid;
   gap: 10px;
   margin-top: 12px;
+}
+
+.guide-flow-group-error .el-message-box__message {
+  white-space: pre-line;
 }
 </style>

@@ -18,7 +18,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="guide-flow-group">
+  <div class="guide-flow-group" :class="{ 'is-outer': data.level === 2 }">
     <Handle
       type="target"
       :position="targetPosition"
@@ -44,6 +44,12 @@ defineProps({
   background: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
 }
 
+.guide-flow-group.is-outer {
+  border: 2px dashed color-mix(in srgb, var(--vp-c-brand-1) 70%, var(--vp-c-text-1));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--vp-c-brand-1) 4%, transparent);
+}
+
 .guide-flow-group__title {
   position: absolute;
   top: 10px;
@@ -56,6 +62,14 @@ defineProps({
   line-height: 1.2;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.guide-flow-group.is-outer .guide-flow-group__title {
+  top: 16px;
+  left: 22px;
+  right: 22px;
+  font-size: 16px;
+  line-height: 1.3;
 }
 
 :deep(.vue-flow__handle) {

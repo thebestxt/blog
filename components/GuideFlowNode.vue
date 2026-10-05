@@ -1,7 +1,13 @@
 <script setup>
+import { computed } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
+import { loadedShotIds } from './guideFlowShots.js'
 
-defineProps({
+const props = defineProps({
+  id: {
+    type: String,
+    default: '',
+  },
   data: {
     type: Object,
     default: () => ({}),
@@ -15,6 +21,8 @@ defineProps({
     default: Position.Top,
   },
 })
+
+const showShot = computed(() => Boolean(loadedShotIds[props.id]))
 </script>
 
 <template>
@@ -26,10 +34,10 @@ defineProps({
     />
     <div class="guide-flow-node__shot">
       <img
-        v-if="data.screenshot"
+        v-if="showShot && data.screenshot"
         :src="data.screenshot"
         :alt="data.title"
-        loading="lazy"
+        decoding="async"
       >
     </div>
     <div class="guide-flow-node__meta">
