@@ -134,6 +134,13 @@ export default [
       "summary": "",
       "detail": ""
     },
+    {
+      "id": "stage201_10_boss_3_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage201_10_boss_3_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
 
     // 常规 第三关
     {
@@ -792,4 +799,618 @@ export default [
       "summary": "",
       "detail": ""
     },
+    // 2-1
+    {
+      "id": "stage202_1_run_1",
+      "title": "Stage 202 Run 1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_1_run_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_2_boss_1",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_2_boss_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_3_boss_1_stage_2",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_3_boss_1_stage_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_4_boss_2",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_4_boss_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_5_C_D",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_5_C_D.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_6_run_2",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_6_run_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_7_A_B",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_7_A_B.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_8_boss_skill_1",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_8_boss_skill_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage202_9_boss_explode",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage202_9_boss_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    // XYZ自由组合
+    {
+      "id": "stage503_1_boss1",
+      "title": "一阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_1_boss1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage503_2_boss2",
+      "title": "二阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_2_boss2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage503_3_boss3",
+      "title": "三阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_3_boss3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage503_4_C_D",
+      "title": "获得子弹 C D",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_4_C_D.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage503_5_merge_1",
+      "title": "合体1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_5_merge_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage503_6_merge_2",
+      "title": "合体2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_6_merge_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage503_7_merge_3",
+      "title": "合体3",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_7_merge_3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage503_8_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage503_1_boss1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_1_A_boom_D",
+      "title": "获得子弹 A D 导弹",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_1_A_boom_D.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_2_run_1",
+      "title": "Stage 602 Run 1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_2_run_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_3_boss1_stage_1",
+      "title": "一阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_3_boss1_stage_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_4_boss1_stage_2",
+      "title": "二阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_4_boss1_stage_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_5_boss1_stage_3",
+      "title": "三阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_5_boss1_stage_3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_6_boss2_talk",
+      "title": "唠嗑",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_6_boss2_talk.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "ending_2_1_bad",
+      "title": "坏结局",
+      "screenshot": "/public/game/contra-the-hard-corps/ending_2_1_bad.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_7_boss2_skill_1",
+      "title": "技能1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_7_boss2_skill_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_8_boss2_skill_2",
+      "title": "技能2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_8_boss2_skill_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_9_boss2_skill_3",
+      "title": "技能3",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_9_boss2_skill_3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_10_boss2_die",
+      "title": "死了",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_10_boss2_die.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_11_boss3",
+      "title": "乔决战",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_11_boss3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_12_boss3_explode",
+      "title": "乔转圈爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_12_boss3_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_13_run_2",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_13_run_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_14_A_B",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_14_A_B.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_15_C",
+      "title": "",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_15_C.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_16_boss4",
+      "title": "Boss 4",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_16_boss4.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_17_boss5",
+      "title": "Boss 5",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_17_boss5.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_18_boss6_stage_1",
+      "title": "Boss 6 一阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_18_boss6_stage_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_19_boss6_stage_2",
+      "title": "Boss 6 二阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_19_boss6_stage_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage602_20_boss6_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage602_20_boss6_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "ending_2_1",
+      "title": "结局",
+      "screenshot": "/public/game/contra-the-hard-corps/enging_2_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    // 2-2
+    {
+      "id": "stage504_1_joe",
+      "title": "被乔搭救",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_1_joe.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_2_A_D",
+      "title": "获得子弹 A D",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_2_A_D.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_3_run_1",
+      "title": "Stage 504 Run 1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_3_run_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_4_boss1_stage1",
+      "title": "一阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_4_boss1_stage1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_5_boss1_stage2",
+      "title": "二阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_5_boss1_stage2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_5_boss1_stage2",
+      "title": "二阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_5_boss1_stage2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_6_A_B",
+      "title": "获得子弹 A B",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_6_A_B.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_7_run_2",
+      "title": "Stage 504 Run 2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_7_run_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_8_boss2",
+      "title": "Boss 2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_8_boss2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_9_boss3_append",
+      "title": "出现",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_9_boss3_append.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_10_boss3_skill1",
+      "title": "技能1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_10_boss3_skill1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_11_boss3_skill2",
+      "title": "技能2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_11_boss3_skill2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_12_boss3_skill3",
+      "title": "技能3",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_12_boss3_skill3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_13_boss3_skill4",
+      "title": "技能4",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_13_boss3_skill4.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_14_boss3_skill5",
+      "title": "技能5",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_14_boss3_skill5.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_15_boss3_skill6",
+      "title": "技能6",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_15_boss3_skill6.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_16_boss3_skill7",
+      "title": "技能7",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_16_boss3_skill7.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage504_17_boss3_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage504_17_boss3_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_1_run_1",
+      "title": "Stage 603 Run 1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_1_run_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_2_B_D_boom",
+      "title": "获得子弹 B D 导弹",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_2_B_D_boom.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_3_boss1_append",
+      "title": "出现",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_3_boss1_append.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_4_boss1_stage1",
+      "title": "一阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_4_boss1_stage1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_5_boss1_stage2",
+      "title": "二阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_5_boss1_stage2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_6_boss1_stage3",
+      "title": "三阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_6_boss1_stage3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_7_boss1_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_7_boss1_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_8_boss1_die",
+      "title": "死",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_8_boss1_die.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_9_boss2_append",
+      "title": "出现",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_9_boss2_append.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_10_boss2_skill1",
+      "title": "技能1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_10_boss2_skill1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_11_boss2_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_11_boss2_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_12_A_C",
+      "title": "获得子弹 A C",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_12_A_C.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_13_boss3_append",
+      "title": "出现",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_13_boss3_append.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_14_boss3_stage1_skill1",
+      "title": "一阶段 技能1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_14_boss3_stage1_skill1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_15_boss3_stage1_skill2",
+      "title": "一阶段 技能2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_15_boss3_stage1_skill2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_16_boss3_stage1_skill3",
+      "title": "一阶段 技能3",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_16_boss3_stage1_skill3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_17_boss3_stage2_skill1",
+      "title": "二阶段 技能1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_17_boss3_stage2_skill1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_18_boss3_stage2_skill2",
+      "title": "二阶段 技能2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_18_boss3_stage2_skill2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_19_boss3_stage3",
+      "title": "三阶段",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_19_boss3_stage3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage603_20_boss3_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage603_20_boss3_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "ending_2_2",
+      "title": "结局",
+      "screenshot": "/public/game/contra-the-hard-corps/ending_2_2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    // 猴子
+    {
+      "id": "stage302_1_entry",
+      "title": "入口",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_1_entry.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage302_2_boss1",
+      "title": "Boss 1",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_2_boss1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage302_3_boss1_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_3_boss1_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage302_4_boss2",
+      "title": "Boss 2",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_4_boss2.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage302_5_boss3_append",
+      "title": "出现",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_5_boss3_append.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage302_6_boss3",
+      "title": "战斗",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_6_boss3.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage302_7_boss3_explode",
+      "title": "爆炸",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_7_boss3_explode.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "stage302_8_monkey_1",
+      "title": "猴子结局",
+      "screenshot": "/public/game/contra-the-hard-corps/stage302_8_monkey_1.gif",
+      "summary": "",
+      "detail": ""
+    },
+    {
+      "id": "ending_monkey",
+      "title": "猴子结局",
+      "screenshot": "/public/game/contra-the-hard-corps/ending_monkey.gif",
+      "summary": "",
+      "detail": ""
+    },
+
 ]
