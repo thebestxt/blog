@@ -18,6 +18,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         text: '零碎记录',
         collapsed: false,
         items: [
+            { text: 'Vibe coding 每月记录', link: 'vibe_coding_monthly_note/index.md' },
             { text: 'macOS 上 zsh 终端启动耗时的问题和解决方法', link: 'zsh_startup_slow/index.md' },
         ]
     },
