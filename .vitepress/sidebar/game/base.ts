@@ -32,7 +32,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     },
     {
         text: '魂斗罗：铁血兵团',
-        link: 'contra_the_hard_corps/'
+        link: 'contra_the_hard_corps/guide'
     },
     // {
     //     text: '如我所书',
