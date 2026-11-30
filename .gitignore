@@ -1,6 +1,7 @@
 node_modules
 .vitepress/cache
 .vitepress/dist
+.vitepress/dist.zip
 .DS_Store
 docs/photo/photo/dist/*
 docs/photo/photo/source/*
