@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { findDoc, type DocProject } from '../../data/documents';
+import { buildAutoNav } from '../../lib/docs';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  // memos/home 是自定义首页的正文，不单独生成页面
+  return docs
+    .filter((doc) => doc.id !== 'memos')
+    .map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+
+const all = await getCollection('docs');
+const entries = all.map((entry) => ({ id: entry.id, title: entry.data.title }));
+const slug = doc.id.split('/')[0];
+
+// 不属于任何文档项目的页面（比如翻译心得）给一个兜底
+const fallback: DocProject = {
+  slug: 'documents',
+  title: '文档站',
+  summary: '',
+  icon: '📚',
+  status: 'done',
+  entry: '/documents/',
+};
+
+const project = findDoc(slug) ?? fallback;
+const nav = project.nav ?? buildAutoNav(project.slug === 'documents' ? '' : project.slug, entries);
+---
+
+<DocsLayout project={project} nav={nav} title={doc.data.title} headings={headings}>
+  <article class="docs-article">
+    <header class="page-head">
+      <h1 class="page-head__title">{doc.data.title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</DocsLayout>

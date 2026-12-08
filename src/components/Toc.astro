@@ -1,0 +1,34 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+
+// 只保留 h2 / h3，h1 留给文章标题
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+
+// 至少三条目录才值得展示
+const visible = items.length >= 3;
+// 章节太多时默认折叠，避免目录把正文挤到看不见
+const collapsible = items.length > 12;
+---
+
+{
+  visible && (
+    <details class="toc" open={!collapsible}>
+      <summary class="toc__title">
+        目录{collapsible && `（${items.length} 节）`}
+      </summary>
+      <ol class="toc__list">
+        {items.map((heading) => (
+          <li class={heading.depth === 3 ? 'toc__list--depth-3' : undefined}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}

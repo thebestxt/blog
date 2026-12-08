@@ -1,0 +1,48 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  /** 文档页在窄屏下额外提供「目录」按钮（打开左侧抽屉） */
+  showMenu?: boolean;
+}
+
+const { headings, showMenu = false } = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const visible = items.length >= 3;
+---
+
+{
+  (visible || showMenu) && (
+    <div class:list={['local-nav', showMenu && 'local-nav--docs']}>
+      {showMenu && (
+        <button class="local-nav__menu" type="button" data-docs-menu aria-expanded="false" aria-label="打开目录">
+          <span class="local-nav__menu-icon" aria-hidden="true">☰</span>
+          目录
+        </button>
+      )}
+
+      {visible && (
+        <>
+          <button class="local-nav__toc" type="button" data-toc-toggle aria-expanded="false">
+            本页目录
+            <svg class="local-nav__caret" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <div class="local-nav__panel" data-toc-panel hidden>
+            <button class="local-nav__top" type="button" data-scroll-top>回到顶部</button>
+            <ol class="local-nav__list">
+              {items.map((heading) => (
+                <li class={heading.depth === 3 ? 'local-nav__item--sub' : undefined}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

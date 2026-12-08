@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { findSection } from '../../data/sections';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('sections');
+  // 配了 base 的分区在自己地址下渲染（见 src/pages/blog/frontend/browser_render/）
+  return entries
+    .filter((entry) => !findSection(entry.id.split('/')[0])?.base)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const slug = entry.id.split('/')[0];
+const section = findSection(slug);
+if (!section) throw new Error(`未找到分区配置：${slug}`);
+---
+
+<DocsLayout
+  project={section}
+  nav={section.nav ?? []}
+  title={entry.data.title}
+  description={section.summary}
+  headings={headings}
+  backHref="/blog"
+  backLabel="文章"
+>
+  <article class="docs-article">
+    <header class="page-head">
+      <h1 class="page-head__title">{entry.data.title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</DocsLayout>

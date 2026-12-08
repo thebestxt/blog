@@ -1,0 +1,86 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { DocNavItem, DocProject } from '../data/documents';
+import { flattenNav } from '../lib/docs';
+import DocsNav from '../components/DocsNav.astro';
+import LocalNav from '../components/LocalNav.astro';
+import TocAside from '../components/TocAside.astro';
+import MemosDocsIcons from '../components/MemosDocsIcons.astro';
+
+interface Props {
+  project: DocProject;
+  nav: DocNavItem[];
+  title: string;
+  description?: string;
+  /** 侧边栏顶部的返回链接 */
+  backHref?: string;
+  backLabel?: string;
+  headings?: import('astro').MarkdownHeading[];
+}
+
+const {
+  project,
+  nav,
+  title,
+  description,
+  backHref = '/documents/',
+  backLabel = '文档站',
+  headings = [],
+} = Astro.props;
+const path = Astro.url.pathname;
+
+const flat = flattenNav(nav);
+const index = flat.findIndex((item) => item.href === path);
+const prev = index > 0 ? flat[index - 1] : undefined;
+const next = index >= 0 && index < flat.length - 1 ? flat[index + 1] : undefined;
+---
+
+<BaseLayout title={title} description={description}>
+  {project.slug === 'memos' && <MemosDocsIcons />}
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" data-docs-sidebar>
+      <a class="docs-sidebar__back" href={backHref}>← {backLabel}</a>
+      <p class="docs-sidebar__title">
+        <span aria-hidden="true">{project.icon}</span>
+        {project.title}
+      </p>
+
+      <details class="docs-nav" open>
+        <summary>目录</summary>
+        <DocsNav items={nav} path={path} />
+      </details>
+    </aside>
+
+    <button class="docs-drawer-overlay" type="button" data-docs-close aria-label="关闭目录"></button>
+
+    <div class="docs-body">
+      <LocalNav headings={headings} showMenu />
+      <slot />
+
+      {
+        (prev || next) && (
+          <nav class="docs-pager" aria-label="上一篇 / 下一篇">
+            {prev ? (
+              <a class="docs-pager__item" href={prev.href}>
+                <span class="docs-pager__label">← 上一篇</span>
+                <span class="docs-pager__title">{prev.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+            {next ? (
+              <a class="docs-pager__item docs-pager__item--next" href={next.href}>
+                <span class="docs-pager__label">下一篇 →</span>
+                <span class="docs-pager__title">{next.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )
+      }
+    </div>
+
+    <TocAside headings={headings} />
+  </div>
+</BaseLayout>

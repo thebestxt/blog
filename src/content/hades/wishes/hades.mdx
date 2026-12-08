@@ -1,0 +1,61 @@
+---
+title: '哈迪斯'
+---
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import InlineTooltip from '/src/components/hades/InlineTooltip.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+<R2Image src="/hades_big.png" sizeNum={300}/>
+
+冥界与大地矿产之神，哈迪斯宫殿的主宰，也是扎格列欧斯与墨利诺厄之父。
+
+### <R2Image src="/blessing/hades/Life_Tax.webp" /> 生命之税
+
+造成伤害时恢复 <InlineLabel key="health" />，恢复量为伤害的 1%（直到恢复总量达到上限）。
+
++ 恢复总量上限：100
+
+### <R2Image src="/blessing/hades/Howling_Soul.webp" /> 嚎叫之魂
+
+你的法阵改为发射一枚追踪敌人的飞弹，并在命中点生成法阵。
+
++ 飞弹直接命中伤害：200
+
+### <R2Image src="/blessing/hades/Old_Grudge.webp" /> 宿仇旧怨
+
+面对克洛诺斯时，在他战斗开始 3 秒后受到爆发伤害。
+
++ 克洛诺斯生命值减少：20% 生命值
+
+### <R2Image src="/blessing/hades/Deep_Dissent.webp" /> 众怨难平
+
+面对克洛诺斯时，他召唤的援军数量减少。
+
++ 克洛诺斯召唤的敌人：-50%
+
+### <R2Image src="/blessing/hades/Gigaros_Dash.webp" /> 冥矛冲刺
+
+你在冲刺时会横扫周围敌人，造成伤害并施加 <InlineTooltip key="scorn" />。
+
++ 横扫伤害：50
+
+### <R2Image src="/blessing/hades/Last_Gasp.webp" /> 垂死挣扎
+
+基于今夜使用的 <InlineLabel key="deathDefiance" /> 次数造成更高伤害。
+
++ 每使用过一次死里逃生获得伤害：8%
+
+### <R2Image src="/blessing/hades/Cinerary_Circle.webp" /> 亡魂迷阵
+
+每当你使用 <InlineLabel key="magick" leftNum num={60} /> 后，在周围召唤 3 个灵魂罐。
+
++ 灵魂罐伤害：200
+
+### <R2Image src="/blessing/hades/Unseen_Ire.webp" /> 匿踪寻仇
+
+受到伤害后 <InlineTooltip key="dark" />，并在持续时间内造成更高伤害。
+
++ 暗伏时额外伤害：+100%
+
+> 黑暗是事物自然的状态，亦是恐惧的来源；因为世界本就令人恐惧。

@@ -1,0 +1,23 @@
+---
+import type { DocNavItem } from '../data/documents';
+
+interface Props {
+  nav: DocNavItem[];
+  /** 当前页面地址，用来高亮；默认取当前 URL */
+  current?: string;
+}
+
+const { nav, current = Astro.url.pathname } = Astro.props;
+---
+
+{
+  nav.length > 0 && (
+    <nav class="section-nav" aria-label="章节导航">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+          {item.title}
+        </a>
+      ))}
+    </nav>
+  )
+}

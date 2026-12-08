@@ -1,0 +1,22 @@
+---
+/**
+ * 站内搜索的入口按钮（放在页头）。
+ * 弹框本身在 SearchDialog.astro，挂在 body 上，避免被页头的 backdrop-filter 困住。
+ */
+---
+
+<button
+  class="search-trigger"
+  type="button"
+  aria-label="搜索站内内容"
+  aria-haspopup="dialog"
+  title="搜索（⌘K）"
+  data-search-open
+>
+  <svg class="search-trigger__icon" viewBox="0 0 20 20" aria-hidden="true">
+    <circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7" />
+    <path d="M12.8 12.8 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+  </svg>
+  <span class="search-trigger__label">搜索</span>
+  <kbd class="search-trigger__kbd" data-search-kbd>⌘K</kbd>
+</button>

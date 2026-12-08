@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import 'element-plus/dist/index.css';
+---
+
+<BaseLayout title="魂斗罗：铁血兵团 流程攻略" description="魂斗罗：铁血兵团的流程攻略图。">
+  <div class="container flowchart-page">
+    <a class="flowchart-back" href="/game/about/">← 游戏房</a>
+    <header class="flowchart-head">
+      <h1 class="flowchart-title">魂斗罗：铁血兵团</h1>
+      <p class="flowchart-desc">流程攻略</p>
+    </header>
+    <div id="contra-flow" class="contra-flow">
+      <noscript>流程图需要启用 JavaScript。</noscript>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { createApp } from 'vue';
+  import GuideFlowchart from '../../../components/vue/contra/GuideFlowchart.vue';
+  import graph from '../../../components/vue/contra/graph.js';
+
+  // 直接手动挂载：不经过 Astro 的 island 序列化，避免大对象传参和 hydration 的坑
+  const mount = () => {
+    const el = document.getElementById('contra-flow');
+    if (!el || el.dataset.mounted === '1') return;
+    el.dataset.mounted = '1';
+    createApp(GuideFlowchart, { graph }).mount(el);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+</script>

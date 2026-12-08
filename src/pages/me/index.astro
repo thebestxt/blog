@@ -1,0 +1,8 @@
+---
+import BareLayout from '../../layouts/BareLayout.astro';
+import Resume from '../../components/vue/me/index.vue';
+---
+
+<BareLayout title="简历">
+  <Resume client:only="vue" />
+</BareLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectCategories, getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const categories = collectCategories(posts);
+---
+
+<BaseLayout title="分类" description="按分类浏览全部文章。">
+  <div class="container">
+    <header class="page-head">
+      <p class="hero__eyebrow">分类</p>
+      <h1 class="page-head__title">全部分类</h1>
+      <p class="page-head__desc">{categories.length} 个分类，共 {posts.length} 篇文章。</p>
+    </header>
+
+    {
+      categories.length > 0 ? (
+        <ul class="term-list">
+          {categories.map((item) => (
+            <li>
+              <a class="term-list__link" href={`/blog/category/${encodeURIComponent(item.name)}/`}>
+                <span>{item.name}</span>
+                <span class="term-list__count">{item.count} 篇</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-state">还没有文章。</p>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DataTable from '../../../components/DataTable.astro';
+import AwardCard from '../../../components/vue/wukong/AwardCard.vue';
+import * as data from '../../../data/wukong-award.js';
+import WukongData from '../../../components/vue/wukong/data/index.js';
+import '../../../styles/wukong.css';
+
+const namebookTotal =
+  data.namebook.small.length +
+  data.namebook.boss.length +
+  data.namebook.king.length +
+  data.namebook.character.length;
+
+// 老页面的锚点 id 是从「标题 + 模板」生成的，这里映射到当前页面的标题 id
+const HASH_MAP: Record<string, string> = {
+  '种子-data-seeds-length': 'seeds',
+  '药材-data-medicines-length': 'medicines',
+  '青蛙-data-frogs-length': 'frogs',
+  '马哥-data-horse-length': 'horse',
+  '六根-data-roots-length': 'roots',
+  '小妖-data-namebook-small-length': 'namebook-small',
+  '头目-data-namebook-boss-length': 'namebook-boss',
+  '妖王-data-namebook-king-length': 'namebook-king',
+  '人物-data-namebook-character-length': 'namebook-character',
+  '法宝-data-magicweapon-length': 'magic-weapon',
+  '法术-data-magics-length': 'magics',
+  '大圣套装-data-kingsuit-length': 'king-suit',
+  '珍玩-data-rubys-length': 'rubys',
+  '金丹-data-goldmedicines-length': 'gold-medicines',
+  '武器-data-weapons-length': 'weapons',
+  '防具-data-armors-length': 'armors',
+  '变化-data-changes-length': 'changes',
+  '精魄-data-spirits-length': 'spirits',
+  '葫芦-data-gourds-length': 'gourds',
+  '酒品-data-wines-length': 'wines',
+  '泡酒物-data-wineingredients-length': 'wine-ingredients',
+  '丹方-data-medicinedesigns-length': 'medicine-designs',
+  '蒲团-data-seats-length': 'seats',
+};
+
+const awards = data.awards.map((award) => ({
+  ...award,
+  hash: (award.hash ?? []).map((h: { hash: string; title: string }) => ({
+    ...h,
+    hash: HASH_MAP[h.hash] ?? h.hash,
+  })),
+}));
+
+const link = (text: string, href: string) => ({ text, href, external: true });
+
+const namebookRows = (list: { name: string; from: string }[]) => list.map((v) => [{ text: v.name }, { text: v.from }]);
+---
+
+<BaseLayout title="黑神话悟空 白金奖杯 全图鉴" description="黑神话悟空的白金奖杯与全收集图鉴。">
+  <div class="container docs-shell">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar__back" href="/game/wukong/">← 黑神话悟空</a>
+      <p class="docs-sidebar__title">黑神话悟空 全图鉴</p>
+      <ul class="docs-nav__list">
+        <li><a href="/game/wukong/" >关于：黑神话悟空 全图鉴</a></li>
+        <li><a href="/game/wukong/award/" aria-current="page">白金奖杯 全图鉴</a></li>
+        {WukongData.categorys.map((c) => (
+          <li><a href={`/game/wukong/${c.key}/`}>{c.label}</a></li>
+        ))}
+      </ul>
+    </aside>
+
+    <div class="docs-body">
+      <article class="docs-article">
+        <header class="page-head">
+          <h1 class="page-head__title wukong-title">黑神话悟空 白金奖杯 全图鉴</h1>
+        </header>
+
+        <div class="prose hades-prose">
+          <div class="custom-block custom-block--tip">
+            <p class="custom-block__title"><strong>提示</strong></p>
+            <p>
+              本页面内容收集自<a href="https://www.gamersky.com/z/bmwukong/handbook/" target="_blank" rel="noopener noreferrer">游民星空：黑神话悟空攻略专题</a>，使用 AI 和人工的方式整理制作。
+            </p>
+            <p>不排除 AI 犯傻我又没看见的情况。</p>
+          </div>
+
+          <h2 id="awards">白金奖杯 <span class="section-count">{awards.length}</span></h2>
+          <div class="award-list">
+            {awards.map((award) => <AwardCard d={award} />)}
+          </div>
+
+          <h2 id="frogs">青蛙 <span class="section-count">{data.frogs.length}</span></h2>
+          <DataTable
+            head={['章节', '名称']}
+            rows={data.frogs.map((v, k) => [{ text: `第${k + 1}章` }, link(v.name, v.url)])}
+          />
+
+          <h2 id="loongs">四渎龙王 <span class="section-count">{data.loongs.length}</span></h2>
+          <DataTable
+            head={['名称', '攻略链接']}
+            rows={data.loongs.map((v) => [link(v.name, v.url), link('攻略链接', v.url)])}
+          />
+
+          <h2 id="calabashs">葫芦仙人 <span class="section-count">{data.calabashs.length}</span></h2>
+          <DataTable
+            head={['章节', '攻略链接']}
+            rows={data.calabashs.map((v, k) => [{ text: `第${k + 1}章` }, link('攻略链接', v)])}
+          />
+
+          <h2 id="horse">马哥 <span class="section-count">{data.horse.length}</span></h2>
+          <DataTable
+            head={['章节', '攻略链接']}
+            rows={data.horse.map((v, k) => [{ text: `第${k + 1}章` }, link('攻略链接', v)])}
+          />
+
+          <h2 id="roots">六根 <span class="section-count">{data.roots.length}</span></h2>
+          <DataTable head={['名称']} rows={data.roots.map((v: string) => [{ text: v }])} />
+
+          <h2 id="namebook">影神图 <span class="section-count">{namebookTotal}</span></h2>
+
+          <h3 id="namebook-small">小妖 <span class="section-count">{data.namebook.small.length}</span></h3>
+          <DataTable head={['名称', '章节']} rows={namebookRows(data.namebook.small)} />
+
+          <h3 id="namebook-boss">头目 <span class="section-count">{data.namebook.boss.length}</span></h3>
+          <DataTable head={['名称', '章节']} rows={namebookRows(data.namebook.boss)} />
+
+          <h3 id="namebook-king">妖王 <span class="section-count">{data.namebook.king.length}</span></h3>
+          <DataTable head={['名称', '章节']} rows={namebookRows(data.namebook.king)} />
+
+          <h3 id="namebook-character">人物 <span class="section-count">{data.namebook.character.length}</span></h3>
+          <DataTable head={['名称', '章节']} rows={namebookRows(data.namebook.character)} />
+
+          <h2 id="magic-weapon">法宝 <span class="section-count">{data.magicWeapon.length}</span></h2>
+          <DataTable
+            head={['名字', '攻略链接']}
+            rows={data.magicWeapon.map((v) => [{ text: v.name }, link('攻略链接', v.link)])}
+          />
+
+          <h2 id="magics">法术 <span class="section-count">{data.magics.reduce((sum, m) => sum + m.values.length, 0)}</span></h2>
+          {data.magics.map((magic) => (
+            <>
+              <h3>{magic.label} <span class="section-count">{magic.values.length}</span></h3>
+              {magic.values.map((v: string) => <p>{v}</p>)}
+            </>
+          ))}
+
+          <h2 id="king-suit">大圣套装 <span class="section-count">{data.kingSuit.length}</span></h2>
+          <DataTable
+            head={['名称', '获取方式', '攻略链接']}
+            rows={data.kingSuit.map((v) => [{ text: v.name }, { text: v.from }, link('攻略链接', v.link)])}
+          />
+
+          <h2 id="rubys">珍玩 <span class="section-count">{data.rubys.length}</span></h2>
+          <DataTable head={['名称']} rows={data.rubys.map((v) => [{ text: v.name }])} />
+
+          <h2 id="gold-medicines">金丹 <span class="section-count">{data.goldMedicines.length}</span></h2>
+          <DataTable head={['名称']} rows={data.goldMedicines.map((v) => [{ text: v.name }])} />
+
+          <h2 id="weapons">武器 <span class="section-count">{data.weapons.length}</span></h2>
+          <DataTable
+            head={['名称', '品级', '攻略链接']}
+            rows={data.weapons.map((v) => [{ text: v.name }, { text: v.level }, link('攻略链接', v.link)])}
+          />
+
+          <h2 id="armors">防具 <span class="section-count">{data.armors.length}</span></h2>
+          <DataTable
+            head={['名称', '部位', '攻略链接']}
+            rows={data.armors.map((v) => [{ text: v.name }, { text: v.part }, link('攻略链接', v.link)])}
+          />
+
+          <h2 id="changes">变化 <span class="section-count">{data.changes.length}</span></h2>
+          <DataTable
+            head={['名称', '描述']}
+            rows={data.changes.map((v) => [{ text: v.name }, { text: v.desc }])}
+          />
+
+          <h2 id="spirits">精魄 <span class="section-count">{data.spirits.length}</span></h2>
+          <DataTable
+            head={['名称', '品级']}
+            rows={data.spirits.map((v) => [{ text: v.name }, { text: v.level }])}
+          />
+
+          <h2 id="gourds">葫芦 <span class="section-count">{data.gourds.length}</span></h2>
+          <DataTable
+            head={['名称', '品级', '效果']}
+            rows={data.gourds.map((v) => [{ text: v.name }, { text: v.level }, { text: v.effect }])}
+          />
+
+          <h2 id="wines">酒品 <span class="section-count">{data.wines.length}</span></h2>
+          <DataTable
+            head={['名称', '品级', '效果']}
+            rows={data.wines.map((v) => [{ text: v.name }, { text: v.level }, { text: v.effect }])}
+          />
+
+          <h2 id="wine-ingredients">泡酒物 <span class="section-count">{data.wineIngredients.length}</span></h2>
+          <DataTable
+            head={['名称', '品级']}
+            rows={data.wineIngredients.map((v) => [{ text: v.name }, { text: v.level }])}
+          />
+
+          <h2 id="medicine-designs">丹方 <span class="section-count">{data.medicineDesigns.length}</span></h2>
+          <DataTable
+            head={['名称', '描述']}
+            rows={data.medicineDesigns.map((v) => [{ text: v.name }, { text: v.desc }])}
+          />
+
+          <h2 id="seeds">种子 <span class="section-count">{data.seeds.length}</span></h2>
+          <DataTable head={['名称']} rows={data.seeds.map((v) => [{ text: v.name }])} />
+
+          <h2 id="medicines">药材 <span class="section-count">{data.medicines.length}</span></h2>
+          <DataTable
+            head={['名称', '描述']}
+            rows={data.medicines.map((v) => [{ text: v.name }, { text: v.desc }])}
+          />
+
+          <h2 id="seats">蒲团 <span class="section-count">{data.seats.length}</span></h2>
+          <DataTable
+            head={['名称', '攻略链接']}
+            rows={data.seats.map((v) => [{ text: v.title }, link('攻略链接', v.link)])}
+          />
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

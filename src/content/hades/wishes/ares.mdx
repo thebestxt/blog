@@ -1,0 +1,193 @@
+---
+title: '阿瑞斯'
+---
+import LevelNums from '/src/components/hades/levelNums.astro';
+
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import InlineTooltip from '/src/components/hades/InlineTooltip.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+<R2Image src="/ares_big.png" sizeNum={300}/>
+
+阿瑞斯是奥林匹斯山的战神。
+
+## 普通祝福
+
+### <R2Image src="/blessing/ares/Vicious_Strike.webp" /> 凶恶打击 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的攻击造成更高伤害，并且施加 <InlineTooltip key="wounds" /> 。
+
++ 攻击伤害：<LevelNums levels={[ '+20%', '+30%', '+40%', '+50%' ]} />
+
+### <R2Image src="/blessing/ares/Vicious_Flourish.webp" /> 凶恶绝技 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的特技造成更高伤害，并且施加 <InlineTooltip key="wounds" /> 。
+
++ 特技伤害：<LevelNums levels={[ '+30%', '+40%', '+50%', '+60%' ]} />
+
+### <R2Image src="/blessing/ares/Sword_Ring.webp" /> 剑刃之环 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的法阵会在法阵中的每个敌人上方生成一柄下落的利剑。
+
++ 利剑伤害：<LevelNums levels={[ 80, 110, 140, 170 ]} />
+
+### <R2Image src="/blessing/ares/Stabbing_Rush.webp" /> 锋刃奔行 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的冲刺会在路径上生成一排下落的利剑。
+
++ 利剑伤害：<LevelNums levels={[ 30, 45, 60, 75 ]} />
+
+### <R2Image src="/blessing/ares/Grisly_Gain.webp" /> 喋血汇流 <R2Image src="/values/Earth.webp" size="mini" />
+
+使用武器击中敌人时，有概率溅出 <InlineLabel key="bloodDrop" />。拾取 <InlineLabel key="bloodDrop" /> 时会恢复 <InlineLabel key="magick" leftNum num="10" />。
+
++ 血浆概率：<LevelNums levels={[ '10%', '12%', '14%', '16%' ]} />
+
+### <R2Image src="/blessing/ares/Meat_Grinder.webp" /> 绞肉机器 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的 Ω 法阵同时还会在目标区域创造一道剑刃旋风。
+
++ 剑刃旋风伤害：<LevelNums levels={[ 30, 40, 50, 60 ]} />（毎 1 秒）
+
+### <R2Image src="/blessing/ares/Profuse_Bleeding.webp" /> 血染沙场 <R2Image src="/values/Earth.webp" size="mini" />
+
+每当受到 <InlineTooltip key="wounds" /> 影响的敌人受到伤害时，有可能溅出 <InlineLabel key="bloodDrop" />。
+
++ 血浆概率：+10%
+
+### <R2Image src="/blessing/ares/Grievous_Blow.webp" /> 重创一击 <R2Image src="/values/Earth.webp" size="mini" />
+
+受到 <InlineTooltip key="wounds" /> 影响的敌人受击时可能承受 200% 伤害。
+
++ 双倍伤害概率：<LevelNums levels={[ '10%', '15%', '20%', '25%' ]} />
+
+### <R2Image src="/blessing/ares/Visceral_Impact.webp" /> 剖心置腹 <R2Image src="/values/Earth.webp" size="mini" />
+
+每当你受到伤害或敌人死亡后，溅出 <InlineLabel key="bloodDrop" />，有概率触发两次。
+
++ 额外溅出血浆概率：<LevelNums levels={[ '25%', '35%', '45%', '55%' ]} />
+
+### <R2Image src="/blessing/ares/Mutual_Destruction.webp" /> 玉石俱焚 <R2Image src="/values/Earth.webp" size="mini" />
+
+获得造成 200% 伤害的概率；当前缺失的 <InlineLabel key="health" /> 越多，此概率越高。
+
++ 每点缺失的生命值提供概率：<LevelNums levels={[ '0.1%', '0.12%', '0.14%', '0.16%' ]} />
+
+### <R2Image src="/blessing/ares/Blood_Spree.webp" /> 浴血奋战 <R2Image src="/values/Earth.webp" size="mini" />
+
+<InlineLabel key="health" /> 低于 40 时，攻击和特技会恢复 <InlineLabel key="health" />。
+
++ 每次命中恢复生命值：4
+
+### <R2Image src="/blessing/ares/Cut_Above.webp" /> 倒悬之剑 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的 Ω 招式还会在每个击中的敌人上方生成一柄下落的利剑，但消耗 <InlineLabel key="magick" leftNum num="+5" />。
+
++ 利剑伤害：<LevelNums levels={[ 90, 120, 150, 180 ]} />
+
+## 特殊祝福
+
+### <R2Image src="/blessing/ares/Rallying_Cry.webp" /> 完备如璧 <InlineLabel key="funeng" />
+
+如果你至少拥有 8 个 <InlineLabel key="earth" />，任何来自奥林匹斯神的特殊效果伤害都会更加强力。
+
++ 奥林匹斯众神特殊效果伤害：+50%
+
++ 前置条件：<InlineLabel key="earth" num={4}/>
+
+### <R2Image src="/blessing/ares/Sanguinary_Savor.webp" /> 血腥品味 <InlineLabel key="legend" /> <R2Image src="/values/Earth.webp" size="mini" />
+
+溅出的 <InlineLabel key="bloodDrop" /> 效果更加强大，且会自动被你吸引。
+
++ 额外移动和武器速度：+100%
+
+## 双重祝福
+
+### <R2Image src="/blessing/ares/Heinous_Affront.webp" /> 赶尽杀绝 <InlineLabel key="doubleZeus" /> <R2Image src="/values/Aether.png" size="mini" />
+
+施加 <InlineTooltip key="wounds" /> 时还可以施加你所有的“受到伤害后”效果。
+
++ 对每个敌人触发时间间隔：6秒
+
++ 前置条件
+    + 任一：凶恶打击、凶恶绝技
+    + 任一：雷霆打击、雷霆绝技、风暴之环、电掣奔行、离子汇流
+    + 任一：剖心置腹、耀眼惩戒、神圣复仇
+
+### <R2Image src="/blessing/ares/Universal_Donor.webp" /> 一脉相承 <InlineLabel key="doubleHera" /> <R2Image src="/values/Aether.png" size="mini" />
+
+每当你离开一个地点时，保留部分 <InlineLabel key="bloodDrop" /> 增益。
+
++ 保留的 <InlineLabel key="bloodDrop" /> 增益上限：20%
+
++ 前置条件
+    + 任一：喋血汇流、剖心置腹、血染沙场
+    + 任一：誓约打击、誓约绝技、羁绊之环、结缘奔行、祖荫汇流
+
+### <R2Image src="/blessing/poseidon/Arterial_Spray.webp" /> 血海深仇 <InlineLabel key="doublePoseidon" /> <R2Image src="/values/Aether.png" size="mini" />
+
+来自 <InlineLabel key="poseidon" /> 的海浪效果有概率命中 2 次（还会染上冥河的颜色）。
+
++ 双倍海浪概率：25%
+
++ 前置条件
+    + 任一：凶恶打击、凶恶绝技、剑刃之环、锋刃奔行、喋血汇流
+    + 任一：浪潮打击、浪潮绝技
+
+### <R2Image src="/blessing/demeter/Hostile_Environment.webp" /> 肃杀之阵 <InlineLabel key="doubleDemeter" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的 Ω 法阵更强力，且会从你引导时开始一直跟随你移动。
+
+Ω 法阵伤害：+100%
+
++ 前置要求
+    + 任一：剑刃之环、绞肉机器
+    + 任一：冰霜打击、冰霜绝技、冰雪之环、凛风奔行、宁静汇流
+
+### <R2Image src="/blessing/apollo/Cutting_Edge.webp" /> 剑芒如雨 <InlineLabel key="doubleApollo" /> <R2Image src="/values/Aether.png" size="mini" />
+
+来自 <InlineLabel key="ares" /> 的下落利剑会额外落下 1 次，且在更大范围内造成伤害。
+
++ 利剑范围：+50%
++ 前置条件
+    + 任一：剑刃之环、锋刃奔行、倒悬之剑
+    + 任一：光耀打击、光耀绝技、烈日之环、炫目奔行、明光汇流
+
+### <R2Image src="/blessing/aphrodite/Carnal_Pleasure.webp" /> 血肉之欢 <InlineLabel key="doubleAphrodite" /> <R2Image src="/values/Aether.png" size="mini" />
+
+每当你收集 <InlineLabel key="bloodDrop" /> 时，有概率创造一发 <InlineTooltip key="heartthrobs" />。
+
++ <InlineTooltip key="heartthrobs" /> 概率：25%
+
++ 前置条件
+    + 任一：喋血汇流、剖心置腹、血染沙场
+    + 任一：心动打击、心动绝技、沦陷之环、激情奔行、翩翩汇流
+
+### <R2Image src="/blessing/hephaestus/Coffin_Nail.webp" /> 盖棺封钉 <InlineLabel key="doubleHephaestus" /> <R2Image src="/values/Aether.png" size="mini" />
+
+来自 <InlineLabel key="ares" /> 的下落利剑会立刻落下，且造成更高伤害。
+
++ 利剑额外伤害: +25
+
++ 前置要求：下列任一
+    + 剑刃之环、锋刃奔行、倒悬之剑
+    + 火山打击、火山绝技、轰鸣之环、烙印奔行、锤炼汇流
+
+### <R2Image src="/blessing/hestia/Fourth_Degree.webp" /> 四度烧伤 <InlineLabel key="doubleHestia" /> <R2Image src="/values/Aether.png" size="mini" />
+
+来自 <InlineLabel key="hestia" /> 的火球可以施加 <InlineTooltip key="wounds" /> ，且具有更高的威力。
+
++ 火球施加 <InlineTooltip key="wounds" /> 时额外威力：+250
+
++ 前置条件：下列任一
+    + 凶恶打击、凶恶绝技、剑刃之环、锋刃奔行、喋血汇流
+    + 掠火流星、燃焰焦炭
+
+### <R2Image src="/blessing/ares/Lance_of_Ares.webp" /> 阿瑞斯的长枪 <InlineLabel key="doubleSelene" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：其效果每次命中敌人都会施加 <InlineTooltip key="wounds" /> 。
+
++ 前置条件
+    + 拥有：星落如雨
+    + 任一：任意阿瑞斯祝福、断剑之柄

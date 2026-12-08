@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { documents, statusLabel } from '../../../data/documents';
+import { buildAutoNav } from '../../../lib/docs';
+
+export async function getStaticPaths() {
+  // memos 用自定义的 hero 首页（src/pages/documents/memos/index.astro）
+  return documents
+    .filter((project) => !['memos', 'memos2025', 'inquirer'].includes(project.slug))
+    .map((project) => ({ params: { doc: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const all = await getCollection('docs');
+const entries = all.map((entry) => ({ id: entry.id, title: entry.data.title }));
+const nav = project.nav ?? buildAutoNav(project.slug, entries);
+
+const count = entries.filter((entry) => entry.id.startsWith(`${project.slug}/`)).length;
+const chapters = nav.filter((item) => item.href);
+const groups = nav.filter((item) => item.items);
+---
+
+<BaseLayout title={project.title} description={project.summary}>
+  <div class="container">
+    <header class="doc-hero">
+      <span class="doc-hero__icon" aria-hidden="true">{project.icon}</span>
+      <h1 class="doc-hero__title">{project.title}</h1>
+      {project.summary && <p class="doc-hero__summary">{project.summary}</p>}
+      <p class="doc-hero__meta">
+        <span class="doc-badge doc-badge--{project.status}">{statusLabel[project.status]}</span>
+        <span>{count} 篇</span>
+        {project.source && <a href={project.source.href} target="_blank" rel="noopener noreferrer">{project.source.label} ↗</a>}
+      </p>
+      <a class="button doc-hero__start" href={project.entry}>开始阅读 →</a>
+    </header>
+
+    {
+      (chapters.length > 0 || groups.length > 0) && (
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">目录</h2>
+          </div>
+          <ul class="doc-chapters">
+            {chapters.map((item) => (
+              <li>
+                <a href={item.href}>{item.title}</a>
+              </li>
+            ))}
+            {groups.map((group) => (
+              <li class="doc-chapters__group">
+                <p class="doc-chapters__group-title">{group.title}</p>
+                <ul class="doc-chapters">
+                  {group.items?.map((child) => (
+                    <li>
+                      <a href={child.href}>{child.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+import site from '../site.config';
+import Header from '../components/Header.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  /** 页面标题，会套进 site.titleTemplate；不传则用「站点名 · 副标题」 */
+  title?: string;
+  description?: string;
+  /** og:type，文章页传 article */
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+}
+
+const { title, description = site.description, type = 'website', publishedTime } = Astro.props;
+
+const pageTitle = title
+  ? site.titleTemplate.includes('%s')
+    ? site.titleTemplate.replace('%s', title)
+    : `${title} · ${site.name}`
+  : `${site.name} · ${site.subtitle}`;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          /* 读不到就用默认浅色 */
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name} · 文章`}
+      href={new URL('/rss.xml', site.url).href}
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={site.locale} />
+    <meta name="twitter:card" content="summary" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <Header />
+    <SearchDialog />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import '../scripts/back-to-list';
+      import '../scripts/code-group';
+      import '../scripts/code-copy';
+      import '../scripts/inline-toc';
+      import '../scripts/toc';
+    </script>
+  </body>
+</html>

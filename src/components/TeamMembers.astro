@@ -1,0 +1,52 @@
+---
+import type { TeamMember } from '../data/team-members';
+
+interface Props {
+  members: TeamMember[];
+  size?: 'small' | 'medium';
+}
+
+const { members, size = 'medium' } = Astro.props;
+
+/** 只内置 VitePress 里最常用的两个图标，其他用数据里的 svg */
+const ICONS: Record<string, string> = {
+  github:
+    'M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z',
+  twitter:
+    'M23 4.9c-.8.4-1.7.6-2.6.8a4.5 4.5 0 0 0 2-2.5c-.9.5-1.9.9-2.9 1.1a4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.5 3.6a4.5 4.5 0 0 0 1.4 6 4.4 4.4 0 0 1-2 .6v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 1 20a12.7 12.7 0 0 0 6.9 2c8.3 0 12.8-6.9 12.8-12.8v-.6c.9-.6 1.6-1.4 2.3-2.3Z',
+};
+---
+
+<div class:list={['team-members', { 'team-members--small': size === 'small' }]}>
+  {
+    members.map((member) => (
+      <div class="team-member">
+        <img class="team-member__avatar" src={member.avatar} alt={member.name} loading="lazy" />
+        <div class="team-member__body">
+          <div class="team-member__name">{member.name}</div>
+          {member.title && <div class="team-member__title">{member.title}</div>}
+          {member.links.length > 0 && (
+            <div class="team-member__links">
+              {member.links.map((link) => (
+                <a
+                  href={link.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={typeof link.icon === 'string' ? link.icon : '主页'}
+                >
+                  {typeof link.icon === 'string'
+                    ? ICONS[link.icon] && (
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d={ICONS[link.icon]} fill="currentColor" />
+                        </svg>
+                      )
+                    : <span class="team-member__icon" set:html={link.icon.svg} />}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { documents, statusLabel } from '../../data/documents';
+---
+
+<BaseLayout title="文档站" description="翻译和整理的一些技术文档。">
+  <div class="container">
+    <header class="page-head doc-index">
+      <h1 class="page-head__title">文档站</h1>
+      <p class="doc-index__intro">
+        翻译以及写文档爱好者，曾参与多部文档翻译，也自己主导过一些文档的编写。
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">文档列表</h2>
+      </div>
+
+      <ul class="doc-list">
+        {
+          documents.map((project) => (
+            <li>
+              <a class="doc-list__item" href={`/documents/${project.slug}/`}>
+                <span class="doc-list__icon" aria-hidden="true">
+                  {project.icon}
+                </span>
+                <span class="doc-list__main">
+                  <span class="doc-list__title">
+                    {project.title}
+                    <span class:list={['doc-badge', `doc-badge--${project.status}`]}>
+                      {statusLabel[project.status]}
+                    </span>
+                  </span>
+                  {project.summary && <span class="doc-list__summary">{project.summary}</span>}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <a class="doc-note" href="/documents/note/">
+      文档翻译心得 →
+    </a>
+  </div>
+</BaseLayout>

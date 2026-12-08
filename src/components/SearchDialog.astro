@@ -1,0 +1,57 @@
+---
+/**
+ * 站内搜索弹框：Cmd / Ctrl + K 或点页头按钮打开。
+ * 放在 body 里（不在页头内），fixed 定位才是相对视口的。
+ * 索引与匹配逻辑见 src/scripts/search.ts。
+ */
+---
+
+<div class="search-modal" data-search-modal aria-hidden="true">
+  <div class="search-modal__backdrop" data-search-close></div>
+
+  <div class="search-modal__panel" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-modal__field">
+      <svg class="search-modal__icon" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7" />
+        <path
+          d="M12.8 12.8 17 17"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <input
+        class="search-modal__input"
+        type="search"
+        placeholder="搜索文章、文档、游戏攻略…"
+        aria-label="搜索关键词"
+        aria-controls="search-results"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        data-search-input
+      />
+
+      <button class="search-modal__close" type="button" aria-label="关闭搜索" data-search-close>
+        <span class="search-modal__close-key">Esc</span>
+        <span class="search-modal__close-text">关闭</span>
+      </button>
+    </div>
+
+    <ul class="search-modal__results" id="search-results" role="listbox" aria-label="搜索结果" data-search-results></ul>
+
+    <p class="search-modal__status" role="status" aria-live="polite" data-search-status hidden></p>
+
+    <div class="search-modal__foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/search';
+</script>

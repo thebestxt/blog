@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { collectCategories, getPosts, groupByYear } from '../../lib/posts';
+
+const posts = await getPosts();
+const groups = groupByYear(posts);
+const categories = collectCategories(posts);
+---
+
+<BaseLayout title="文章" description="全部文章，按时间倒序。" type="website">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">文章列表</h1>
+      <!-- <p class="page-head__desc">共 {posts.length} 篇，按发布时间倒序排列。</p> -->
+      <p class="page-head__desc">Keep hungry, keep foolish.</p>
+    </header>
+
+    {
+      groups.length > 0 ? (
+        <div data-paged>
+          {groups.map((group) => (
+            <section class="year-group" aria-label={`${group.year} 年`}>
+              <h2 class="year-group__title">{group.year}</h2>
+              <ul class="post-list">
+                {group.posts.map((post) => (
+                  <PostCard post={post} level={3} />
+                ))}
+              </ul>
+            </section>
+          ))}
+          <nav class="pager" data-pager aria-label="分页"></nav>
+        </div>
+      ) : (
+        <p class="empty-state">还没有文章。</p>
+      )
+    }
+
+    {
+      categories.length > 0 && (
+        <section class="section" aria-labelledby="categories-title">
+          <div class="section__head">
+            <h2 class="section__title" id="categories-title">
+              分类
+            </h2>
+            <a class="section__more" href="/blog/categories/">全部分类 →</a>
+          </div>
+          <ul class="chip-row" style="margin-top: 1rem">
+            {categories.map((item) => (
+              <li>
+                <a class="chip" href={`/blog/category/${encodeURIComponent(item.name)}/`}>
+                  {item.name} · {item.count}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+  <script>
+    import { initPagination } from '../../scripts/pagination.js';
+    initPagination();
+  </script>
+</BaseLayout>

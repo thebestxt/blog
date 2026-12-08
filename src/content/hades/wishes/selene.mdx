@@ -1,0 +1,699 @@
+---
+title: '塞勒涅'
+---
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import InlineTooltip from '/src/components/hades/InlineTooltip.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+<R2Image src="/selene_big.png" sizeNum={300}/>
+
+月亮女神，月亮的化身。
+
+塞勒涅每晚会给出三个巫咒，你只能选择一个；消耗足够 <InlineLabel key="magick" /> 后即可发动。选中巫咒后，之后再次遇到她时，奖励会进入该巫咒的银月之路（繁星之路），用来强化当前巫咒。
+
+### 银月之路
+
+绑定在当前巫咒上的升级树。不同来源提供的强化次数不同：
+
++ 普通银月之路：3 次强化
++ 黯淡银月之路（哀伤原野）：1 次强化
++ 辉耀银月之路（塔耳塔罗斯、山巅，或涅墨西斯的公平交易）：5 次强化
+
+佩戴信物 <R2Image src="/gifts/Moon_Beam.webp" size="mini" /> 皎月光束时，会提高下一个塞勒涅奖励出现的概率，并使下一次银月之路额外给予 3 / 4 / 5 / 7 个强化点数。
+
+### 月辉（Full / Half / Crescent）
+
+选择巫咒时，每个选项会附带一种月辉，决定下一次银月之路额外获得多少强化（每晚随机变化）：
+
++ 满月辉光（Full Moonglow）：潜力最高，下一次银月之路额外 +2 次强化
++ 半月辉光（Half Moonglow）：潜力较高，下一次银月之路额外 +1 次强化
++ 弦月辉光（Crescent Moonglow）：无额外加成
+
+黑衣「塞勒涅形态」的专属巫咒「星落如雨」不受月辉影响。
+
+## <R2Image src="/blessing/selene/Phase_Shift.webp" sizeNum={70} /> 月相更替
+
+你的巫咒使一切事物减缓 50%，持续 4 秒。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：130
+
+### <R2Image src="/blessing/selene/Steadfastness.webp" sizeNum={40} /> 坚毅
+
+在使用巫咒后，你于此遭遇战中受到的伤害 -2%。
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/selene/Patience.webp" sizeNum={40} /> 沉着
+
+你的巫咒持续时间延长 0.5 秒。
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/selene/Accumulation.webp" sizeNum={40} /> 蓄势
+
+在你巫咒的持续时间内，每杀死一个敌人便获得 +1% 伤害，持续至你再次使用之。
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/selene/Purification.webp" sizeNum={40} /> 澄澈
+
+当你使用巫咒时，大多数敌人的远程攻击飞弹会立刻被消除。
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/selene/Contingency.webp" sizeNum={40} /> 应急
+
+你的 <InlineLabel key="deathDefiance" /> 会使你的巫咒立即就绪。
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/selene/Alacrity.webp" sizeNum={40} /> 轻灵
+
+在你巫咒的持续时间内，你的移动和武器速度 +30%。
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/selene/Precision.webp" sizeNum={40} /> 精准
+
+在你巫咒的持续时间内，你拥有 +10% 暴击率。
+
++ 充能需要耗费魔力：+50
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/selene/Stillness.webp" sizeNum={40} /> 静谧
+
+你的巫咒使一切事物额外减缓 75%。
+
++ 充能需要耗费魔力：+30
+
++ 前置条件：月相更替
+
+### <R2Image src="/blessing/demeter/Squall_of_Demeter.webp" sizeNum={40} /> 得墨忒尔的狂风 <InlineLabel key="doubleDemeter" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：所有敌人在效果持续时间内每 0.2 秒受到 20 伤害。
+
++ 前置条件：月相更替
+    + 下列一项：任意得墨忒尔的祝福、金穗麦束
+
+## <R2Image src="/blessing/selene/Twilight_Curse.webp" sizeNum={70} /> 暮夜诅咒
+
+你的巫咒发射一枚追踪弹，对至多 5 个不免疫变形的敌人施加 <InlineTooltip key="morph" />。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：40
+
+### <R2Image src="/blessing/selene/Exposure.webp" sizeNum={40} /> 暴露
+
+你对受 <InlineTooltip key="morph" /> 影响的敌人造成 +10% 伤害。
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Humility.webp" sizeNum={40} /> 屈辱
+
+你的巫咒持续时间延长 2 秒。
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Ambition.webp" sizeNum={40} /> 雄心
+
+你的巫咒对区域守卫造成 +400 伤害。
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Extinction.webp" sizeNum={40} /> 灭绝
+
+受 <InlineTooltip key="morph" /> 影响的敌人死亡时，产生爆炸并对附近的敌人造成 300 伤害。
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Decline.webp" sizeNum={40} /> 衰败
+
+当 <InlineTooltip key="morph" /> 结束时，受影响的敌人失去 5% <InlineLabel key="health" />。
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Spread.webp" sizeNum={40} /> 散布
+
+你的巫咒可以额外向 +10 个敌人弹射。
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Orchestration.webp" sizeNum={40} /> 召集
+
+你的法阵会令所有受到 <InlineTooltip key="morph" /> 影响的敌人出现在法阵之中。
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Infection.webp" sizeNum={40} /> 蚕食
+
+你的巫咒同时还会附带你的其它能力能够施加的所有诅咒状态。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Sustenance.webp" sizeNum={40} /> 食粮
+
+你的巫咒有 30% 的概率将敌人变为恢复 10 <InlineLabel key="health" /> 的物品，每地点至多 1 次。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/selene/Bearing.webp" sizeNum={40} /> 忍耐
+
+每当你使用巫咒时，获得 +10 <InlineLabel key="armor" />，持续至效果结束。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：暮夜诅咒
+
+### <R2Image src="/blessing/zeus/Temper_of_Zeus.webp" sizeNum={40} /> 宙斯的雷霆 <InlineLabel key="doubleZeus" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：闪电反复在飞弹周围造成 80 伤害。
+
++ 前置条件：暮夜诅咒
+    + 下列一项：任意宙斯的祝福、云纹手镯
+
+## <R2Image src="/blessing/selene/Lunar_Ray.webp" sizeNum={70} /> 月光射线
+
+你的巫咒射出一道月光射线，在 2 秒内造成至多 800 伤害。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：30
+
+### <R2Image src="/blessing/selene/Intensity.webp" sizeNum={40} /> 刺目
+
+你的巫咒在施放过程中每 1 秒获得 +40 威力。
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/selene/Dispersion.webp" sizeNum={40} /> 辐射
+
+你的巫咒在目标点造成范围伤害。
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/selene/Obstinance.webp" sizeNum={40} /> 久续
+
+你的巫咒持续发射的时间上限提高 1 秒。
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/selene/Contact.webp" sizeNum={40} /> 触动
+
+每当你使用巫咒时，它第一次造成的伤害具有 +500 威力。
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/selene/Exodus.webp" sizeNum={40} /> 贯穿
+
+你的巫咒会穿透敌人。
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/selene/Overflow.webp" sizeNum={40} /> 溢流
+
+你的巫咒还会对你周围的区域每 0.2 秒造成 50 伤害。
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/selene/Prominence.webp" sizeNum={40} /> 长明
+
+你的巫咒会在你使用之处持续，自发瞄准并射出。
+
++ 充能需要耗费魔力：+60
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/selene/Trinity.webp" sizeNum={40} /> 三岔（塞勒涅）
+
+你的巫咒散射出 3 道光束。
+
++ 充能需要耗费魔力：+90
+
++ 前置条件：月光射线
+
+### <R2Image src="/blessing/apollo/Shine_of_Apollo.webp" sizeNum={40} /> 阿波罗的光耀 <InlineLabel key="doubleApollo" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：发射注入日光的射线，范围更大，且具有 +500 威力。
+
++ 前置条件：月光射线
+    + 下列一项：任意阿波罗的祝福、和煦光子
+
+## <R2Image src="/blessing/selene/Wolf_Howl.webp" sizeNum={70} /> 寂夜狼嚎
+
+你的巫咒令你腾空而起，然后在目标区域从天而降，造成 200 伤害。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：50
+
+### <R2Image src="/blessing/selene/Hunger.webp" sizeNum={40} /> 饥饿
+
+你的巫咒对 <InlineLabel key="armor" /> 造成 +20% 伤害。
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Urgency.webp" sizeNum={40} /> 迫切
+
+在使用巫咒后，你于本次遭遇战中移动速度加快 5%。
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Instinct.webp" sizeNum={40} /> 直觉
+
+你的巫咒获得 +50 威力。
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Vicinity.webp" sizeNum={40} /> 扫荡
+
+你的巫咒造成伤害的范围增大 50%。
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Lethality.webp" sizeNum={40} /> 致命
+
+在使用巫咒后，你的攻击或特技下一击必定暴击。
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Duality.webp" sizeNum={40} /> 起落
+
+你的巫咒在你腾空之前也会造成伤害。
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Frenzy.webp" sizeNum={40} /> 狂暴（塞勒涅）
+
+你的巫咒还会造成你冲刺祝福的效果，至多对 5 个敌人生效。
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Tenacity.webp" sizeNum={40} /> 坚韧
+
+在使用巫咒后，获得 +20 <InlineLabel key="armor" />，持续 3 秒。
+
++ 充能需要耗费魔力：+30
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/selene/Brutality.webp" sizeNum={40} /> 凶蛮
+
+在使用巫咒后，你可以立即在 3 秒内额外使用 1 次。
+
++ 充能需要耗费魔力：+15
+
++ 前置条件：寂夜狼嚎
+
+### <R2Image src="/blessing/hephaestus/Hand_of_Hephaestus.webp" sizeNum={40} /> 赫菲斯托斯的锤炼 <InlineLabel key="doubleHephaestus" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：在落地时引发 <InlineTooltip key="blast" />，造成 800 伤害。
+
++ 轰击伤害：800
+
++ 前置条件：寂夜狼嚎
+    + 下列一项：任意赫菲斯托斯的祝福、精金碎片
+
+## <R2Image src="/blessing/selene/Moon_Water.webp" sizeNum={70} /> 映月清泉
+
+你的巫咒恢复 15 <InlineLabel key="health" />，至多使用 3 次；泉水会恢复所有使用次数。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：70
+
+### <R2Image src="/blessing/selene/Fortune.webp" sizeNum={40} /> 福缘
+
+每当你使用巫咒时，获得 +15 <InlineLabel key="gold" />。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Vigor.webp" sizeNum={40} /> 活力
+
+你的巫咒恢复 +10 <InlineLabel key="health" />。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Purity.webp" sizeNum={40} /> 纯净
+
+你的巫咒恢复 +50 <InlineLabel key="magick" />。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Abundance.webp" sizeNum={40} /> 丰足
+
+在使用泉水前，你可以额外使用巫咒 1 次。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Zeal.webp" sizeNum={40} /> 热忱
+
+在使用巫咒后，你造成的伤害 +50%，持续 5 秒。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Panacea.webp" sizeNum={40} /> 灵药
+
+你的巫咒同时还会为你恢复 2 秒内失去的所有 <InlineLabel key="health" />。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Conservation.webp" sizeNum={40} /> 储备
+
+使用泉水会使巫咒可用的次数 +3，即使你仍有次数未用完。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Radiance.webp" sizeNum={40} /> 光彩
+
+你的巫咒使你进入无敌状态，持续 1 秒。
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Clarity.webp" sizeNum={40} /> 明晰
+
+使用巫咒后，施展 Ω 招式时快速恢复 <InlineLabel key="magick" />，持续 5 秒。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Tribulation.webp" sizeNum={40} /> 神罚
+
+你的巫咒同时还会激活来自你祝福的“受到伤害后”效果。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/selene/Saturation.webp" sizeNum={40} /> 饱和
+
+你的巫咒同时还会立即创造一个 Ω 法阵，且该 Ω 法阵具有 100% 暴击率。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：映月清泉
+
+### <R2Image src="/blessing/poseidon/Pride_of_Poseidon.webp" sizeNum={40} /> 波塞冬的骄傲 <InlineLabel key="doublePoseidon" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：在 10 秒内，每秒恢复 40 <InlineLabel key="health" /> 和 50 <InlineLabel key="magick" />。
+
++ 前置条件：映月清泉
+    + 下列一项：任意波塞冬的祝福、波漾之海
+
+## <R2Image src="/blessing/selene/Night_Bloom.webp" sizeNum={70} /> 暗夜苏生
+
+你的巫咒会唤起上一个此遭遇战死亡的敌人为你而战，持续 12 秒。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：60
+
+### <R2Image src="/blessing/selene/Devotion.webp" sizeNum={40} /> 信念
+
+你唤起的仆从造成 +10% 伤害。
+
++ 前置条件：暗夜苏生
+
+### <R2Image src="/blessing/selene/Servitude.webp" sizeNum={40} /> 苦役
+
+你唤起的仆从会在当前地点中一直战斗，不再具有时间限制。
+
++ 前置条件：暗夜苏生
+
+### <R2Image src="/blessing/selene/Retaliation.webp" sizeNum={40} /> 报复
+
+你唤起的仆从具有所有来自你祝福的“受到伤害后”效果。
+
++ 前置条件：暗夜苏生
+
+### <R2Image src="/blessing/selene/Rigor.webp" sizeNum={40} /> 活力
+
+你唤起的仆从移动和攻击速度 +60%。
+
++ 前置条件：暗夜苏生
+
+### <R2Image src="/blessing/selene/Confluence.webp" sizeNum={40} /> 汇聚
+
+你的法阵会令唤起的仆从出现在法阵之中。
+
++ 前置条件：暗夜苏生
+
+### <R2Image src="/blessing/selene/Selflessness.webp" sizeNum={40} /> 牺牲
+
+每当你将要受到伤害时，你唤起的仆从为你承担其中的 20%。
+
++ 前置条件：暗夜苏生
+
+### <R2Image src="/blessing/selene/Devastation.webp" sizeNum={40} /> 爆发
+
+唤起的仆从首次击中敌人时造成 +500 伤害。
+
++ 充能需要耗费魔力：+10
+
++ 前置条件：暗夜苏生
+
+### <R2Image src="/blessing/hera/Nurture_of_Hera.webp" sizeNum={40} /> 赫拉的调教 <InlineLabel key="doubleHera" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：仆从行动速度 +25%，且获得 +30% 暴击率。
+
++ 前置条件：暗夜苏生
+    + 下列一项：任意赫拉的祝福、华彩手扇
+
+## <R2Image src="/blessing/selene/Total_Eclipse.webp" sizeNum={70} /> 月食殆尽
+
+你的巫咒会在 4 秒后于大范围内产生轰击，造成 1000 伤害。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：90
+
+### <R2Image src="/blessing/selene/Magnitude.webp" sizeNum={40} /> 质量
+
+你的巫咒获得 +100 威力。
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Vastness.webp" sizeNum={40} /> 浩瀚
+
+你的巫咒造成伤害的范围增大 20%。
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Consequence.webp" sizeNum={40} /> 果报
+
+每当你的巫咒命中区域守卫时，你的下一个巫咒获得 30 <InlineLabel key="magick" /> 充能。
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Fragmentation.webp" sizeNum={40} /> 爆裂
+
+你的巫咒同时会创造 3 发更小的爆炸，在 0.5 秒后造成 100 伤害。
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Numbness.webp" sizeNum={40} /> 禁锢
+
+在你使用巫咒后，目标区域中的敌人的移动速度减慢 80%。
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Softness.webp" sizeNum={40} /> 脆弱
+
+在你使用巫咒后，目标区域中的敌人受到的伤害 +30%。
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Devastation.webp" sizeNum={40} /> 反复（塞勒涅）
+
+你的巫咒额外产生 1 次爆炸，在首次爆炸的 2 秒后生效。
+
++ 充能需要耗费魔力：+50
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Excess.webp" sizeNum={40} /> 万全
+
+你的巫咒会在轰炸过后立刻在目标区域创造 Ω 法阵。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/selene/Eminence.webp" sizeNum={40} /> 辉耀
+
+在使用巫咒后，你在爆炸生效前获得 +50 <InlineLabel key="armor" />。
+
++ 充能需要耗费魔力：+50
+
++ 前置条件：月食殆尽
+
+### <R2Image src="/blessing/hestia/Heart_of_Hestia.webp" sizeNum={40} /> 赫斯提亚的炉火 <InlineLabel key="doubleHestia" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：快速对所有敌人施加 <InlineTooltip key="scorch" />，直到爆炸生效。
+
++ 前置条件：月食殆尽
+    + 下列一项：任意赫斯提亚的祝福、长燃之烬
+
+## <R2Image src="/blessing/selene/Dark_Side.webp" sizeNum={70} /> 黑暗形态
+
+你的巫咒将你化作无敌的梦魇，获得全新的能力，持续 5 秒。
+
++ 就绪需要消耗 <InlineLabel key="magick" />：110
+
+### <R2Image src="/blessing/selene/Tension.webp" sizeNum={40} /> 反射
+
+在使用巫咒后，你于本次遭遇战中获得 +1% 闪避率。
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Bloodthirst.webp" sizeNum={40} /> 凶残
+
+在你巫咒的持续时间内，你造成的伤害 +20%。
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Focus.webp" sizeNum={40} /> 专注
+
+你的巫咒持续时间延长 0.5 秒。
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Savagery.webp" sizeNum={40} /> 狂野
+
+在巫咒的持续时间内，你的基础攻击速度 +25%。
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Dominion.webp" sizeNum={40} /> 统御
+
+在你巫咒的持续时间内，你的基础法阵造成 +30% 伤害。
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Contingency.webp" sizeNum={40} /> 应急
+
+你的 <InlineLabel key="deathDefiance" /> 会使你的巫咒立即就绪。
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Splendor.webp" sizeNum={40} /> 耀眼
+
+在你巫咒的持续时间内，你的基础特技获得特技祝福的增益。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Sanctity.webp" sizeNum={40} /> 圣洁
+
+在你巫咒的持续时间内，你的基础法阵具有你 Ω 法阵的效果。
+
++ 充能需要耗费魔力：+10
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Resonance.webp" sizeNum={40} /> 同调
+
+在巫咒的持续时间内，你的基础攻击获得攻击祝福的增益。
+
++ 充能需要耗费魔力：+20
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/selene/Horror.webp" sizeNum={40} /> 恐怖
+
+在你巫咒的持续时间内，你的基础特技对远距离的敌人必定暴击。
+
++ 前置条件：黑暗形态
+
+### <R2Image src="/blessing/aphrodite/Allure_of_Aphrodite.webp" sizeNum={40} /> 阿弗洛狄忒的诱惑 <InlineLabel key="doubleAphrodite" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：你持续创造 <InlineTooltip key="heartthrobs" />，每发造成 80 伤害。
+
++ 前置条件：黑暗形态
+    + 下列一项：任意阿弗洛狄忒的祝福、美丽妆镜
+
+## <R2Image src="/blessing/selene/Sky_Fall.webp" sizeNum={70} /> 星落如雨
+
+你的巫咒对附近随机敌人造成 50 伤害并施加 <InlineTooltip key="shink" />，重复 8 次。
+
++ 就绪需要消耗 <InlineLabel key="magick" /> ：60
+
++ 前置条件：塞勒涅形态
+
+### <R2Image src="/blessing/selene/Brilliance.webp" sizeNum={40} /> 耀光
+
+你的巫咒造成伤害的次数 +1。
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/selene/Sting.webp" sizeNum={40} /> 锋芒
+
+你的巫咒获得 +10 威力。
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/selene/Omen.webp" sizeNum={40} /> 噩兆
+
+受 <InlineTooltip key="shink" /> 影响的敌人受到 Ω 招式伤害时，伤害 +5%。
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/selene/Ferocity.webp" sizeNum={40} /> 凶残
+
+你的巫咒每次命中同一个敌人时造成 +50% 伤害。
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/selene/Calm.webp" sizeNum={40} /> 沉着
+
+在你巫咒的持续时间内，你受到的伤害 -20%。
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/selene/Ambition.webp" sizeNum={40} /> 雄心
+
+你的巫咒对区域守卫造成 +30% 伤害。
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/selene/Cascade.webp" sizeNum={40} /> 倾曳
+
+每当你使用 Ω 招式时，附近的 1 个随机敌人会被你的巫咒袭击。
+
++ 充能需要耗费 <InlineLabel key="magick" />：+30
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/selene/Prism.webp" sizeNum={40} /> 绚烂
+
+你的巫咒每次额外命中 2 个敌人。
+
++ 充能需要耗费 <InlineLabel key="magick" />：+30
+
++ 前置条件：星落如雨
+
+### <R2Image src="/blessing/ares/Lance_of_Ares.webp" sizeNum={40} /> 阿瑞斯的长枪 <InlineLabel key="doubleAres" /> <R2Image src="/values/Aether.png" size="mini" />
+
+你的巫咒可以获得神助：其效果每次命中敌人都会施加 <InlineTooltip key="wounds" />。
+
++ 前置条件：星落如雨
+    + 下列一项：任意阿瑞斯的祝福、断剑之柄
+
+## 通用星途
+
+### <R2Image src="/blessing/selene/Purpose.webp" sizeNum={40} /> 决意
+
+在使用巫咒后，你于本次遭遇战中造成的伤害 +5%。
+
++ 前置条件：下列一项
+    + 暮夜诅咒、月食殆尽、月光射线、暗夜苏生
+
+### <R2Image src="/blessing/selene/Growth.webp" sizeNum={40} /> 成长（塞勒涅）
+
+你的巫咒还会额外以每秒 <InlineLabel key="magick" leftNum num="1" /> 的速率自动充能。
+
++ 前置条件：下列一项
+    + 暮夜诅咒、寂夜狼嚎、黑暗形态、月相更替、月光射线、星落如雨、暗夜苏生
+
+### <R2Image src="/blessing/selene/Preparation.webp" sizeNum={40} /> 预备
+
+每当你进入地点时，巫咒便会具有 40% 充能。
+
++ 前置条件：下列一项
+    + 月食殆尽、月相更替、暗夜苏生

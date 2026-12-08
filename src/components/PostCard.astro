@@ -1,0 +1,48 @@
+---
+import type { Post } from '../lib/posts';
+import { categoryHref, countWords, formatDate, isUpdated, isoDate, postHref, postTime, tagHref } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  /** 标题层级：首页/列表页在分组标题下用 3，分类标签页用 2 */
+  level?: 2 | 3;
+}
+
+const { post, level = 2 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+const { title, description, date, category, tags, draft } = post.data;
+const words = countWords(post.body);
+const updated = isUpdated(post);
+const href = post.data.link ?? postHref(post);
+const visibleTags = tags.slice(0, 3);
+---
+
+<li class="post-item">
+  <div class="post-item__link">
+    <div class="post-item__date">
+      <time datetime={isoDate(date)}>{formatDate(date, 'short')}</time>
+    </div>
+
+    <div class="post-item__main">
+      <Heading class="post-item__title">
+        <a class="post-item__anchor" href={href}>{title}</a>
+      </Heading>
+
+      {description && <p class="post-item__desc">{description}</p>}
+
+      <div class="post-item__meta">
+        <a class="chip" href={categoryHref(category)}>{category}</a>
+        {words > 0 && <span class="chip chip--plain">{words} 字</span>}
+        {updated && <span class="chip chip--plain">更新于 {formatDate(postTime(post), 'short')}</span>}
+        {
+          visibleTags.map((tag) => (
+            <a class="chip chip--plain" href={tagHref(tag)}>
+              #{tag}
+            </a>
+          ))
+        }
+        {draft && <span class="post-item__draft">草稿</span>}
+      </div>
+    </div>
+  </div>
+</li>

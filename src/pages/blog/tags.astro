@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectTags, getPosts, tagHref } from '../../lib/posts';
+
+const posts = await getPosts();
+const tags = collectTags(posts);
+---
+
+<BaseLayout title="标签" description="按标签浏览全部文章。">
+  <div class="container">
+    <header class="page-head">
+      <p class="hero__eyebrow">标签</p>
+      <h1 class="page-head__title">全部标签</h1>
+      {tags.length > 0 && <p class="page-head__desc">{tags.length} 个标签，共 {posts.length} 篇文章。</p>}
+    </header>
+
+    {
+      tags.length > 0 ? (
+        <ul class="term-cloud">
+          {tags.map((tag) => (
+            <li>
+              <a class="term-cloud__item" href={tagHref(tag.name)}>
+                <span class="term-cloud__name">#{tag.name}</span>
+                <span class="term-cloud__count">{tag.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-state empty-state--tight">
+          还没有标签。在文章 frontmatter 里写上 <code>tags: [前端, CSS]</code>，这里就会自动出现。
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

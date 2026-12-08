@@ -1,0 +1,32 @@
+---
+const content = await Astro.slots.render('default')
+---
+
+<span class="echo-title">
+  <span class="echo-seg echo-seg-1" set:html={content} /><span class="echo-seg echo-seg-2" aria-hidden="true" set:html={content} /><span class="echo-seg echo-seg-3" aria-hidden="true" set:html={content} />
+</span>
+
+<style lang="scss">
+  .echo-title {
+    display: inline;
+    font-weight: inherit;
+    letter-spacing: 0.02em;
+  }
+
+  .echo-seg {
+    display: inline;
+  }
+
+  /* 回声式渐淡：第一遍最实，后两遍依次变淡 */
+  .echo-seg-1 {
+    opacity: 1;
+  }
+
+  .echo-seg-2 {
+    opacity: 0.52;
+  }
+
+  .echo-seg-3 {
+    opacity: 0.24;
+  }
+</style>

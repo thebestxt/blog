@@ -1,0 +1,14 @@
+/* 黑神话悟空的自定义字体（只在这个区块的页面加载） */
+@font-face {
+  font-family: 'yunfeng';
+  src: url('https://image-space.thebestxt.cc/website/YunFengFeiYunTi-2.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+.wukong-title {
+  font-family: 'yunfeng', var(--font-sans);
+  font-weight: 200;
+  letter-spacing: 0.02em;
+}

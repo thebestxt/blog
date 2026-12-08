@@ -1,0 +1,44 @@
+---
+title: '美狄亚'
+---
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+<R2Image src="/medea_big.png" sizeNum={300}/>
+
+暗影女巫。曾是科尔喀斯的公主与女术士，助伊阿宋取得金羊毛后与之成婚；伊阿宋另娶科林斯公主后，美狄亚以残忍手段报复，此后流亡雅典，又因试图毒害忒修斯而被放逐。
+
+在游戏中，她与赫卡忒同属女巫一脉，曾参与抚养墨利诺厄。如今驻守地表起点厄菲拉城，守在炼金釜旁，把当地敌人当作实验材料。遇到她时，可获得夜咒：偏重削弱敌人、造成被动伤害，以及在击杀或清场后给予回报——与奥林匹斯诸神的祝福不同。
+
+### <R2Image src="/blessing/medea/Life_from_the_Dead.webp" /> 亡者之血
+
+敌人死亡后有 20% 的概率掉落一件 <InlineLabel key="health" leftNum num="+10" /> 的物品（每地点至多 1 次）。
+
+### <R2Image src="/blessing/medea/Wealth_from_the_Dead.webp" /> 亡者之财
+
+敌人死亡后有 10% 的概率掉落一件 <InlineLabel key="gold" leftNum num="+20" /> 的物品（每地点至多 2 次）。
+
+### <R2Image src="/blessing/medea/Traces_of_Spirit.webp" /> 追魂夺魄
+
+在每场遭遇战后，获得 <InlineLabel key="maxMagick" leftNum num="+5" />。
+
+### <R2Image src="/blessing/medea/Suffering_on_Sight.webp" /> 所见皆苦
+
+敌人进入遭遇战时将会随机受到 1 ~ 999 伤害。
+
+### <R2Image src="/blessing/medea/Corrosion_on_Sight.webp" /> 所见皆蚀
+
+敌人进入遭遇战时将会失去 50% <InlineLabel key="armor" />。
+
+### <R2Image src="/blessing/medea/Enfeeblement_of_Cowards.webp" /> 弱者无能
+
+敌人的远程攻击飞行速度降低 -40%。
+
+### <R2Image src="/blessing/medea/Malice_in_Kind.webp" /> 以怨报怨
+
+每当一个敌人触发你的 <InlineLabel key="deathDefiance" /> 时，它将立即失去 15% <InlineLabel key="health" />。
+
+### <R2Image src="/blessing/medea/Harm_for_the_Afflicted.webp" /> 雪上加霜
+
+施加诅咒状态时，若该敌人未受该效果影响，对其造成 50 伤害，每 1 秒一次。

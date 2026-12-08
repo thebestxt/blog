@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import { hadesNav } from '../../../data/hades';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('hades');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const project = {
+  slug: 'hades',
+  title: '哈迪斯 II',
+  summary: '哈迪斯 2 中文 wiki',
+  icon: '🕯️',
+  status: 'done' as const,
+  entry: '/game/hades/intro/',
+  nav: hadesNav,
+};
+---
+
+<DocsLayout
+  project={project}
+  nav={hadesNav}
+  title={entry.data.title}
+  description={entry.data.description}
+  headings={headings}
+  backHref="/game/about"
+  backLabel="游戏房"
+>
+  <article class="docs-article">
+    <header class="page-head">
+      <h1 class="page-head__title">{entry.data.title}</h1>
+    </header>
+    <div class="prose hades-prose">
+      <Content />
+    </div>
+  </article>
+</DocsLayout>

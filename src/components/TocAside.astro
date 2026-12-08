@@ -1,0 +1,28 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+
+// 只保留 h2 / h3，h1 留给页面标题
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const visible = items.length >= 3;
+---
+
+{
+  visible && (
+    <aside class="page-toc" aria-label="本页目录">
+      <p class="page-toc__title">本页目录</p>
+      <ol class="page-toc__list">
+        {items.map((heading) => (
+          <li class={heading.depth === 3 ? 'page-toc__item--sub' : undefined}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  )
+}

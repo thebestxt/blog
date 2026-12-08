@@ -1,0 +1,28 @@
+---
+import site from '../site.config';
+
+const year = new Date().getFullYear();
+const { since, lines } = site.footer;
+const range = since >= year ? `${year}` : `${since} - ${year}`;
+
+/** 把配置里的 {year} / {name} 换成实际值 */
+const fill = (text: string) => text.replaceAll('{year}', range).replaceAll('{name}', site.name);
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    {
+      lines.map((line) => (
+        <p class="site-footer__line">
+          {typeof line === 'string' ? (
+            fill(line)
+          ) : (
+            <a href={line.href} rel="noopener noreferrer">
+              {fill(line.text)}
+            </a>
+          )}
+        </p>
+      ))
+    }
+  </div>
+</footer>

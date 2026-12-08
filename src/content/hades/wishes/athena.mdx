@@ -1,0 +1,61 @@
+---
+title: '雅典娜'
+---
+import LevelNums from '/src/components/hades/levelNums.astro';
+
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import InlineTooltip from '/src/components/hades/InlineTooltip.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+<R2Image src="/athena_big.png" sizeNum={300}/>
+
+智慧战争女神。
+
+### <R2Image src="/blessing/athena/Divine_Dash.webp" /> 神圣冲刺 <R2Image src="/values/Fire.webp" size="mini" />
+
+你的冲刺对路径上的敌人造成伤害，而且令你短时间内 <InlineTooltip key="deflect" /> 攻击。
+
++ 冲刺伤害：<LevelNums levels={[ 10, 15, 20, 25 ]} />
+
+### <R2Image src="/blessing/athena/Defensive_Posture.webp" /> 防御架势 <R2Image src="/values/Fire.webp" size="mini" />
+
+在你受到伤害后，进入无敌状态，持续 2 秒。
+
++ 重新就绪时间：<LevelNums levels={[ 13, 11, 9, 7 ]} /> 秒
+
+### <R2Image src="/blessing/athena/Stalwart_Stand.webp" /> 百战不殆 <R2Image src="/values/Fire.webp" size="mini" />
+
+获得 1 次额外的 <InlineLabel key="deathDefiance" />，于每个地点后恢复，但需要 <InlineTooltip key="priming" />。
+
++ 蓄锐魔力：<LevelNums levels={[ 150, 125, 100, 75 ]} />
+
+### <R2Image src="/blessing/athena/Renewed_Faith.webp" /> 抖擞精神 <R2Image src="/values/Fire.webp" size="mini" />
+
+立刻恢复所有已使用的 <InlineLabel key="deathDefiance" />，并增强其效果。
+
++ 使用时恢复生命值：<LevelNums levels={[ '+10%', '+15%', '+20%', '+25%' ]} />
+
+### <R2Image src="/blessing/athena/Phalanx_Shot.webp" /> 杀阵射击 <R2Image src="/values/Fire.webp" size="mini" />
+
+你的特技还会向前发射一枚飞弹，可以 <InlineTooltip key="deflect" /> 攻击；每 2 秒可以使用一次。
+
++ 飞弹伤害：<LevelNums levels={[ 10, 15, 20, 25 ]} />
+
+### <R2Image src="/blessing/athena/Mental_Block.webp" /> 心灵屏障 <R2Image src="/values/Fire.webp" size="mini" />
+
+你的法阵同时会在范围内造成爆发伤害，而且令你短时间内 <InlineTooltip key="deflect" /> 攻击。
+
++ 法阵伤害：<LevelNums levels={[ 40, 60, 80, 100 ]} />
+
+### <R2Image src="/blessing/athena/Righteous_Pike.webp" /> 天降正义 <R2Image src="/values/Fire.webp" size="mini" />
+
+每当你使用 90 <InlineLabel key="magick" /> 时，至多 3 个敌人会被天界刺下的长矛击中。
+
++ 长矛伤害：<LevelNums levels={[ 150, 200, 250, 300 ]} />
+
+### <R2Image src="/blessing/athena/Task_Force.webp" /> 调兵遣将 <R2Image src="/values/Fire.webp" size="mini" />
+
+如果你的巫咒具有神助，其效果在每个地点中可以生效不止一次。
+
++ 神助额外使用次数：<LevelNums levels={[ '+1', '+2', '+3', '+4' ]} />

@@ -1,0 +1,67 @@
+---
+title: '阿尔忒弥斯'
+---
+import LevelNums from '/src/components/hades/levelNums.astro';
+
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import InlineTooltip from '/src/components/hades/InlineTooltip.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+<R2Image src="/artemis_big.png" sizeNum={300}/>
+
+狩猎女神，阿波罗的姐姐。
+
+### <R2Image src="/blessing/artemis/Support_Fire.webp" /> 火力支援 <R2Image src="/values/Air.webp" size="mini" />
+
+当你以攻击或特技命中敌人时，射出一支追踪箭。
+
++ 箭矢伤害：<LevelNums levels={[ 10, 15, 20, 25 ]} />
+
+### <R2Image src="/blessing/artemis/Pressure_Points.webp" /> 直指要害 <R2Image src="/values/Earth.webp" size="mini" />
+
+你造成的所有伤害都有概率暴击。
+
++ 暴击率：<LevelNums levels={[ '3%', '4%', '5%', '6%' ]} />
+
+### <R2Image src="/blessing/artemis/Shadow_Pounce.webp" /> 暗影扑杀 <R2Image src="/values/Air.webp" size="mini" />
+
+在你冲刺后，你的 Ω 招式有概率造成暴击，持续 2 秒。
+
++ Ω 招式暴击率：<LevelNums levels={[ '8%', '10%', '12%', '14%' ]} />
+
+### <R2Image src="/blessing/artemis/Vital_Sign.webp" /> 第一滴血 <R2Image src="/values/Earth.webp" size="mini" />
+
+<InlineLabel key="health" /> 或 <InlineLabel key="armor" /> 不低于 80% 的敌人有概率受到暴击。
+
++ 暴击率：<LevelNums levels={[ '15%', '22%', '30%', '38%' ]} />
+
+### <R2Image src="/blessing/artemis/Lethal_Snare.webp" /> 致命陷阱 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的攻击对身处法阵中的敌人有概率造成暴击。
+
++ 暴击率：<LevelNums levels={[ '10%', '13%', '16%', '19%' ]} />
+
+### <R2Image src="/blessing/artemis/Easy_Shot.webp" /> 必中标靶 <R2Image src="/values/Air.webp" size="mini" />
+
+向每个受到你的 Ω 法阵伤害的敌人射出一支飞箭。
+
++ 箭矢伤害：<LevelNums levels={[ 50, 62, 75, 87 ]} />
+
+### <R2Image src="/blessing/artemis/Death_Warrant.webp" /> 索命追猎 <R2Image src="/values/Earth.webp" size="mini" />
+
+每隔一段时间标记一个随机敌人。如果该敌人受到暴击，再次触发此效果。
+
++ 标记间隔：<LevelNums levels={[ 20, 18, 16, 14 ]} /> 秒
+
+### <R2Image src="/blessing/artemis/Killing_Stroke.webp" /> 夺命奇技 <R2Image src="/values/Air.webp" size="mini" />
+
+你的特技有概率造成暴击，但需要 <InlineTooltip key="priming" /> <InlineLabel key="magick" leftNum num="40" />。
+
++ 特技暴击率：<LevelNums levels={[ '10%', '12%', '14%', '16%' ]} />
+
+### <R2Image src="/blessing/artemis/Whispered_Prayer.webp" /> 祝祷呢喃 <R2Image src="/values/Air.webp" size="mini" />
+
+你的巫咒有概率暴击。
+
++ 巫咒暴击率：<LevelNums levels={[ '30%', '35%', '40%', '45%' ]} />

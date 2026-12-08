@@ -1,0 +1,56 @@
+---
+// R2Image.astro
+import globalConfig from '../../configs/globalConfigs.mjs'
+
+const {
+  src = "",
+  size = 'medium',
+  sizeNum = null,
+  ...attrs
+} = Astro.props
+
+// 🌟 核心：清理 src 开头的斜杠，防止拼接出双斜杠
+const cleanSrc = src.startsWith('/') ? src.slice(1) : src;
+
+// 图片已迁移到 public/hades，hadesSourceHost 现在是站内路径前缀
+const finalSrc = `${globalConfig.hadesSourceHost}/${cleanSrc}`;
+
+const classArr = [
+  'r2-image',
+  size
+]
+const style = [
+  sizeNum !== null ? `width: ${sizeNum}px; height: ${sizeNum}px;` : ''
+]
+---
+
+<img
+  class={classArr.join(' ')}
+  style={style.join(' ')}
+  src={finalSrc}
+  alt="" {...attrs}>
+
+<style lang="scss">
+  .r2-image {
+    display: inline-block;
+    object-fit: scale-down;
+    &.mini {
+      width: 22px;
+    }
+    &.small {
+      width: 50px;
+    }
+    &.medium {
+      width: 75px;
+    }
+    &.large {
+      width: 100px;
+    }
+    &.xl {
+      width: 130px;
+    }
+    &.xxl {
+      width: 170px;
+    }
+  }
+</style>

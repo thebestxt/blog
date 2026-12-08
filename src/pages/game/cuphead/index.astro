@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { findGameGuide } from '../../../data/game';
+
+const guide = findGameGuide('cuphead')!;
+const actions = [
+  { label: '开始', href: '/game/cuphead/about/', primary: true },
+  { label: '全成就索引', href: '/game/cuphead/awards/', primary: false },
+  { label: '全金币位置', href: '/game/cuphead/coin/', primary: false },
+  { label: '全流程攻略', href: '/game/cuphead/boss/cattle/', primary: false },
+];
+const features = [
+  { title: '这游戏哪好玩', details: '那都好玩' },
+  { title: '这个攻略？', details: '我做的' },
+  { title: '图啥呢', details: '因为好玩' },
+];
+---
+
+<BaseLayout title={guide.title} description={guide.summary}>
+  <div class="container">
+    <header class="game-hero">
+      <img class="game-hero__logo" src="/game/cuphead/logo.jpg" alt="XT_GAME" width="180" height="180" />
+      <div class="game-hero__text">
+        <h1 class="game-hero__title">{guide.title}</h1>
+        <p class="game-hero__tagline">{guide.summary}</p>
+        <div class="game-hero__actions">
+          {
+            actions.map((action) => (
+              <a class:list={['button', action.primary && 'button--primary']} href={action.href}>
+                {action.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </header>
+
+    <ul class="game-features">
+      {
+        features.map((feature) => (
+          <li class="game-features__item">
+            <img src="/game/cuphead/logo.jpg" alt="" width="48" height="48" />
+            <div>
+              <p class="game-features__title">{feature.title}</p>
+              <p class="game-features__details">{feature.details}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

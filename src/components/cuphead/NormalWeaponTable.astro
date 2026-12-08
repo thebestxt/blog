@@ -1,0 +1,28 @@
+---
+import { weapons } from '../../data/cuphead-weapons';
+---
+
+<div class="normal-weapon-table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>武器名</th>
+        <th>价格</th>
+        <th>描述</th>
+        <th>特殊攻击</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        weapons.map((weapon) => (
+          <tr>
+            <td>{weapon.name}</td>
+            <td>{weapon.price}</td>
+            <td>{weapon.describe}</td>
+            <td>{weapon.special}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

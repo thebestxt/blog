@@ -1,0 +1,107 @@
+---
+title: '赫尔墨斯'
+---
+import LevelNums from '/src/components/hades/levelNums.astro';
+
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import InlineTooltip from '/src/components/hades/InlineTooltip.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+<R2Image src="/hermes_big.png" sizeNum={300}/>
+
+是众神的信使。
+
+## 普通祝福
+
+### <R2Image src="/blessing/hermes/Nimble_Limbs.webp" /> 灵动身手 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的基础攻击、基础特技和基础法阵速度更快。
+
++ 招式速度：<LevelNums levels={[ '+10%', '+15%', '+20%', '+25%' ]} />
+
+### <R2Image src="/blessing/hermes/Racing_Thoughts.webp" /> 灵动心念 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的 Ω 招式速度更快。
+
++ Ω 招式速度：<LevelNums levels={[ '+15%', '+20%', '+25%', '+30%' ]} />
+
+### <R2Image src="/blessing/hermes/Winners_Circle.webp" /> 先登陷阵 <R2Image src="/values/Earth.webp" size="mini" />
+
+你的 Ω 法阵的速度更快，且你的法阵消散更快。
+
++ Ω 法阵速度：<LevelNums levels={[ '+100%', '+125%', '+150%', '+175%' ]} />
+
+### <R2Image src="/blessing/hermes/Stutter_Step.webp" /> 长驱直入 <R2Image src="/values/Fire.webp" size="mini" />
+
+你的奔跑速度加快 15%，且会为你提供一层屏障，可以抵御一次或数次伤害。
+
++ 每场遭遇战屏障抵御伤害次数：<LevelNums levels={[ 1, 2, 3, 4 ]} />
+
+### <R2Image src="/blessing/hermes/Nitro_Boost.webp" /> 凌波微步 <R2Image src="/values/Earth.webp" size="mini" />
+
+你可以更频繁地冲刺。
+
++ 冲刺再次就绪速度：<LevelNums levels={[ '+25%', '+30%', '+35%', '+40%' ]} />
+
+### <R2Image src="/blessing/hermes/Hasty_Retreat.webp" /> 走为上计 <R2Image src="/values/Air.webp" size="mini" />
+
+根据你拥有的祝福数量，提升闪避概率和移动速度。
+
++ 每个祝福提升：<LevelNums levels={[ '0.5%', '0.75%', '1%', '1.25%' ]} />
+
+### <R2Image src="/blessing/hermes/Hard_Target_II.webp" /> 神出鬼没 <R2Image src="/values/Air.webp" size="mini" />
+
+大多数敌人的远程攻击飞行速度减慢。
+
++ 飞行速度：<LevelNums levels={[ '-30%', '-40%', '-50%', '-60%' ]} />
+
+### <R2Image src="/blessing/hermes/Quick_Buck.webp" /> 路有拾遗 <R2Image src="/values/Air.webp" size="mini" />
+
+你获得的 <InlineLabel key="gold" /> 价值更高。立即获得 100 <InlineLabel key="gold" />（同样受此增益影响）。
+
++ 额外金币：<LevelNums levels={[ '20%', '30%', '40%', '50%' ]} />
+
+### <R2Image src="/blessing/hermes/Mean_Streak.webp" /> 十步一人 <R2Image src="/values/Air.webp" size="mini" />
+
+每当你杀死一个敌人后，在接下来的 45 秒中，造成更多伤害。
+
++ 每次击杀获得伤害加成：<LevelNums levels={[ '1%', '1.5%', '2%', '2.5%' ]} />
+
+### <R2Image src="/blessing/hermes/Travel_Deal.webp" /> 旅行特惠 <R2Image src="/values/Fire.webp" size="mini" />
+
+你在每个地点首次购买商品时，花费的 <InlineLabel key="gold" /> 降低，且购买后会立即补货。
+
++ 首次购买优惠：<LevelNums levels={[ '5%', '10%', '15%', '20%' ]} />
+
+### <R2Image src="/blessing/hermes/Success_Rate.webp" /> 吉星高照 <R2Image src="/values/Water.webp" size="mini" />
+
+你基于概率的效果触发概率更高（闪避和 <InlineTooltip key="daze" /> 除外）。
+
++ 概率加成：<LevelNums levels={[ '30%', '40%', '50%', '60%' ]} />
+
++ 前置条件：下列任一
+    + 映影成双、潮汐之环、落花流水、神圣复仇、双重雷击、五雷轰顶、应接不暇、梅开二度、直指要害、第一滴血、致命陷阱、索命追猎、夺命奇技、暗影扑杀、祝祷呢喃、喋血汇流、剖心置腹、玉石俱焚、重创一击、血染沙场、血海深仇、血肉之欢
+
+## 特殊祝福
+
+### <R2Image src="/blessing/hermes/Tall_Order.webp" /> 表里如一 <InlineLabel key="funeng" />
+
+如果你拥有至少 8 个 <InlineLabel key="earth" />、8 个 <InlineLabel key="water" />、8 个 <InlineLabel key="air" /> 或 8 个 <InlineLabel key="fire" />，造成更高伤害。
+
++ 赋能后伤害加成：+25%
+
++ 前置条件
+    + 元素：<InlineLabel key="fire" num={4}/>
+    + 元素：<InlineLabel key="earth" num={4}/>
+    + 元素：<InlineLabel key="air" num={4}/>
+    + 元素：<InlineLabel key="water" num={4}/>
+
+### <R2Image src="/blessing/hermes/Paid_Dues.webp" /> 消灾解难 <InlineLabel key="legend" /> <R2Image src="/values/Air.webp" size="mini" />
+
+每当你受到伤害时，改为失去 <InlineLabel key="gold" />（耗尽后才会失去 <InlineLabel key="health" />）。
+
++ 每点伤害花费金币：-3
+
++ 前置要求：下列任一
+    + 灵动身手、灵动心念、先登陷阵、长驱直入、凌波微步、走为上计、神出鬼没、路有拾遗、十步一人、旅行特惠、吉星高照

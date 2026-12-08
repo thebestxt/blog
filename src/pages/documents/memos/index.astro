@@ -1,0 +1,30 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const entry = (await getEntry('docs', 'memos'))!;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title="Memos 中文文档" description="俯拾即是，尽归己有">
+  <div class="container">
+    <section class="memos-hero">
+      <h1 class="memos-hero__name">俯拾即是，尽归己有</h1>
+      <p class="memos-hero__tagline">
+        一个为了记录想法而生的私人时间线。<br />
+        自主部署，Markdown 原生支持，<br />
+        以及随心所欲的设计思想。
+      </p>
+      <div class="memos-hero__actions">
+        <a class="memos-hero__action memos-hero__action--brand" href="/documents/memos/getting-started/">开始</a>
+        <a class="memos-hero__action" href="https://www.usememos.com/" target="_blank" rel="noopener noreferrer">Memos 官网</a>
+        <a class="memos-hero__action" href="https://github.com/usememos/memos" target="_blank" rel="noopener noreferrer">Github</a>
+        <a class="memos-hero__action" href="https://demo.usememos.com/" target="_blank" rel="noopener noreferrer">在线体验</a>
+      </div>
+    </section>
+
+    <div class="prose memos-home">
+      <Content />
+    </div>
+  </div>
+</BaseLayout>

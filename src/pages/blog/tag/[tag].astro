@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { collectTags, getPosts, groupByYear, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return collectTags(posts).map(({ name }) => ({
+    params: { tag: name },
+    props: {
+      tag: name,
+      posts: posts.filter((post) => post.data.tags.includes(name)),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+const groups = groupByYear(posts);
+---
+
+<BaseLayout title={`标签：${tag}`} description={`标签「${tag}」下的全部文章。`}>
+  <div class="container">
+    <header class="page-head">
+      <p class="hero__eyebrow">标签</p>
+      <h1 class="page-head__title">#{tag}</h1>
+      <p class="page-head__desc">共 {posts.length} 篇</p>
+    </header>
+
+    <div data-paged>
+      {
+        groups.map((group) => (
+          <section class="year-group" aria-label={`${group.year} 年`}>
+            <h2 class="year-group__title">{group.year}</h2>
+            <ul class="post-list">
+              {group.posts.map((post) => (
+                <PostCard post={post} level={3} />
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <nav class="pager" data-pager aria-label="分页"></nav>
+    </div>
+
+    <p style="margin-top: 2rem">
+      <a class="section__more" href="/blog/">← 返回全部文章</a>
+    </p>
+  </div>
+  <script>
+    import { initPagination } from '../../../scripts/pagination.js';
+    initPagination();
+  </script>
+</BaseLayout>

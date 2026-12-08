@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import { findGameGuide } from '../../../data/game';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('game');
+  return entries
+    .filter((entry) => entry.id.startsWith('cuphead/'))
+    .map((entry) => ({ params: { page: entry.id.slice('cuphead/'.length) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const guide = findGameGuide('cuphead')!;
+---
+
+<DocsLayout
+  project={guide}
+  nav={guide.nav ?? []}
+  title={entry.data.title}
+  description={guide.summary}
+  headings={headings}
+  backHref="/game/about"
+  backLabel="游戏房"
+>
+  <article class="docs-article">
+    <header class="page-head">
+      <h1 class="page-head__title">{entry.data.title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</DocsLayout>

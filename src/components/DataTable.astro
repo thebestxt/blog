@@ -1,0 +1,45 @@
+---
+interface Cell {
+  text: string | number;
+  href?: string;
+  external?: boolean;
+}
+
+interface Props {
+  head: string[];
+  rows: Cell[][];
+}
+
+const { head, rows } = Astro.props;
+---
+
+<table>
+  <thead>
+    <tr>
+      {head.map((label) => <th>{label}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          {row.map((cell) => (
+            <td>
+              {cell.href ? (
+                <a
+                  href={cell.href}
+                  target={cell.external ? '_blank' : undefined}
+                  rel={cell.external ? 'noopener noreferrer' : undefined}
+                >
+                  {cell.text}
+                </a>
+              ) : (
+                cell.text
+              )}
+            </td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

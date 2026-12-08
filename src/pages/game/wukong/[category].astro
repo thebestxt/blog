@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WukongData from '../../../components/vue/wukong/data/index.js';
+import TableView from '../../../components/vue/wukong/TableView.vue';
+import 'element-plus/dist/index.css';
+import '../../../styles/wukong.css';
+
+export function getStaticPaths() {
+  return WukongData.categorys.map((category) => ({
+    params: { category: category.key },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const data = WukongData[category.key];
+---
+
+<BaseLayout title={category.label} description={`黑神话悟空图鉴：${category.label}`}>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar__back" href="/game/wukong/">← 黑神话悟空</a>
+      <p class="docs-sidebar__title">黑神话悟空 全图鉴</p>
+      <ul class="docs-nav__list">
+        <li><a href="/game/wukong/">关于：黑神话悟空 全图鉴</a></li>
+        <li><a href="/game/wukong/award/">白金奖杯 全图鉴</a></li>
+        {
+          WukongData.categorys.map((item) => (
+            <li>
+              <a
+                href={`/game/wukong/${item.key}/`}
+                aria-current={item.key === category.key ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+
+    <div class="docs-body">
+      <article class="docs-article">
+        <header class="page-head">
+          <h1 class="page-head__title wukong-title">{category.label}</h1>
+        </header>
+        <TableView category={category.key} data={data} client:only="vue" />
+      </article>
+    </div>
+  </div>
+</BaseLayout>

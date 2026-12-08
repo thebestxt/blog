@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LocalNav from '../../../../components/LocalNav.astro';
+import TocAside from '../../../../components/TocAside.astro';
+import SectionNav from '../../../../components/SectionNav.astro';
+import { findSection } from '../../../../data/sections';
+
+/**
+ * 浏览器渲染原理：地址固定在 /blog/frontend/browser_render/ 下，
+ * 首页就是正文（index.md），其余页面是正文顶部的章节导航。
+ */
+const slug = 'browser-render';
+
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    'sections',
+    // index 的 id 是 browser-render（glob loader 去掉了 /index）
+    (entry) => entry.id === 'browser-render' || entry.id.startsWith('browser-render/'),
+  );
+  return entries.map((entry) => {
+    const sub = entry.id === 'browser-render' ? '' : entry.id.slice('browser-render/'.length);
+    return {
+      params: { slug: sub === '' ? undefined : sub },
+      props: { entry },
+    };
+  });
+}
+
+const { entry } = Astro.props;
+const section = findSection(slug)!;
+const { Content, headings } = await render(entry);
+
+const isHome = entry.id === slug;
+---
+
+<BaseLayout title={entry.data.title}>
+  <div class="container article-shell">
+    <div class="article-main">
+      <LocalNav headings={headings} />
+      <article>
+      <header class="post-header">
+        <a class="post-header__back" href={isHome ? '/blog/' : section.entry} data-back-to-list={isHome ? '' : undefined}>
+          {isHome ? '← 文章列表' : `← ${section.title}`}
+        </a>
+        <h1 class="post-header__title">{entry.data.title}</h1>
+      </header>
+
+      <SectionNav nav={section.nav ?? []} />
+
+      <div class="prose post-body">
+        <Content />
+      </div>
+      </article>
+    </div>
+    <TocAside headings={headings} />
+  </div>
+</BaseLayout>

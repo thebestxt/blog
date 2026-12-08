@@ -1,0 +1,87 @@
+---
+const {
+    key,
+    content = '',
+    title = '',
+} = Astro.props
+
+const keyMap = {
+    sijie: { label: '死劫', content: '令你的 Ω 招式临时获得 +2% 暴击率，至多叠加至 +20%。' },
+    shink: { label: '闪耀', content: '诅咒状态：受影响的敌人受到 Ω 招式的伤害 +50%，持续 8 秒。' },
+    boost: { label: 'Ω 助推', content: '长按冲刺使用 30 魔力值 为你的奔跑充能，撞击时造成 250 范围伤害。' },
+    nightShadow: { label: '夜影', content: '你的基础攻击和基础特技同时还会产生 2 道重影，造成部分伤害，持续 5 秒。' },
+    primaryAward: { label: '主要收获', content: '让你获得力量的奖励，比如祝福。' },
+    secondaryAward: { label: '次要收获', content: '让你增加资源的奖励，比如尘灰和骨骇。' },
+    cemeteryHunger: { label: '墓地饥渴', content: '每局游戏开始之前，有一个主要武器会具有墓地饥渴，在选武器的位置会有红光包围。使用具有墓地饥渴的武器进行游戏可以获得骨骇。' },
+    zhulian: { label: '株连', content: '诅咒状态：其它受影响的敌人受击时，此敌人也会受到伤害，持续一定时间。' },
+    priming: { label: '蓄锐', content: '扣除魔力值上限。' },
+    froth: { label: '激荡', content: '诅咒状态：受影响的敌人受击时，有 25% 的概率额外受到 50 伤害，持续 3 秒。' },
+    freeze: { label: '冰封', content: '诅咒状态：受影响的敌人无法行动，持续 2 秒。10 秒后可以再次施加。' },
+    gust: { label: '旋风', content: '诅咒状态：受影响的敌人行动减慢 20%，远程攻击速度减慢 60%。持续 3 秒。' },
+    scorch: { label: '灼烧', content: '诅咒状态：此效果会累积并持续转化为伤害，每秒转化 100 点。' },
+    blast: { label: '轰击', content: '周期性造成高额伤害。' },
+    daze: { label: '目眩', content: '诅咒状态：受影响的敌人攻击有 20% 的概率失手（不造成伤害）。持续 9 秒。' },
+    heartthrobs: { label: '心动飞弹', content: '一个围绕着你飞行的飞弹，击中敌人或 6 秒后消失。' },
+    weak: { label: '虚弱', content: '诅咒状态：受影响的敌人造成的伤害降低，至少降低 30%。持续至少 1 秒。' },
+    glow: { label: '熔炼', content: '诅咒状态：受影响的敌人收到的伤害 +20%，持续 5 秒。' },
+    hangover: { label: '醉酒', content: '诅咒状态：受影响的敌人持续受到伤害。' },
+    deflect: { label: '反弹', content: '将敌人的攻击和飞弹调转方向，还施彼身；自身则毫发无损。' },
+    festiveFog: { label: '欢庆迷雾', content: '使敌人弹量增长的气体，会反复击晕能被击晕的敌人。持续 5 秒。' },
+    grapeJuice: { label: '葡萄汁', content: '使你下一个招式获得 +100 威力，一段时间后于随机位置再次出现。' },
+    wounds: { label: '创伤', content: '诅咒状态：施加此效果时，该伤害具有 +50 威力。3 秒后可再次施加。' },
+    morph: { label: '变形', content: '诅咒状态：受影响的敌人变为无害的动物，持续一段时间。' },
+    scorn: { label: '蔑视', content: '诅咒状态：受影响的敌人受到 +30% 基础攻击和基础特技伤害。持续 10 秒。' },
+    dark: { label: '暗伏', content: '不可被侦测且无敌，期间造成更高伤害。' },
+}
+
+const getMapItem = () => {
+    if (!!key && Object.keys(keyMap).includes(key)) {
+        return keyMap[key]
+    } else {
+        return null
+    }
+}
+
+const getMapItemParam = (k: string, dft: string) => {
+    const mapItem = getMapItem()
+    if (mapItem !== null && !!mapItem[k]) {
+        return mapItem[k]
+    } else {
+        return dft
+    }
+}
+---
+
+<span class="inline-tooltip-container">
+    { getMapItemParam('label', title) }
+    <span class="tooltip">{getMapItemParam('content', content)}</span>
+</span>
+
+<style lang="scss">
+    .inline-tooltip-container {
+        background-color: var(--inline-chip-bg);
+        border-radius: 5px;
+        padding: 2px 5px;
+        margin: 0 4px;
+        cursor: pointer;
+        position: relative;
+        .tooltip {
+            display: none;
+        }
+        &:hover .tooltip {
+            display: flex;
+            position: absolute;
+            top: 99%;
+            left: 0;
+            padding: 5px 10px;
+            background-color: var(--inline-chip-popup-bg);
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+            border-radius: 5px;
+            font-size: small;
+            // color: #666;
+            width: 20em;
+            z-index: 10;
+        }
+    }
+</style>

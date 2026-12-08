@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { sections } from '../../../data/sections';
+
+export async function getStaticPaths() {
+  // 配了 base 的分区不生成 /pages/ 下的首页
+  return sections.filter((section) => !section.base).map((section) => ({ params: { doc: section.slug }, props: { section } }));
+}
+
+const { section } = Astro.props;
+const chapters = section.nav ?? [];
+---
+
+<BaseLayout title={section.title} description={section.summary}>
+  <div class="container">
+    <header class="doc-hero">
+      <span class="doc-hero__icon" aria-hidden="true">{section.icon}</span>
+      <h1 class="doc-hero__title">{section.title}</h1>
+      {section.summary && <p class="doc-hero__summary">{section.summary}</p>}
+      {section.source && (
+        <p class="doc-hero__meta">
+          <a href={section.source.href} target="_blank" rel="noopener noreferrer">
+            {section.source.label} ↗
+          </a>
+        </p>
+      )}
+      <a class="button doc-hero__start" href={section.entry}>开始阅读 →</a>
+    </header>
+
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">目录</h2>
+      </div>
+      <ul class="doc-chapters">
+        {chapters.map((item) => (
+          <li>
+            <a href={item.href}>{item.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

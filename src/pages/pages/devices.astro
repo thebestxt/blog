@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Devices from '../../components/vue/devices/index.vue';
+---
+
+<BaseLayout title="用过的设备" description="又名《我的饥荒》。">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">用过的设备</h1>
+      <p class="page-head__desc">又称《我的饥荒》。</p>
+    </header>
+    <Devices client:only="vue" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,269 @@
+---
+---
+
+<div class="chaos-draw" data-chaos-draw>
+	<button type="button" class="chaos-draw__btn">抽取一个卡俄斯祝福</button>
+	<p class="chaos-draw__hint" data-hint>点击上方按钮抽取</p>
+	<div class="chaos-draw__result" data-result hidden>
+		<div class="chaos-draw__section">
+			<div class="chaos-draw__label">诅咒</div>
+			<div class="chaos-draw__entry" data-curse></div>
+		</div>
+		<div class="chaos-draw__section">
+			<div class="chaos-draw__label">祝福</div>
+			<div class="chaos-draw__entry" data-blessing></div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const PAIR_RE = /([+\-]?\d+(?:\.\d+)?%?)\s*\/\s*([+\-]?\d+(?:\.\d+)?%?)/g;
+	const RANGE_RE = /^([+\-]?)(\d+(?:\.\d+)?)(%?)\s*~\s*([+\-]?)(\d+(?:\.\d+)?)(%?)$/;
+
+	function contentRoot() {
+		return (
+			document.querySelector('.prose') ||
+			document.querySelector('article') ||
+			document.body
+		);
+	}
+
+	function headingName(h) {
+		const clone = h.cloneNode(true);
+		clone
+			.querySelectorAll('img, svg, a.anchor-link, .anchor, .inline-label-container')
+			.forEach((el) => el.remove());
+		return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+	}
+
+	function headingIcon(h) {
+		const img = h.querySelector('img');
+		return img ? img.cloneNode(true) : null;
+	}
+
+	function sectionNodes(h) {
+		const start = h.closest('.sl-heading-wrapper') || h;
+		const nodes = [];
+		let el = start.nextElementSibling;
+		while (el) {
+			if (el.classList?.contains('sl-heading-wrapper')) break;
+			if (/^H[1-6]$/i.test(el.tagName)) break;
+			if (el.querySelector?.(':is(h1,h2,h3,h4,h5,h6)')) break;
+			nodes.push(el);
+			el = el.nextElementSibling;
+		}
+		return nodes;
+	}
+
+	function collectEntries() {
+		const curses = [];
+		const blessings = [];
+		for (const h of contentRoot().querySelectorAll('h3')) {
+			const name = headingName(h);
+			if (!name) continue;
+			const entry = { name, heading: h, icon: headingIcon(h), nodes: sectionNodes(h) };
+			if (name.endsWith('混沌')) curses.push(entry);
+			else if (name.startsWith('混沌')) blessings.push(entry);
+		}
+		return { curses, blessings };
+	}
+
+	function pick(list) {
+		return list[Math.floor(Math.random() * list.length)];
+	}
+
+	function resolveSlashPairs(root) {
+		const side = Math.random() < 0.5 ? 0 : 1;
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const texts = [];
+		while (walker.nextNode()) texts.push(walker.currentNode);
+		for (const node of texts) {
+			const value = node.nodeValue;
+			if (!value || !value.includes('/')) continue;
+			PAIR_RE.lastIndex = 0;
+			if (!PAIR_RE.test(value)) continue;
+			PAIR_RE.lastIndex = 0;
+			node.nodeValue = value.replace(PAIR_RE, (_, a, b) => (side === 0 ? a : b));
+		}
+	}
+
+	function rollRange(text) {
+		const m = text.trim().match(RANGE_RE);
+		if (!m) return text.trim();
+		const [, s1, n1, p1, s2, n2, p2] = m;
+		const sign = s1 || s2 || '';
+		const pct = p1 || p2 || '';
+		const a = parseFloat(n1);
+		const b = parseFloat(n2);
+		const lo = Math.min(a, b);
+		const hi = Math.max(a, b);
+		const hasDecimal = n1.includes('.') || n2.includes('.');
+		let val;
+		if (hasDecimal) {
+			val = Math.round((lo + Math.random() * (hi - lo)) * 10) / 10;
+		} else {
+			val = lo + Math.floor(Math.random() * (hi - lo + 1));
+		}
+		return `${sign}${val}${pct}`;
+	}
+
+	function resolveBlessingLevels(root) {
+		for (const levelNums of root.querySelectorAll('.levelnums-container')) {
+			const spans = [...levelNums.querySelectorAll('.level-span')];
+			if (!spans.length) continue;
+			const chosen = pick(spans);
+			chosen.textContent = rollRange(chosen.textContent || '');
+			levelNums.replaceChildren(chosen);
+		}
+	}
+
+	function cloneEntryContent(nodes) {
+		const wrap = document.createElement('div');
+		wrap.className = 'chaos-draw__body';
+		let skipNextList = false;
+		for (const node of nodes) {
+			const text = (node.textContent || '').trim();
+			if (text.includes('前置条件')) {
+				skipNextList = true;
+				continue;
+			}
+			if (skipNextList && (node.tagName === 'UL' || node.tagName === 'OL')) {
+				skipNextList = false;
+				continue;
+			}
+			skipNextList = false;
+			wrap.appendChild(node.cloneNode(true));
+		}
+		return wrap;
+	}
+
+	function renderEntry(target, entry, { resolveCurse, resolveBlessing }) {
+		target.replaceChildren();
+		const head = document.createElement('div');
+		head.className = 'chaos-draw__name';
+		if (entry.icon) head.appendChild(entry.icon.cloneNode(true));
+		const title = document.createElement('span');
+		title.textContent = entry.name;
+		head.appendChild(title);
+		target.appendChild(head);
+
+		const body = cloneEntryContent(entry.nodes);
+		if (resolveCurse) resolveSlashPairs(body);
+		if (resolveBlessing) resolveBlessingLevels(body);
+		target.appendChild(body);
+	}
+
+	function draw(root) {
+		const { curses, blessings } = collectEntries();
+		if (!curses.length || !blessings.length) return;
+
+		const curse = pick(curses);
+		const blessing = pick(blessings);
+
+		const result = root.querySelector('[data-result]');
+		const curseEl = root.querySelector('[data-curse]');
+		const blessingEl = root.querySelector('[data-blessing]');
+
+		renderEntry(curseEl, curse, { resolveCurse: true, resolveBlessing: false });
+		renderEntry(blessingEl, blessing, { resolveCurse: false, resolveBlessing: true });
+
+		result.hidden = false;
+		const hint = root.querySelector('[data-hint]');
+		if (hint) hint.hidden = true;
+	}
+
+	function init() {
+		const root = document.querySelector('[data-chaos-draw]');
+		if (!root || root.dataset.bound === '1') return;
+		root.dataset.bound = '1';
+		root.querySelector('.chaos-draw__btn')?.addEventListener('click', () => draw(root));
+	}
+
+	init();
+	document.addEventListener('astro:page-load', init);
+</script>
+
+<style lang="scss" is:global>
+	.chaos-draw {
+		margin: 1.5rem 0 2rem;
+		padding: 1.1rem 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-inset);
+	}
+
+	.chaos-draw__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.55rem 1.25rem;
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+		background: var(--accent-soft);
+		color: var(--accent);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease,
+			border-color 0.15s ease;
+	}
+
+	.chaos-draw__btn:hover {
+		background: var(--accent);
+		color: var(--bg);
+	}
+
+	.chaos-draw__hint {
+		margin: 0.75rem 0 0;
+		color: var(--text-muted);
+		font-size: 0.88rem;
+	}
+
+	.chaos-draw__result[hidden] {
+		display: none;
+	}
+
+	.chaos-draw__result {
+		margin-top: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+
+	.chaos-draw__section {
+		padding-top: 0.65rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.chaos-draw__label {
+		margin-bottom: 0.35rem;
+		color: var(--text-muted);
+		font-size: 0.85rem;
+	}
+
+	.chaos-draw__name {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-bottom: 0.35rem;
+		font-weight: 600;
+		color: var(--text);
+	}
+
+	.chaos-draw__name img {
+		width: 28px;
+		height: 28px;
+		object-fit: scale-down;
+	}
+
+	.chaos-draw__body p {
+		margin: 0.25rem 0;
+	}
+
+	.chaos-draw__body ul,
+	.chaos-draw__body ol {
+		margin: 0.25rem 0;
+	}
+</style>

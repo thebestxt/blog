@@ -1,0 +1,28 @@
+---
+import { levels } from '../../data/cuphead-awards';
+
+const rows = Object.values(levels);
+---
+
+<div class="award-level-table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>品级</th>
+        <th>PS 平台</th>
+        <th>NS 平台</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>{row.level}</td>
+            <td>{row.psDescribe}</td>
+            <td>{row.nsDescribe}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

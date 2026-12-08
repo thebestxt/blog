@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gameGuides } from '../../data/game';
+
+const devices = [
+  ['2003 年，大约是 7 月', '小霸王学习机', 'FC', '作为学前班考双百分的奖励，以为是有学习作用而买，结果误打误撞开启了我游戏世界的大门。'],
+  ['2008 年，除夕期间', '世嘉 16 位机', 'MD', '受友人 JY 影响，接触到 16 位机这个机型。用压岁钱和爸妈小金库里拿的钱，在大年初二（或者是初三）在商场里买的。'],
+  ['2009 年 1 月', '台式电脑', 'PC', '初中一年级终于拥有了电脑'],
+  ['2018 年 7 月', 'PlayStation 4 Slim', 'PS4', '早在 2017 年 4 月就买过第一台，后来因为毕业带着费劲卖掉了。后来变成了血源启动器'],
+  ['2018 年 12 月', 'Nintendo Switch', 'Switch', '早在 2017 年冬就买过第一台，后来因为毕业带着费劲卖掉了。后来变成了塞尔达启动器'],
+  ['2023 年 5 月', 'PlayStation 5', 'PS5', ''],
+  ['2023 年 12 月', 'Nintendo Switch Oled 喷射战士3 限定版', 'Switch Oled', '是二狗弟弟送我的生日礼物'],
+];
+
+// 从 2003 年 9 月开始算，满年才 +1
+const startYear = 2003;
+const startMonth = 8; // 0-based，9 月
+const now = new Date();
+const gamYears = now.getFullYear() - startYear - (now.getMonth() < startMonth ? 1 : 0);
+
+const eras = ['FC 时代 —— 2003 - 2007', 'MD 时代 —— 2007 - 2008', 'PS1 时代 —— 2008 - 2009', 'PC 和网游时代 —— 2009 - 2017', '现代主机时代 —— 2017 至今'];
+---
+
+<BaseLayout title="XT 的游戏房" description="关于游戏的一切。">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">XT 的游戏房</h1>
+      <p class="page-head__desc">
+        就是爱玩，也算是老玩家。从 2003 年摸到第一台 FC 游戏机开始，到今天已经 {gamYears} 年了。
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">攻略</h2>
+      </div>
+      <ul class="doc-list">
+        {
+          gameGuides.map((guide) => (
+            <li>
+              <a
+                class="doc-list__item"
+                href={guide.external ? guide.entry : `/game/${guide.slug}/`}
+                target={guide.external ? '_blank' : undefined}
+                rel={guide.external ? 'noopener noreferrer' : undefined}
+              >
+                <span class="doc-list__icon" aria-hidden="true">
+                  {guide.icon}
+                </span>
+                <span class="doc-list__main">
+                  <span class="doc-list__title">{guide.title}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">我的游戏设备</h2>
+      </div>
+      <table>
+        <thead>
+          <tr><th>时间</th><th>设备名</th><th>代号或简称</th><th>故事</th></tr>
+        </thead>
+        <tbody>
+          {
+            devices.map((row) => (
+              <tr>
+                {row.map((cell) => (
+                  <td>{cell}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">我的游戏历程</h2>
+      </div>
+      <div class="prose game-history">
+        <p>
+          在上一篇《我的游戏设备》中也提到了，我是从 2003 年因为买了个以为是学习机的游戏机开始，误打误撞打开游戏世界的大门的。时光一转 {gamYears} 年，这期间不论是精品佳作还是粪作，都玩了很多。下面将按照时间顺序来盘一盘这 {gamYears} 年期间都玩了什么游戏。
+        </p>
+        <p>
+          这个过程中避免不了提到以为友人 —— JY，我们是在 2003
+          年那台游戏机期间，因为游戏相识的。那天我和奶奶去村头小卖店买东西，看到了坐在小卖店门口摆弄游戏卡的 JY，然后就把他领回了家。这一开始就持续了 21
+          年。去年我参加了这老家伙的婚礼，做了他的伴郎，并且在婚礼上向在座的所有人介绍了我们 20 多年的友情。
+        </p>
+        <ul>
+          {eras.map((era) => <li>{era}</li>)}
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

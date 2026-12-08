@@ -1,0 +1,29 @@
+---
+import type { DocNavItem } from '../data/documents';
+import DocsNav from './DocsNav.astro';
+
+interface Props {
+  items: DocNavItem[];
+  path: string;
+  depth?: number;
+}
+
+const { items, path, depth = 0 } = Astro.props;
+---
+
+<ul class:list={['docs-nav__list', depth > 0 && `docs-nav__list--depth-${depth}`]}>
+  {
+    items.map((item) => (
+      <li>
+        {item.href ? (
+          <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>
+            {item.title}
+          </a>
+        ) : (
+          <p class="docs-nav__group">{item.title}</p>
+        )}
+        {item.items && <DocsNav items={item.items} path={path} depth={depth + 1} />}
+      </li>
+    ))
+  }
+</ul>

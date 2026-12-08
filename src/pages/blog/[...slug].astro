@@ -1,0 +1,128 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LocalNav from '../../components/LocalNav.astro';
+import TocAside from '../../components/TocAside.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import site from '../../site.config';
+import {
+  categoryHref,
+  formatDate,
+  getNeighbors,
+  getPosts,
+  isoDate,
+  postHref,
+  readingTime,
+  tagHref,
+  type Post,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // 带 link 的是占位文章，不生成详情页
+  return posts
+    .filter((post) => !post.data.link)
+    .map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const posts = (await getPosts()).filter((item) => !item.data.link);
+const { newer, older } = getNeighbors(posts, post.id);
+
+const { title, description, date, updateDate, category, tags, draft } = post.data;
+const minutes = readingTime(post.body);
+---
+
+<BaseLayout
+  title={title}
+  description={description || site.description}
+  type="article"
+  publishedTime={date}
+>
+  <div class="container article-shell">
+    <div class="article-main">
+      <LocalNav headings={headings} />
+      <article>
+      <header class="post-header">
+        <a class="post-header__back" href="/blog/" data-back-to-list>← 文章列表</a>
+        <h1 class="post-header__title">{title}</h1>
+        {description && <p class="post-header__desc">{description}</p>}
+
+        <div class="post-meta">
+          <time datetime={isoDate(date)}>{formatDate(date)}</time>
+          <span class="post-meta__sep">/</span>
+          <a class="chip" href={categoryHref(category)}>{category}</a>
+          <span class="post-meta__sep">/</span>
+          <span>{minutes} 分钟</span>
+          {updateDate && updateDate.valueOf() > date.valueOf() && (
+            <>
+              <span class="post-meta__sep">/</span>
+              <span>更新于 {formatDate(updateDate)}</span>
+            </>
+          )}
+          {draft && <span class="post-item__draft">草稿预览</span>}
+        </div>
+      </header>
+
+      <div class="prose post-body">
+        <Content />
+      </div>
+
+      <footer class="post-footer">
+        {
+          tags.length > 0 && (
+            <ul class="chip-row">
+              {tags.map((tag) => (
+                <li>
+                  <a class="chip" href={tagHref(tag)}>
+                    #{tag}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+<AuthorCard />
+      </footer>
+
+      <nav class="post-nav" aria-label="相邻文章">
+        {
+          older ? (
+            <a class="post-nav__item" href={postHref(older)}>
+              <span class="post-nav__label">← 更早</span>
+              <span class="post-nav__title">{older.data.title}</span>
+            </a>
+          ) : (
+            <div class="post-nav__item post-nav__empty">
+              <span class="post-nav__label">← 更早</span>
+              <span class="post-nav__title">已经是最早的</span>
+            </div>
+          )
+        }
+
+        {
+          newer ? (
+            <a class="post-nav__item post-nav__item--next" href={postHref(newer)}>
+              <span class="post-nav__label">更新 →</span>
+              <span class="post-nav__title">{newer.data.title}</span>
+            </a>
+          ) : (
+            <div class="post-nav__item post-nav__item--next post-nav__empty">
+              <span class="post-nav__label">更新 →</span>
+              <span class="post-nav__title">已经是最新的</span>
+            </div>
+          )
+        }
+      </nav>
+      </article>
+    </div>
+    <TocAside headings={headings} />
+  </div>
+</BaseLayout>

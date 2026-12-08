@@ -1,0 +1,53 @@
+---
+import site from '../site.config';
+
+interface Props {
+  showLinks?: boolean;
+}
+
+const { author } = site;
+const { showLinks = false } = Astro.props;
+---
+
+<div class="author-card">
+  {
+    author.avatar && (
+      <img
+        class="author-card__avatar"
+        src={author.avatar}
+        alt={`${author.name} 的头像`}
+        width="56"
+        height="56"
+        loading="lazy"
+      />
+    )
+  }
+
+  <div class="author-card__body">
+    <p class="author-card__name">{author.name}</p>
+    <p class="author-card__bio">{author.bio}</p>
+    {
+      author.company && (
+        <p class="author-card__company">
+          <a href={author.company.href} target="_blank" rel="noopener noreferrer">
+            {author.company.name}
+          </a>
+        </p>
+      )
+    }
+    
+    {
+      showLinks && author.links.length > 0 && (
+        <ul class="chip-row" style="margin-top: 0.55rem">
+          {author.links.map((link) => (
+            <li>
+              <a class="chip" href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</div>

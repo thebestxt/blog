@@ -1,0 +1,196 @@
+---
+title: '卡俄斯'
+---
+import LevelNums from '/src/components/hades/levelNums.astro';
+
+
+import InlineLabel from '/src/components/hades/InlineLabel.astro';
+import InlineTooltip from '/src/components/hades/InlineTooltip.astro';
+import R2Image from '/src/components/hades/R2Image.astro';
+
+import ChaosBlessingDraw from '/src/components/hades/ChaosBlessingDraw.astro';
+
+<R2Image src="/chaos_big.png" sizeNum={300}/>
+
+原始虚空的化身，倪克斯和泰坦就是从那里产生的。
+
+卡俄斯的祝福与奥林匹斯诸神不同：每次出现时，会把一条诅咒和一条祝福随机拼成一对供你选择。选中后，诅咒会先在若干场遭遇战（或地点）中生效。诅咒结束后，祝福永久生效直至本夜结束。
+
+选项的稀有度只影响祝福部分的数值。同一祝福可在一局里多次获得，效果加算；不能用力量石榴升级，也不能出售。持有期间先显示诅咒名称，诅咒结束后改为显示祝福名称。
+
+<ChaosBlessingDraw />
+
+## 诅咒
+
+### <R2Image src="/blessing/chaos/Pauper_s.webp" sizeNum={40} /> 潦倒混沌
+
+接下来的 3 / 5 场遭遇战中，你无法获得 <InlineLabel key="gold" />。
+
+### <R2Image src="/blessing/chaos/Atrophic.webp" sizeNum={40} /> 衰竭混沌
+
+接下来的 3 / 5 场遭遇战中，你的 <InlineLabel key="maxHealth" /> -20 / -29。
+
+### <R2Image src="/blessing/chaos/Enshrouded.webp" sizeNum={40} /> 迷茫混沌
+
+接下来的 4 / 6 个地点中，地点奖励预览将被隐藏。
+
+### <R2Image src="/blessing/chaos/Excruciating.webp" sizeNum={40} /> 煎熬混沌
+
+接下来的 3 / 5 场遭遇战中，你将受到 +20% / +50% 伤害。
+
+### <R2Image src="/blessing/chaos/Maimed.webp" sizeNum={40} /> 残缺混沌
+
+接下来的 3 / 5 场遭遇战中，每当你使用攻击时，你受到 3 / 6 伤害。
+
+### <R2Image src="/blessing/chaos/Flayed.webp" sizeNum={40} /> 剥离混沌
+
+接下来的 3 / 5 场遭遇战中，每当你使用特技时，你受到 3 / 6 伤害。
+
+### <R2Image src="/blessing/chaos/Caustic.webp" sizeNum={40} /> 尖刻混沌
+
+接下来的 3 / 5 场遭遇战中，被杀死的敌人将向你投掷一个炼狱炸弹。
+
+### <R2Image src="/blessing/chaos/Slothful.webp" sizeNum={40} /> 怠惰混沌
+
+接下来的 3 / 5 场遭遇战中，你的移动和奔跑速度减慢 40% / 60%。
+
+### <R2Image src="/blessing/chaos/Gagged.webp" sizeNum={40} /> 失声混沌
+
+接下来的 3 / 5 场遭遇战中，每当你使用 Ω 招式时，你受到 5 / 8 伤害。
+
+### <R2Image src="/blessing/chaos/Ordinary.webp" sizeNum={40} /> 凡庸混沌
+
+你找到的下 2 / 3 个祝福必定为普通祝福。
+
+### <R2Image src="/blessing/chaos/Addled.webp" sizeNum={40} /> 恍惚混沌
+
+接下来的 3 / 5 场遭遇战中，每当你使用法阵时，你受到 3 / 6 伤害。
+
+### <R2Image src="/blessing/chaos/Neurotic.webp" sizeNum={40} /> 蹒跚混沌
+
+接下来的 3 / 5 场遭遇战中，你每次冲刺使你失去 10 / 20 <InlineLabel key="magick" />。
+
+### <R2Image src="/blessing/chaos/Fixated.webp" sizeNum={40} /> 执迷混沌
+
+接下来的 3 / 5 场遭遇战中，每当你使用 <InlineLabel key="magick" /> 时，将其 <InlineTooltip key="priming" /> 直至下一场遭遇。
+
+### <R2Image src="/blessing/chaos/Rejected.webp" sizeNum={40} /> 拒却混沌
+
+你找到的下 2 / 4 个祝福的选项将会减少 1 个。
+
+### <R2Image src="/blessing/chaos/Paralyzing.webp" sizeNum={40} /> 麻痹混沌
+
+接下来的 3 / 5 场遭遇战中，每当你受到伤害时，你被击晕 0.5 / 1.4 秒。
+
+### <R2Image src="/blessing/chaos/Doomed.webp" sizeNum={40} /> 仓促混沌
+
+你需要在 120 秒之内解决下 2 / 3 场遭遇战，否则受到 500 伤害。
+
+### <R2Image src="/blessing/chaos/Barren.webp" sizeNum={40} /> 匮乏混沌
+
+接下来的 3 / 6 场遭遇战中，你的阿卡那牌失去效果。
+
++ 前置条件：下列一项
+    + 混沌打击、混沌绝技、混沌之渊、混沌之魂、混沌之眷、混沌之财、混沌顽抗、混沌之念、混沌之志、混沌觉醒、混沌创造、混沌才艺、混沌之速、混沌复苏、混沌发现、混沌咏唱
+
+## 祝福
+
+### <R2Image src="/blessing/chaos/Strike.webp" sizeNum={40} /> 混沌打击
+
+此后，你的攻击伤害增加。
+
++ 攻击伤害：<LevelNums levels={[ '+20% ~ 50%', '+30% ~ 75%', '+40% ~ 100%', '+50% ~ 125%' ]} />
+
+### <R2Image src="/blessing/chaos/Flourish.webp" sizeNum={40} /> 混沌绝技
+
+此后，你的特技伤害增加。
+
++ 特技伤害：<LevelNums levels={[ '+30% ~ 60%', '+45% ~ 90%', '+60% ~ 120%', '+75% ~ 150%' ]} />
+
+### <R2Image src="/blessing/chaos/Chasm.webp" sizeNum={40} /> 混沌之渊
+
+此后，你的法阵伤害增加。
+
++ 法阵伤害：<LevelNums levels={[ '+20% ~ 50%', '+30% ~ 75%', '+40% ~ 100%', '+50% ~ 125%' ]} />
+
+### <R2Image src="/blessing/chaos/Soul.webp" sizeNum={40} /> 混沌之魂
+
+此后，获得 <InlineLabel key="maxHealth" />。
+
++ 生命值上限：<LevelNums levels={[ '+26 ~ 35', '+52 ~ 70', '+78 ~ 105', '+104 ~ 140' ]} />
+
+### <R2Image src="/blessing/chaos/Favor.webp" sizeNum={40} /> 混沌之眷
+
+此后，祝福有更高概率为稀有或更高稀有度。
+
++ 稀有及以上概率：<LevelNums levels={[ '+40% ~ 50%', '+54% ~ 67%', '+67% ~ 84%', '+80% ~ 100%' ]} />
+
+### <R2Image src="/blessing/chaos/Affluence.webp" sizeNum={40} /> 混沌之财
+
+此后，你找到的任何 <InlineLabel key="gold" /> 都会增值。
+
++ 额外金币：<LevelNums levels={[ '+40% ~ 60%', '+80% ~ 120%', '+120% ~ 180%', '+160% ~ 240%' ]} />
+
+### <R2Image src="/blessing/chaos/Mind.webp" sizeNum={40} /> 混沌之念
+
+此后，获得 <InlineLabel key="maxMagick" />。
+
++ 魔力值上限：<LevelNums levels={[ '+30 ~ 40', '+45 ~ 60', '+60 ~ 80', '+75 ~ 100' ]} />
+
+### <R2Image src="/blessing/chaos/Will.webp" sizeNum={40} /> 混沌之志
+
+此后，每秒恢复 <InlineLabel key="magick" />。
+
++ 每秒恢复魔力：<LevelNums levels={[ '4 ~ 6', '8 ~ 12', '12 ~ 18', '16 ~ 24' ]} />
+
+### <R2Image src="/blessing/chaos/Revelation.webp" sizeNum={40} /> 混沌觉醒
+
+此后，你的 Ω 招式引导速度加快。
+
++ Ω 招式引导速度：<LevelNums levels={[ '+10% ~ 15%', '+15% ~ 22%', '+20% ~ 30%', '+25% ~ 37%' ]} />
+
+### <R2Image src="/blessing/chaos/Creation.webp" sizeNum={40} /> 混沌创造
+
+此后，获得 <InlineLabel key="earth" />、<InlineLabel key="water" />、<InlineLabel key="air" />、<InlineLabel key="fire" />、<InlineLabel key="aether" />。
+
++ 每种元素：<LevelNums levels={[ '+1', '+2', '+3', '+4' ]} />
+
+### <R2Image src="/blessing/chaos/Talent.webp" sizeNum={40} /> 混沌才艺
+
+此后，你消耗的 <InlineLabel key="magick" /> 降低。
+
++ 魔力消耗：<LevelNums levels={[ '-20% ~ 30%', '-30% ~ 45%', '-40% ~ 60%', '-50% ~ 75%' ]} />
+
+### <R2Image src="/blessing/chaos/Celerity.webp" sizeNum={40} /> 混沌之速
+
+此后，你的移动和奔跑速度提升。
+
++ 移动与奔跑速度：<LevelNums levels={[ '+30%', '+40%', '+50%', '+60%' ]} />
+
+### <R2Image src="/blessing/chaos/Revival.webp" sizeNum={40} /> 混沌复苏
+
+此后，每当你离开一个地点时，恢复 <InlineLabel key="health" />。
+
++ 恢复生命值：<LevelNums levels={[ '3 ~ 4', '9 ~ 12', '15 ~ 20', '21 ~ 28' ]} />
+
+### <R2Image src="/blessing/chaos/Discovery.webp" sizeNum={40} /> 混沌发现
+
+此后，你的采集工具有概率收集到 +100% 的资源。
+
++ 双倍资源概率：<LevelNums levels={[ '56% ~ 70%', '64% ~ 80%', '72% ~ 90%', '80% ~ 100%' ]} />
+
+### <R2Image src="/blessing/chaos/Chant.webp" sizeNum={40} /> 混沌咏唱 <InlineLabel key="funeng" />
+
+此后，你每有一个 <InlineLabel key="aether" />，你的 Ω 招式就会造成更高伤害。
+
++ 每个以太的 Ω 招式伤害：<LevelNums levels={[ '+30%', '+36%', '+42%', '+48%' ]} />
+
++ 前置条件
+    + 元素：<InlineLabel key="aether" num={1}/>
+
+### <R2Image src="/blessing/chaos/Defiance.webp" sizeNum={40} /> 混沌顽抗 <InlineLabel key="legend" />
+
+此后，于今夜获得 1 次额外的 <InlineLabel key="deathDefiance" />。
+
++ 前置条件：下列一项
+    + 混沌打击、混沌绝技、混沌之渊、混沌之魂、混沌之眷、混沌之财、混沌之念、混沌之志、混沌觉醒、混沌创造、混沌才艺、混沌之速、混沌复苏、混沌发现、混沌咏唱
