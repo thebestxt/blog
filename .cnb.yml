@@ -21,14 +21,13 @@ main:
             - pnpm run build
         - name: zip file
           script:
-            - cd ./.vitepress
             - tar -czvf dist.tar.gz ./dist
             # - tar -czvf dist.tar.gz ./configs
         - name: check file
           script:
             - echo "check file step"
             - ls -la
-            - ls ./.vitepress -la
+            - ls ./dist -la
         
           # https://docs.cnb.cool/zh/plugins/public/open-source/scp/scp
         - name: copy dist to production server
@@ -43,7 +42,7 @@ main:
             rm: true
             target: /data/www/hikari/xt_knowledge_library
             source:
-              - ./.vitepress/dist.tar.gz
+              - ./dist.tar.gz
 
           # https://docs.cnb.cool/zh/plugins/public/open-source/ssh/ssh
         - name: unzip dist
@@ -57,7 +56,8 @@ main:
             port: 22
             command_timeout: 2m
             script: |
-              cd /data/www/hikari/xt_knowledge_library/.vitepress
+              cd /data/www/hikari/xt_knowledge_library
               ls
               tar -zxvf dist.tar.gz
-              mv dist/* ..
+              cp -a dist/. .
+              rm -rf dist dist.tar.gz
