@@ -89,9 +89,9 @@ export const site: SiteConfig = {
     {
       label: '技术博客',
       children: [
-        { label: '文章', href: '/blog', match: ['/blog/category', '/blog/tag'] },
-        { label: '分类', href: '/blog/categories' },
-        { label: '标签', href: '/blog/tags' },
+        { label: '文章', href: '/blog' },
+        { label: '分类', href: '/blog/categories', match: ['/blog/category'] },
+        { label: '标签', href: '/blog/tags', match: ['/blog/tag'] },
         { label: '开源贡献', href: '/opensource' },
         { label: '文档站', href: '/documents/', match: ['/documents'] },
         { label: '简历', href: '/me/', match: ['/me'] },

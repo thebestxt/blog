@@ -13,6 +13,23 @@ const matchLength = (prefix?: string) => {
   return hit ? prefix.length : -1;
 };
 
+const scoreOf = (item: { href: string; match?: string[] }): number =>
+  Math.max(...[item.href, ...(item.match ?? [])].map(matchLength));
+
+// 下拉菜单里只高亮最具体的一个子项：
+// /blog/categories 命中“分类”，不会再因为 /blog 前缀同时点亮“文章”。
+const bestChildOf = (item: (typeof site.nav)[number]) =>
+  (item.children ?? []).reduce<{ child: (typeof item.children)[number] | null; score: number }>(
+    (best, child) => {
+      const score = scoreOf(child);
+      return score > best.score ? { child, score } : best;
+    },
+    { child: null, score: -1 },
+  );
+
+const isChildActive = (item: (typeof site.nav)[number], child: NonNullable<(typeof item.children)>[number]) =>
+  bestChildOf(item).child === child;
+
 const hrefsOf = (item: (typeof site.nav)[number]): string[] =>
   [item.href, ...(item.match ?? []), ...(item.children ?? []).flatMap((c) => [c.href, ...(c.match ?? [])])].filter(
     (h): h is string => Boolean(h),
@@ -56,7 +73,7 @@ const isActive = (item: (typeof site.nav)[number]) => item === activeItem;
                       href={child.href}
                       target={child.external ? '_blank' : undefined}
                       rel={child.external ? 'noopener noreferrer' : undefined}
-                      aria-current={Math.max(...[child.href, ...(child.match ?? [])].map(matchLength)) >= 0 ? 'page' : undefined}
+                      aria-current={isChildActive(item, child) ? 'page' : undefined}
                     >
                       <span>{child.label}</span>
                       {child.external && <span class="nav-dropdown__ext" aria-hidden="true">↗</span>}
