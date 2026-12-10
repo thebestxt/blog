@@ -6,6 +6,7 @@ import DocsNav from '../components/DocsNav.astro';
 import LocalNav from '../components/LocalNav.astro';
 import TocAside from '../components/TocAside.astro';
 import MemosDocsIcons from '../components/MemosDocsIcons.astro';
+import Comments from '../components/Comments.astro';
 
 interface Props {
   project: DocProject;
@@ -79,6 +80,8 @@ const next = index >= 0 && index < flat.length - 1 ? flat[index + 1] : undefined
           </nav>
         )
       }
+
+      <Comments pageTitle={title} />
     </div>
 
     <TocAside headings={headings} />

@@ -57,6 +57,12 @@ export interface SiteConfig {
   };
   /** 顶部导航 */
   nav: NavItem[];
+  /** Artalk 评论服务 */
+  artalk: {
+    server: string;
+    /** 必须和 Artalk 后台里的站点名一致 */
+    site: string;
+  };
   /** 页脚，整体居中、逐行展示 */
   footer: {
     /** 版权起始年份，lines 里的 {year} 会替换成 "2026" 或 "2020 - 2026" */
@@ -115,6 +121,10 @@ export const site: SiteConfig = {
       ],
     },
   ],
+  artalk: {
+    server: 'https://comment.thebestxt.cc',
+    site: 'TheBestXT.cc',
+  },
   footer: {
     since: 2016,
     lines: [

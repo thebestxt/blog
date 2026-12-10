@@ -4,6 +4,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import LocalNav from '../../../../components/LocalNav.astro';
 import TocAside from '../../../../components/TocAside.astro';
 import SectionNav from '../../../../components/SectionNav.astro';
+import Comments from '../../../../components/Comments.astro';
 import { findSection } from '../../../../data/sections';
 
 /**
@@ -52,6 +53,8 @@ const isHome = entry.id === slug;
         <Content />
       </div>
       </article>
+
+      <Comments pageTitle={entry.data.title} />
     </div>
     <TocAside headings={headings} />
   </div>

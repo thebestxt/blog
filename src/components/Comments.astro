@@ -1,0 +1,55 @@
+---
+import site from '../site.config';
+
+interface Props {
+  /** 默认用当前路径，保证每篇文章独立 */
+  pageKey?: string;
+  pageTitle?: string;
+}
+
+const { pageKey, pageTitle } = Astro.props;
+const { server, site: siteName } = site.artalk;
+const key = pageKey ?? Astro.url.pathname;
+---
+
+<section class="comments" aria-labelledby="comments-title">
+  <h2 class="comments__title" id="comments-title">评论</h2>
+  <div id="artalk-comments"></div>
+</section>
+
+<link rel="stylesheet" href={`${server}/dist/Artalk.css`} />
+<script is:inline src={`${server}/dist/Artalk.js`}></script>
+<script is:inline define:vars={{ server, siteName, pageKey: key, pageTitle: pageTitle ?? '' }}>
+  (() => {
+    const boot = () => {
+      if (!window.Artalk) {
+        window.setTimeout(boot, 60);
+        return;
+      }
+
+      const options = {
+        el: '#artalk-comments',
+        server,
+        site: siteName,
+        pageKey,
+        pageTitle: pageTitle || document.title,
+        darkMode: 'inherit',
+      };
+
+      const Artalk = window.Artalk;
+      if (typeof Artalk?.init === 'function') {
+        Artalk.init(options);
+      } else if (typeof Artalk === 'function') {
+        new Artalk(options);
+      } else if (typeof Artalk?.default === 'function') {
+        new Artalk.default(options);
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot, { once: true });
+    } else {
+      boot();
+    }
+  })();
+</script>

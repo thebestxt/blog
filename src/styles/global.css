@@ -3642,3 +3642,21 @@ html.search-open {
 .author-card__company a:hover {
   text-decoration: underline;
 }
+
+/* 评论区（Artalk） */
+.comments {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.comments__title {
+  margin: 0 0 1.2rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.comments #artalk-comments {
+  min-height: 8rem;
+}
