@@ -21,6 +21,8 @@ const key = pageKey ?? Astro.url.pathname;
 <script is:inline src={`${server}/dist/Artalk.js`}></script>
 <script is:inline define:vars={{ server, siteName, pageKey: key, pageTitle: pageTitle ?? '' }}>
   (() => {
+    const isDark = () => document.documentElement.dataset.theme === 'dark';
+
     const boot = () => {
       if (!window.Artalk) {
         window.setTimeout(boot, 60);
@@ -33,16 +35,27 @@ const key = pageKey ?? Astro.url.pathname;
         site: siteName,
         pageKey,
         pageTitle: pageTitle || document.title,
-        darkMode: 'inherit',
+        darkMode: isDark(),
       };
 
       const Artalk = window.Artalk;
+      let instance;
       if (typeof Artalk?.init === 'function') {
-        Artalk.init(options);
+        instance = Artalk.init(options);
       } else if (typeof Artalk === 'function') {
-        new Artalk(options);
+        instance = new Artalk(options);
       } else if (typeof Artalk?.default === 'function') {
-        new Artalk.default(options);
+        instance = new Artalk.default(options);
+      }
+
+      // 跟随博客的 data-theme 切换，而不是浏览器的 prefers-color-scheme
+      if (instance && typeof instance.setDarkMode === 'function') {
+        const sync = () => instance.setDarkMode(isDark());
+        sync();
+        new MutationObserver(sync).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme'],
+        });
       }
     };
 
