@@ -134,7 +134,7 @@ export const site: SiteConfig = {
   },
   wechatShare: {
     endpoint: 'https://mynbxuanbro.thebestxt.cc/api/wechat/signature',
-    image: '/homepageLogo.png',
+    image: '/wechat-share.png',
   },
   footer: {
     since: 2016,
