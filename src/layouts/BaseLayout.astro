@@ -3,6 +3,7 @@ import site from '../site.config';
 import Header from '../components/Header.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import Footer from '../components/Footer.astro';
+import WechatShare from '../components/WechatShare.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -75,6 +76,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       <slot />
     </main>
     <Footer />
+    <WechatShare title={pageTitle} description={description} />
 
     <script>
       import '../scripts/back-to-list';

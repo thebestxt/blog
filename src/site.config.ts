@@ -63,6 +63,13 @@ export interface SiteConfig {
     /** 必须和 Artalk 后台里的站点名一致 */
     site: string;
   };
+  /** 微信 JS-SDK 分享签名 */
+  wechatShare: {
+    /** 签名接口，由 xuan_website 提供 */
+    endpoint: string;
+    /** 分享卡片缩略图，站内绝对路径 */
+    image: string;
+  };
   /** 页脚，整体居中、逐行展示 */
   footer: {
     /** 版权起始年份，lines 里的 {year} 会替换成 "2026" 或 "2020 - 2026" */
@@ -124,6 +131,10 @@ export const site: SiteConfig = {
   artalk: {
     server: 'https://comment.thebestxt.cc',
     site: 'TheBestXT.cc',
+  },
+  wechatShare: {
+    endpoint: 'https://mynbxuanbro.thebestxt.cc/api/wechat/signature',
+    image: '/homepageLogo.png',
   },
   footer: {
     since: 2016,
