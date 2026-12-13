@@ -3665,3 +3665,12 @@ html.search-open {
 .post-views {
   font-variant-numeric: tabular-nums;
 }
+
+/* 文档底部阅读量 */
+.docs-views {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

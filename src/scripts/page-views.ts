@@ -12,7 +12,7 @@ if (endpoint && site) {
 
     try {
       const url = `${endpoint}?site=${encodeURIComponent(site)}&path=${encodeURIComponent(path)}`;
-      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      const res = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
       const json = await res.json();
       if (!json || json.code !== 200 || json.data?.pv == null) return;
       el.textContent = `${json.data.pv} 阅读`;
