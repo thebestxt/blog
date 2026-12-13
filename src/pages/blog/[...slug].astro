@@ -61,8 +61,6 @@ const minutes = readingTime(post.body);
           <a class="chip" href={categoryHref(category)}>{category}</a>
           <span class="post-meta__sep">/</span>
           <span>{minutes} 分钟</span>
-          <span class="post-meta__sep">/</span>
-          <span class="post-views" data-view-path={postHref(post)}>— 阅读</span>
           {updateDate && updateDate.valueOf() > date.valueOf() && (
             <>
               <span class="post-meta__sep">/</span>

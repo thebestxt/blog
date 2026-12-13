@@ -33,11 +33,6 @@ const visibleTags = tags.slice(0, 3);
       <div class="post-item__meta">
         <a class="chip" href={categoryHref(category)}>{category}</a>
         {words > 0 && <span class="chip chip--plain">{words} 字</span>}
-        {!post.data.link && (
-          <span class="chip chip--plain post-item__views" data-view-path={postHref(post)}>
-            — 阅读
-          </span>
-        )}
         {updated && <span class="chip chip--plain">更新于 {formatDate(postTime(post), 'short')}</span>}
         {
           visibleTags.map((tag) => (

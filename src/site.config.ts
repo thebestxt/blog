@@ -63,12 +63,6 @@ export interface SiteConfig {
     /** 必须和 Artalk 后台里的站点名一致 */
     site: string;
   };
-  /** GoatCounter 统计 */
-  goatcounter: {
-    script: string;
-    endpoint: string;
-    counter: string;
-  };
   /** 微信 JS-SDK 分享签名 */
   wechatShare: {
     /** 签名接口，由 xuan_website 提供 */
@@ -141,11 +135,6 @@ export const site: SiteConfig = {
   wechatShare: {
     endpoint: 'https://mynbxuanbro.thebestxt.cc/api/wechat/signature',
     image: '/wechat-share.png',
-  },
-  goatcounter: {
-    script: 'https://stats.thebestxt.cc/count.js',
-    endpoint: 'https://stats.thebestxt.cc/count',
-    counter: 'https://stats.thebestxt.cc/counter/',
   },
   footer: {
     since: 2016,

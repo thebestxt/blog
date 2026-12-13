@@ -69,7 +69,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <slot name="head" />
   </head>
 
-  <body data-goatcounter-counter={site.goatcounter.counter}>
+  <body>
     <Header />
     <SearchDialog />
     <main>
@@ -77,11 +77,12 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     </main>
     <Footer />
     <WechatShare title={pageTitle} description={description} />
+    <!-- 自建访问统计 -->
     <script
       is:inline
-      async
-      src={site.goatcounter.script}
-      data-goatcounter={site.goatcounter.endpoint}
+      defer
+      src="https://mynbxuanbro.thebestxt.cc/analytics-tracker.js"
+      data-site="blog-uni"
     ></script>
 
     <script>
@@ -90,7 +91,6 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       import '../scripts/code-copy';
       import '../scripts/inline-toc';
       import '../scripts/toc';
-      import '../scripts/view-count';
     </script>
   </body>
 </html>
