@@ -3660,3 +3660,8 @@ html.search-open {
 .comments #artalk-comments {
   min-height: 8rem;
 }
+/* 自建统计阅读量 */
+.post-item__views,
+.post-views {
+  font-variant-numeric: tabular-nums;
+}

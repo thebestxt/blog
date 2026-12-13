@@ -69,7 +69,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <slot name="head" />
   </head>
 
-  <body>
+  <body data-analytics-site={site.analytics.site} data-analytics-page-endpoint={site.analytics.pageEndpoint}>
     <Header />
     <SearchDialog />
     <main>
@@ -81,7 +81,8 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <script
       is:inline
       defer
-      src="https://mynbxuanbro.thebestxt.cc/analytics-tracker.js"
+      src="https://mynbxuanbro.thebestxt.cc/public/analytics-tracker.js"
+      data-endpoint="https://mynbxuanbro.thebestxt.cc/api/analytics/collect"
       data-site="blog-uni"
     ></script>
 
@@ -91,6 +92,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       import '../scripts/code-copy';
       import '../scripts/inline-toc';
       import '../scripts/toc';
+      import '../scripts/page-views';
     </script>
   </body>
 </html>

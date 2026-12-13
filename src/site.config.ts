@@ -63,6 +63,11 @@ export interface SiteConfig {
     /** 必须和 Artalk 后台里的站点名一致 */
     site: string;
   };
+  /** 自建访问统计 */
+  analytics: {
+    site: string;
+    pageEndpoint: string;
+  };
   /** 微信 JS-SDK 分享签名 */
   wechatShare: {
     /** 签名接口，由 xuan_website 提供 */
@@ -135,6 +140,10 @@ export const site: SiteConfig = {
   wechatShare: {
     endpoint: 'https://mynbxuanbro.thebestxt.cc/api/wechat/signature',
     image: '/wechat-share.png',
+  },
+  analytics: {
+    site: 'blog-uni',
+    pageEndpoint: 'https://mynbxuanbro.thebestxt.cc/api/analytics/page',
   },
   footer: {
     since: 2016,
