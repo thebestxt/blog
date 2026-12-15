@@ -1,0 +1,30 @@
+[
+  {
+    "dataId": "rawg:1004511",
+    "title": "Resident Evil 9: Requiem",
+    "originalTitle": "Resident Evil 9: Requiem",
+    "year": 2026,
+    "company": [
+      "Capcom"
+    ],
+    "companyLabel": "开发商 / 发行商",
+    "info": [
+      {
+        "label": "平台",
+        "value": "PlayStation 5 / Xbox Series S/X / PC"
+      },
+      {
+        "label": "类型",
+        "value": "Action"
+      },
+      {
+        "label": "发售日",
+        "value": "2026-02-27"
+      }
+    ],
+    "overview": "Resident Evil Requiem is the ninth title in the mainline Resident Evil series.\n\nPrepare to escape death in a heart-stopping experience that will chill you to your core.\n\nTechnological advancements combined with the development team's depth of experience combine in a story with rich characters and gameplay that's more immersive than ever before.\n\nA new era of survival horror begins in 2026. Requiem for the dead. Nightmare for the living.",
+    "sourceUrl": "https://rawg.io/games/resident-evil-9-requiem",
+    "image": "/bean/game/rawg_1004511.jpg",
+    "fetchedAt": "2026-12-15T09:19:20.820Z"
+  }
+]

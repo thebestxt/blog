@@ -119,6 +119,7 @@ export const site: SiteConfig = {
       label: '爱好',
       children: [
         { label: '游戏房', href: '/game/about' },
+        { label: 'Bean', href: '/bean/', match: ['/bean'] },
         { label: '用过的设备', href: '/pages/devices' },
       ],
     },

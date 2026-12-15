@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BeanList from '../../components/vue/bean/index.vue';
+---
+
+<BaseLayout title="Bean" description="我的书、电影、电视剧、音乐专辑、演出和游戏记录。">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">Bean</h1>
+      <p class="page-head__desc">看过的、玩过的、读过的、听过的。</p>
+    </header>
+
+    <BeanList client:load />
+
+    <p class="bean-attribution">
+      电影 / 电视剧信息与图片来自 TMDB；本页使用 TMDB API，但未获 TMDB 认可或认证。
+      游戏数据来自 <a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">RAWG</a>。
+      其他作品信息与图片来自各自的数据源，版权归原作者与平台所有。
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .bean-attribution {
+    max-width: var(--measure);
+    margin: 2.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .bean-attribution a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
