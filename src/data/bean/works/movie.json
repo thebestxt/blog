@@ -1,0 +1,78 @@
+[
+  {
+    "dataId": "imdb:tt47598037",
+    "title": "什么意思夫妇",
+    "originalTitle": "什么意思夫妇",
+    "year": 2026,
+    "company": [],
+    "companyLabel": "出品公司",
+    "info": [
+      {
+        "label": "导演",
+        "value": "沈春阳"
+      },
+      {
+        "label": "类型",
+        "value": "剧情 / 喜剧 / 爱情"
+      },
+      {
+        "label": "片长",
+        "value": "106 分钟"
+      },
+      {
+        "label": "制片国家 / 地区",
+        "value": "China"
+      },
+      {
+        "label": "语言",
+        "value": "汉语"
+      }
+    ],
+    "overview": "沈默和天意是一对中年夫妻，正在经历婚姻的第三个七年之痒，锅碗瓢盆的碰撞，终于让积压许久的烦躁、嫌弃和失望彻底爆发，三十天的离婚冷静期，即将奏响他们婚姻的终曲。",
+    "sourceUrl": "https://www.imdb.com/title/tt47598037/",
+    "image": "/bean/movie/imdb_tt47598037.jpg",
+    "fetchedAt": "2026-12-15T09:22:07.815Z"
+  },
+  {
+    "dataId": "imdb:tt35538033",
+    "title": "生化危机：爆发夜",
+    "originalTitle": "Resident Evil",
+    "year": 2026,
+    "company": [
+      "Constantin Film",
+      "Subconscious",
+      "Vertigo Entertainment",
+      "Davis Films",
+      "Columbia Pictures",
+      "PlayStation Productions",
+      "TriStar Pictures"
+    ],
+    "companyLabel": "出品公司",
+    "info": [
+      {
+        "label": "导演",
+        "value": "扎克·克雷格"
+      },
+      {
+        "label": "类型",
+        "value": "恐怖 / 科幻 / 冒险"
+      },
+      {
+        "label": "片长",
+        "value": "94 分钟"
+      },
+      {
+        "label": "制片国家 / 地区",
+        "value": "United States / Germany / France"
+      },
+      {
+        "label": "语言",
+        "value": "English"
+      }
+    ],
+    "overview": "奉命奔赴浣熊市的医疗速递员布莱恩，意外深陷全城失控的病毒浩劫。浣熊市彻底沦陷，异变怪物横行肆虐、嗜血猎捕，身陷末日绝境的他，能否在这场惊魂噩梦中突围求生，搏出一线生机？",
+    "sourceUrl": "https://www.imdb.com/title/tt35538033/",
+    "image": "/bean/movie/imdb_tt35538033.jpg",
+    "fetchedAt": "2026-12-15T09:38:56.079Z"
+  }
+]

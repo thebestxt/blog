@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "bean:fetch": "NODE_USE_ENV_PROXY=1 node --env-file-if-exists=.env scripts/bean-fetch.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -31,6 +32,7 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@inquirer/prompts": "10.0.0",
     "sass": "^1.108.2"
   }
 }

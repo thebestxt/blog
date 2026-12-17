@@ -1,0 +1,32 @@
+[
+  {
+    "dataId": "googlebooks:1754oAEACAAJ",
+    "title": "生死疲劳",
+    "year": 2013,
+    "company": [
+      "作家出版社"
+    ],
+    "companyLabel": "出版社",
+    "info": [
+      {
+        "label": "作者",
+        "value": "莫言"
+      },
+      {
+        "label": "页数",
+        "value": "566 页"
+      },
+      {
+        "label": "ISBN",
+        "value": "9787506368247"
+      },
+      {
+        "label": "语言",
+        "value": "zh"
+      }
+    ],
+    "sourceUrl": "https://play.google.com/store/books/details?id=1754oAEACAAJ&source=gbs_api",
+    "image": null,
+    "fetchedAt": "2026-12-15T08:38:24.811Z"
+  }
+]

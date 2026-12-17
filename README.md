@@ -54,6 +54,27 @@ link: /pages/flexbox-froggy/
 
 这样它照样进文章列表、分类页，点进去直接跳到 `link`，不会生成 `/blog/<slug>/` 详情页。
 
+## Bean 收藏
+
+`/bean/` 是个人书影音游戏收藏页，入口在顶部导航“爱好”里、“游戏房”下面。数据分这几部分：
+
+- `src/data/bean/records/<分类>.ts`：手写记录数组（名称、日期、备注、打分、评论）。
+- `src/data/bean/resolved.json`：脚本在终端里确认后写入的 `作品名 → dataId` 解析结果。
+- `src/data/bean/works/<分类>.json`：脚本抓取到的作品信息，不要手改。
+- 图片下载到 `public/bean/<分类>/`。
+
+一开始只需要在记录里填 `title`，不必提前找平台 ID。`date` 可以写单个日期，也可以写 `[开始, 结束]` 表示起止时间。运行 `pnpm bean:fetch` 时，脚本会按分类去对应平台搜索，在终端里列出候选，等你用上下键选择并回车确认，再把选中的 ID 写进 `resolved.json` 并抓取信息。也可以直接填 `dataId`（如 `imdb:tt0111161`），优先级更高。详细字段、来源表和手动录入方式见 [src/data/bean/README.md](src/data/bean/README.md)。
+
+```bash
+pnpm bean:fetch             # 搜索标题并抓取未转储的作品
+pnpm bean:fetch --dry-run   # 只列出待解析标题和未转储项
+pnpm bean:fetch --force imdb:tt0111161
+```
+
+用 npm 时：`npm run bean:fetch -- --dry-run`。
+
+搜索和抓取脚本的 TMDB / RAWG / IGDB 凭据放在 `.env`，参考 `.env.example`。游戏数据默认来自 Steam + RAWG。如果报 `fetch failed` / 连接超时，先检查终端或 `.env` 里的 `http_proxy` / `https_proxy`；脚本已设置 `NODE_USE_ENV_PROXY=1`。
+
 ## 站点配置
 
 名称、标题模板、副标题、作者信息、导航、页脚都在 `src/site.config.ts`，改完刷新即可。发布前记得把 `url` 换成真实域名。

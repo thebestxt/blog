@@ -104,6 +104,7 @@ const STATIC_PAGES: { title: string; url: string }[] = [
   { title: '文档站', url: '/documents/' },
   { title: '简历', url: '/me/' },
   { title: '游戏房', url: '/game/about/' },
+  { title: 'Bean', url: '/bean/' },
   { title: '用过的设备', url: '/pages/devices/' },
   { title: '友情链接', url: '/pages/friends/' },
   { title: '作品站', url: '/pages/children/' },

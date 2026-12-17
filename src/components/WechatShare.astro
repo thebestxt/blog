@@ -1,0 +1,83 @@
+---
+import site from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = '', description = '' } = Astro.props;
+const endpoint = site.wechatShare.endpoint;
+const image = new URL(site.wechatShare.image, site.url).href;
+---
+
+<script is:inline define:vars={{ endpoint, image, shareTitle: title, shareDesc: description }}>
+  (() => {
+    // JS-SDK 只在微信内置浏览器里生效
+    if (!/MicroMessenger/i.test(navigator.userAgent)) return;
+
+    const init = () => {
+      if (!window.wx || typeof window.wx.config !== 'function') return;
+
+      const url = location.href.split('#')[0];
+      const title = shareTitle || document.title;
+      const desc =
+        shareDesc ||
+        document.querySelector('meta[name="description"]')?.getAttribute('content') ||
+        document.title;
+
+      fetch(`${endpoint}?url=${encodeURIComponent(url)}`)
+        .then((res) => res.json())
+        .then((cfg) => {
+          if (!cfg || !cfg.signature) throw new Error(cfg?.msg || '签名接口返回异常');
+
+          window.wx.config({
+            debug: false,
+            appId: cfg.appId,
+            timestamp: cfg.timestamp,
+            nonceStr: cfg.nonceStr,
+            signature: cfg.signature,
+            jsApiList: ['updateAppMessageShareData', 'updateTimelineShareData'],
+          });
+
+          window.wx.ready(() => {
+            const data = {
+              title,
+              desc,
+              link: url,
+              imgUrl: image,
+            };
+
+            if (typeof window.wx.updateAppMessageShareData === 'function') {
+              window.wx.updateAppMessageShareData(data);
+            }
+            if (typeof window.wx.updateTimelineShareData === 'function') {
+              window.wx.updateTimelineShareData({
+                title: data.title,
+                link: data.link,
+                imgUrl: data.imgUrl,
+              });
+            }
+          });
+
+          window.wx.error((err) => {
+            console.warn('[wechat-share] wx.config failed', err);
+          });
+        })
+        .catch((err) => {
+          console.warn('[wechat-share] signature failed', err);
+        });
+    };
+
+    if (window.wx) {
+      init();
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://res.wx.qq.com/open/js/jweixin-1.6.0.js';
+    script.onload = init;
+    script.onerror = () => console.warn('[wechat-share] jweixin load failed');
+    document.head.appendChild(script);
+  })();
+</script>

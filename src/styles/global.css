@@ -3660,3 +3660,17 @@ html.search-open {
 .comments #artalk-comments {
   min-height: 8rem;
 }
+/* 自建统计阅读量 */
+.post-item__views,
+.post-views {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 文档底部阅读量 */
+.docs-views {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
