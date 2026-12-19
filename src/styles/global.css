@@ -3679,3 +3679,26 @@ html.search-open {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* 移动端正文两侧留出边距 */
+@media (max-width: 40rem) {
+  .article-shell {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* 表格列最小宽度；列太多时由 .table-wrap 横向滚动 */
+main th,
+main td {
+  min-width: 6rem;
+}
+
+main th:first-child,
+main td:first-child {
+  min-width: 7.5rem;
+}
+
+.table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
