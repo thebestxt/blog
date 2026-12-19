@@ -1291,6 +1291,11 @@ a.chip:hover {
 }
 
 /* 表格：正文里的表格和页面里原生的 <table> 共用一套样式 */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 main table {
   width: 100%;
   border-collapse: collapse;

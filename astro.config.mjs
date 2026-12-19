@@ -5,6 +5,7 @@ import vue from '@astrojs/vue';
 import { satteri } from '@astrojs/markdown-satteri';
 import { vitePressContainers } from './src/lib/mdast-containers.mjs';
 import { friendsExternalLinksNewTab } from './src/lib/hast-friends-links.mjs';
+import { wrapTables } from './src/lib/hast-table-wrap.mjs';
 import { vitePressCodeMarkers } from './src/lib/shiki-code-markers.mjs';
 import site from './src/site.config';
 
@@ -21,7 +22,8 @@ export default defineConfig({
       features: { directive: true, attributes: true },
       mdastPlugins: [vitePressContainers],
       // 友链页的外链统一在新标签页打开（只作用于 friends.md）
-      hastPlugins: [friendsExternalLinksNewTab],
+      // 表格统一包一层横向滚动容器，超宽时不撑开正文列
+      hastPlugins: [friendsExternalLinksNewTab, wrapTables],
     }),
   },
   vite: {
