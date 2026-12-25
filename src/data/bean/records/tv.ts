@@ -18,13 +18,13 @@ const records: BeanRecord[] = [
   {
     title: '基本演绎法',
     date: ['2026-12-10', '2026-12-15'],
-    note: 'S1: 2026/12/15',
+    note: 'S1: 2026/12/15；S2: 2026/12/22',
     rating: 10,
     review: '没日没夜的看，真的喜欢这种像瀑布一样的叙事节奏。'
   },
   {
     title: '风骚律师',
-    date: ['2026-11-14', '2026-12-1'],
+    date: '2026-10-11',
     note: '',
     rating: 9.5,
     review: '这个导演真的会讲越来越坏的故事。'
@@ -38,10 +38,33 @@ const records: BeanRecord[] = [
   },
   {
     title: '破产姐妹',
-    date: '',
+    date: '2026-11',
     note: '',
-    rating: 9,
+    rating: 8,
     review: ''
+  },
+  {
+    title: '老友记',
+    keywords: ['friends'],
+    date: '2023 冬',
+    note: '',
+    rating: 10,
+    review: ''
+  },
+  {
+    title: '绝命毒师',
+    keywords: ['breaking bad'],
+    date: '2023 冬',
+    note: '',
+    rating: 9.5,
+    review: ''
+  },
+  {
+    title: '漫长的季节',
+    date: '2023-5-10',
+    note: '',
+    rating: 20,
+    review: '近二十年最好的国产剧'
   },
 ];
 

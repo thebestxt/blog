@@ -63,7 +63,7 @@ link: /pages/flexbox-froggy/
 - `src/data/bean/works/<分类>.json`：脚本抓取到的作品信息，不要手改。
 - 图片下载到 `public/bean/<分类>/`。
 
-一开始只需要在记录里填 `title`，不必提前找平台 ID。`date` 可以写单个日期，也可以写 `[开始, 结束]` 表示起止时间。运行 `pnpm bean:fetch` 时，脚本会按分类去对应平台搜索，在终端里列出候选，等你用上下键选择并回车确认，再把选中的 ID 写进 `resolved.json` 并抓取信息。也可以直接填 `dataId`（如 `imdb:tt0111161`），优先级更高。详细字段、来源表和手动录入方式见 [src/data/bean/README.md](src/data/bean/README.md)。
+一开始只需要在记录里填 `title`，不必提前找平台 ID。`date` 可以写单个日期，也可以写 `[开始, 结束]` 表示起止时间；不想再自动抓取的记录可加 `done: true`；搜索用别名可以放在 `keywords` 字符串数组里，例如 `title: '异度之刃 2'`、`keywords: ['Xenoblade 2']`，页面仍显示填写的 `title`。运行 `pnpm bean:fetch` 时，脚本会把 `title` 和 `keywords` 一起交给分类对应的平台搜索，在终端里列出候选，等你用上下键选择并回车确认，再把选中的 ID 写进 `resolved.json` 并抓取信息。也可以直接填 `dataId`（如 `imdb:tt0111161`），优先级更高。详细字段、来源表和手动录入方式见 [src/data/bean/README.md](src/data/bean/README.md)。
 
 ```bash
 pnpm bean:fetch             # 搜索标题并抓取未转储的作品
@@ -73,7 +73,7 @@ pnpm bean:fetch --force imdb:tt0111161
 
 用 npm 时：`npm run bean:fetch -- --dry-run`。
 
-搜索和抓取脚本的 TMDB / RAWG / IGDB 凭据放在 `.env`，参考 `.env.example`。游戏数据默认来自 Steam + RAWG。如果报 `fetch failed` / 连接超时，先检查终端或 `.env` 里的 `http_proxy` / `https_proxy`；脚本已设置 `NODE_USE_ENV_PROXY=1`。
+搜索和抓取脚本的 TMDB / RAWG / IGDB 凭据放在 `.env`，参考 `.env.example`。游戏数据默认来自 Steam + RAWG，演出搜索来自百度网页结果和 MusicBrainz 活动（event），都不需要额外 Key（RAWG 除外）；国内平台没有公开 API，百度结果抓取可能受反爬影响，找不到时可用 `work` 手填。如果报 `fetch failed` / 连接超时，先检查终端或 `.env` 里的 `http_proxy` / `https_proxy`；脚本已设置 `NODE_USE_ENV_PROXY=1`。
 
 ## 站点配置
 

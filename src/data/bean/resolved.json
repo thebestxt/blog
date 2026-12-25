@@ -7,14 +7,41 @@
     "基本演绎法": "imdb:tt2191671",
     "风骚律师": "imdb:tt3032476",
     "Joey": "imdb:tt0375355",
-    "破产姐妹": "imdb:tt1845307"
+    "破产姐妹": "imdb:tt1845307",
+    "老友记": "imdb:tt0108778",
+    "绝命毒师": "imdb:tt0903747",
+    "漫长的季节": "imdb:tt27628576"
   },
   "book": {
-    "生死疲劳": "googlebooks:1754oAEACAAJ"
+    "生死疲劳": "googlebooks:1754oAEACAAJ",
+    "檀香刑": "googlebooks:71o9tAEACAAJ",
+    "24个比利": "googlebooks:VJTpjgEACAAJ"
   },
   "game": {
-    "Resident Evil 9": "rawg:1004511"
+    "Resident Evil 9": "rawg:1004511",
+    "Xenoblade 2": "rawg:43753",
+    "塞尔达传说：旷野之息": "rawg:22511",
+    "超级马力欧：奥德赛": "rawg:28026",
+    "胡闹厨房": "rawg:517399",
+    "茶杯头": "rawg:28154",
+    "哈迪斯": "rawg:274755",
+    "死亡细胞": "rawg:11726",
+    "双人成行": "rawg:455597",
+    "蔚蓝": "rawg:22121",
+    "小丑牌": "rawg:977316",
+    "双影奇境": "rawg:994603",
+    "瑞奇与叮当：时空跳转": "rawg:727315",
+    "生化危机4 重制版": "rawg:795632",
+    "黑神话：悟空": "rawg:481913",
+    "寂静岭f": "rawg:868087",
+    "生化危机 安魂曲": "rawg:1004511"
   },
-  "show": {},
+  "show": {
+    "许嵩「呼吸之野」巡回演唱会 大连站": "web:http%3A%2F%2Fwww.bilibili.com%2Fvideo%2FBV1zzBPYjEWr%3Fp%3D5",
+    "2026 陈粒「一粒」十周年巡回演唱会 - 沈阳站": "web:https%3A%2F%2Fwww.kugou.com%2Fmv%2F91dzkaf%2F",
+    "布衣乐队三十周年《为你唱》巡演沈阳站": "web:https%3A%2F%2Fm.douban.com%2Fgroup%2Ftopic%2F4308421%2F",
+    "「山高路远」—— 野孩子三十周年巡演 沈阳站": "web:https%3A%2F%2Fwww.sina.cn%2Fmedia%2F2759941935",
+    "布衣乐队《云起时》巡演沈阳站": "web:https%3A%2F%2Fmusic.douban.com%2Fsubject%2F37558984%2F"
+  },
   "album": {}
 }

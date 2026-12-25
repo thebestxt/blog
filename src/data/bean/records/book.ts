@@ -15,6 +15,20 @@ const records: BeanRecord[] = [
     rating: 9,
     review: '生死疲劳，从贪欲起',
   },
+  {
+    title: '檀香刑',
+    date: '2020-05-18',
+    note: '',
+    rating: 9,
+    review: '',
+  },
+  {
+    title: '24个比利',
+    date: '2019-03-19',
+    note: '',
+    rating: 8,
+    review: '',
+  },
 ];
 
 export default records;

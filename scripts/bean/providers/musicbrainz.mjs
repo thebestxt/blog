@@ -98,8 +98,71 @@ function buildWork(release, fallback) {
   };
 }
 
-/** 音乐专辑用 MusicBrainz 的 release 或 release-group MBID */
-export async function fetchMusicBrainz(rawId) {
+function eventArtists(event) {
+  return uniqueStrings(
+    (event?.relations ?? [])
+      .filter((relation) => ['main performer', 'supporting performer'].includes(relation.type))
+      .map((relation) => relation.artist?.name),
+  );
+}
+
+function eventPlace(event) {
+  return (event?.relations ?? []).find((relation) => relation.type === 'held at')?.place;
+}
+
+function eventDateText(event) {
+  const begin = cleanText(event?.['life-span']?.begin);
+  const end = cleanText(event?.['life-span']?.end);
+  if (begin && end && begin !== end) return `${begin} 至 ${end}`;
+  return begin || end;
+}
+
+function buildEventWork(event) {
+  const title = cleanText(event?.name);
+  if (!title) throw new BeanError('MusicBrainz 返回的演出缺少标题。');
+
+  const place = eventPlace(event);
+  const artists = eventArtists(event);
+  const date = eventDateText(event);
+  const info = [];
+  const addInfo = (label, value) => {
+    const text = Array.isArray(value) ? uniqueStrings(value).join(' / ') : cleanText(value);
+    if (text) info.push({ label, value: text });
+  };
+
+  addInfo('艺人', artists);
+  addInfo('类型', event.type);
+  addInfo('日期', date);
+  addInfo('开演时间', event.time);
+  addInfo('场地', place?.name);
+  addInfo('地点', place?.area?.name);
+  addInfo('地址', place?.address);
+  addInfo('状态', event.cancelled ? '已取消' : undefined);
+
+  return {
+    title,
+    year: yearFromDate(event?.['life-span']?.begin ?? event?.['life-span']?.end),
+    company: place?.name ? [place.name] : [],
+    companyLabel: '演出场地',
+    info,
+    sourceUrl: `https://musicbrainz.org/event/${event.id}`,
+    imageUrls: [],
+  };
+}
+
+async function fetchMusicBrainzEvent(rawId) {
+  const id = encodeURIComponent(rawId);
+  const event = await mbFetch(`/event/${id}?inc=artist-rels+place-rels+url-rels&fmt=json`);
+  if (!event?.id) {
+    throw new BeanError(`MusicBrainz 没有找到演出 event：${rawId}`);
+  }
+  return buildEventWork(event);
+}
+
+/** 音乐专辑用 release / release-group MBID；演出用 event MBID */
+export async function fetchMusicBrainz(rawId, category = 'album') {
+  if (category === 'show') return fetchMusicBrainzEvent(rawId);
+
   const id = encodeURIComponent(rawId);
 
   let release;
@@ -202,6 +265,43 @@ export async function searchMusicBrainz(query) {
           artistCredit(group['artist-credit']),
           releaseType(group),
           group['first-release-date'],
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      };
+    })
+    .filter(Boolean);
+}
+
+/** 按演出名搜索 MusicBrainz 的 event */
+export async function searchMusicBrainzEvents(query) {
+  const text = cleanText(query);
+  if (!text) return [];
+
+  const escaped = text.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  const lucene = `event:"${escaped}"`;
+  const data = await mbFetch(
+    `/event?query=${encodeURIComponent(lucene)}&fmt=json&limit=5`,
+  );
+
+  return (data.events ?? [])
+    .map((event) => {
+      const title = cleanText(event.name);
+      if (!title) return null;
+
+      const place = eventPlace(event);
+      return {
+        source: 'musicbrainz',
+        sourceLabel: 'MusicBrainz',
+        dataId: `musicbrainz:${event.id}`,
+        rawId: event.id,
+        title,
+        year: yearFromDate(event['life-span']?.begin ?? event['life-span']?.end),
+        description: [
+          eventArtists(event).join(' / '),
+          place?.name,
+          eventDateText(event),
+          cleanText(event.type),
         ]
           .filter(Boolean)
           .join(' · '),

@@ -49,6 +49,27 @@ function cleanTitle(value: unknown) {
   return text || undefined;
 }
 
+/** 页面合并时同样先认 title，再认 keywords 里的别名映射 */
+function findResolvedDataId(
+  resolvedTitles: Record<string, string>,
+  title: string | undefined,
+  keywords: unknown,
+) {
+  if (title) {
+    const mapped = cleanTitle(resolvedTitles[title]);
+    if (mapped) return mapped;
+  }
+
+  if (Array.isArray(keywords)) {
+    for (const keyword of keywords) {
+      const mapped = keyword ? cleanTitle(resolvedTitles[keyword]) : undefined;
+      if (mapped) return mapped;
+    }
+  }
+
+  return undefined;
+}
+
 /** 排序使用结束时间；只有单个时间点时就是那个时间 */
 function sortDate(value: BeanRecord['date']) {
   if (Array.isArray(value)) return value[1] || value[0] || '';
@@ -68,7 +89,7 @@ export function getAllBeanItems(): BeanItem[] {
       const { work: manualWork, ...mine } = record;
       const title = cleanTitle(record.title);
       const dataId =
-        cleanTitle(record.dataId) ?? (title ? cleanTitle(resolvedTitles[title]) : undefined);
+        cleanTitle(record.dataId) ?? findResolvedDataId(resolvedTitles, title, record.keywords);
       const work = manualWork
         ? {
             ...manualWork,
@@ -80,7 +101,7 @@ export function getAllBeanItems(): BeanItem[] {
 
       const sourceLabel = dataId
         ? getBeanSourceLabel(dataId)
-        : manualWork
+        : manualWork || record.done
           ? '手动'
           : '待解析';
 

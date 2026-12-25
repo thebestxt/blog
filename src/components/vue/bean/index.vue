@@ -46,13 +46,16 @@ const dateText = (value) => {
 
 const hasDate = (item) => Boolean(dateText(item.date))
 
-const pendingText = (item) => (item.sourceLabel === '手动' ? '作品信息待填写' : '作品信息待抓取')
+const pendingText = (item) => {
+    if (item.done) return '已完成，不自动抓取'
+    return item.sourceLabel === '手动' ? '作品信息待填写' : '作品信息待抓取'
+}
 const pendingLine = (item) => [pendingText(item), item.dataId].filter(Boolean).join(' · ')
 const sourceLinkText = (item) =>
     item.sourceLabel === '手动' || item.sourceLabel === '待解析'
         ? '查看相关链接 ↗'
         : `在 ${item.sourceLabel} 查看 ↗`
-const titleOf = (item) => item.work?.title || item.title || pendingText(item)
+const titleOf = (item) => item.title || item.work?.title || pendingText(item)
 
 let previousBodyOverflow = ''
 
@@ -250,7 +253,7 @@ const onDialogClose = () => {
                             </span>
                         </p>
                         <p
-                            v-if="selected.work?.originalTitle && selected.work.originalTitle !== selected.work.title"
+                            v-if="selected.work?.originalTitle && selected.work.originalTitle !== titleOf(selected)"
                             class="bean-dialog__original"
                         >
                             原名：{{ selected.work.originalTitle }}

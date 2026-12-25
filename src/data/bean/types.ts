@@ -21,6 +21,7 @@ export type BeanSourceKey =
   | 'igdb'
   | 'netease'
   | 'musicbrainz'
+  | 'web'
   | 'manual';
 
 export interface BeanInfoItem {
@@ -66,6 +67,11 @@ export interface BeanRecord {
    */
   title?: string;
   /**
+   * 搜索用的别名 / 关键词。脚本会把 title 和 keywords 一起拿去各数据源搜索，
+   * 但仍以 title 作为页面显示名。适用于中文名搜不到、英文名能搜到的情况。
+   */
+  keywords?: string[];
+  /**
    * 数据源 + 原始 ID，格式为 `来源:原始ID`。
    * 例如 imdb:tt0111161、steam:1245620、netease:32311。
    * 不填时由 title 在脚本里解析；也可以直接填，优先级更高。
@@ -84,6 +90,11 @@ export interface BeanRecord {
   rating?: number;
   /** 我的评论，保留换行 */
   review?: string;
+  /**
+   * 手动标记已完成。为 true 时，普通 bean:fetch 不会再解析标题或抓取作品信息。
+   * 适合已经手填了 work、或者不想再自动补全的记录。
+   */
+  done?: boolean;
   /**
    * 手动填写作品信息。主要用于 manual: 记录，页面会优先使用它，
    * 不再依赖 works/ 里的抓取结果。

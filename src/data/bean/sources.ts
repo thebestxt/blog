@@ -16,7 +16,8 @@ export const BEAN_SOURCES: BeanSourceConfig[] = [
   { key: 'rawg', label: 'RAWG', categories: ['game'] },
   { key: 'igdb', label: 'IGDB', categories: ['game'] },
   { key: 'netease', label: '网易云音乐', categories: ['album'] },
-  { key: 'musicbrainz', label: 'MusicBrainz', categories: ['album'] },
+  { key: 'musicbrainz', label: 'MusicBrainz', categories: ['album', 'show'] },
+  { key: 'web', label: '百度搜索', categories: ['show'] },
   {
     key: 'manual',
     label: '手动',

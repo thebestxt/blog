@@ -16,6 +16,7 @@ import { fetchNetease } from './bean/providers/netease.mjs';
 import { fetchOpenLibrary } from './bean/providers/openlibrary.mjs';
 import { fetchRawg } from './bean/providers/rawg.mjs';
 import { fetchSteam } from './bean/providers/steam.mjs';
+import { fetchWeb } from './bean/providers/web.mjs';
 import { formatCandidateLabel, searchCandidates } from './bean/search.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,6 +33,7 @@ const PROVIDERS = {
   igdb: fetchIgdb,
   netease: fetchNetease,
   musicbrainz: fetchMusicBrainz,
+  web: fetchWeb,
 };
 
 const HELP = `用法（pnpm）：
@@ -46,12 +48,14 @@ const HELP = `用法（pnpm）：
 
 说明：
   - 记录可以只填 title。脚本会按分类搜索候选，并在终端里让你选择是哪一个。
+    keywords 是搜索别名数组，会和 title 一起搜索，但页面始终显示 title。
   - 确认后的 dataId 写进 src/data/bean/resolved.json，下次不用再选。
   - 搜索源：电影/电视剧 TMDB；书 Google Books / Open Library；
     游戏 Steam / RAWG（配置了 Twitch 凭据时再加 IGDB）；音乐专辑网易云 / MusicBrainz；
-    演出没有搜索源。
+    演出 百度搜索 / MusicBrainz 活动。
   - --dry-run 不会弹出交互，只报告待解析标题。
-  - manual: dataId 或记录里的 work 字段不会触发抓取。
+  - manual: dataId、记录里的 work 字段，以及 done: true 的记录不会触发自动抓取。
+  - done: true 默认跳过解析和抓取；--force 是显式刷新，仍会抓取指定 dataId。
   - API 凭据放在项目根目录的 .env 中，参考 .env.example。`;
 
 function parseArgs(argv) {
@@ -93,6 +97,44 @@ function cleanTitle(value) {
   if (typeof value !== 'string') return undefined;
   const text = value.trim();
   return text || undefined;
+}
+
+function normalizeKeywords(value, errors, context) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    errors.push(`${context} 的 keywords 必须是字符串数组。`);
+    return [];
+  }
+
+  const keywords = [];
+  for (const item of value) {
+    const keyword = cleanTitle(item);
+    if (!keyword) {
+      errors.push(`${context} 的 keywords 里每项都必须是非空字符串。`);
+      continue;
+    }
+    if (!keywords.includes(keyword)) keywords.push(keyword);
+  }
+  return keywords;
+}
+
+function normalizeDone(value, errors, context) {
+  if (value === undefined) return false;
+  if (typeof value !== 'boolean') {
+    errors.push(`${context} 的 done 必须是 true 或 false。`);
+    return false;
+  }
+  return value;
+}
+
+/** 解析映射先看页面填写名，再回退到 keywords（兼容之前用别名解析的记录） */
+function findMappedDataId(resolved, category, title, keywords = []) {
+  const map = resolved[category] ?? {};
+  for (const key of [title, ...keywords]) {
+    const mapped = cleanTitle(map[key]);
+    if (mapped) return mapped;
+  }
+  return undefined;
 }
 
 function initialResolved() {
@@ -156,6 +198,12 @@ async function loadEntries(resolved, errors) {
       }
 
       const title = cleanTitle(record.title) ?? cleanTitle(record.work?.title);
+      const keywords = normalizeKeywords(
+        record.keywords,
+        errors,
+        `${category.key}.ts（${title ?? '未命名记录'}）`,
+      );
+      const done = normalizeDone(record.done, errors, `${category.key}.ts（${title ?? '未命名记录'}）`);
       const manualWork = Boolean(record.work);
       let dataId = cleanTitle(record.dataId);
       let parsed;
@@ -169,7 +217,7 @@ async function loadEntries(resolved, errors) {
         );
         if (!parsed) continue;
       } else if (title) {
-        const mapped = cleanTitle(resolved[category.key]?.[title]);
+        const mapped = findMappedDataId(resolved, category.key, title, keywords);
         if (mapped) {
           dataId = mapped;
           parsed = validateDataId(
@@ -195,10 +243,12 @@ async function loadEntries(resolved, errors) {
         categoryLabel: category.label,
         record,
         title,
+        keywords,
+        done,
         dataId,
         source: parsed?.source ?? (manualWork ? 'manual' : undefined),
         rawId: parsed?.rawId,
-        needsResolution: !dataId && !manualWork && Boolean(title),
+        needsResolution: !done && !dataId && !manualWork && Boolean(title),
         manualWork,
       });
     }
@@ -233,7 +283,7 @@ function imageExists(image) {
 }
 
 function isMissing(entry, works) {
-  if (!entry.dataId || entry.source === 'manual' || entry.manualWork) return false;
+  if (entry.done || !entry.dataId || entry.source === 'manual' || entry.manualWork) return false;
 
   const work = works.find((item) => item?.dataId === entry.dataId);
   if (!work) return true;
@@ -253,7 +303,13 @@ function uniqueUnresolved(entries) {
         category: entry.category,
         categoryLabel: entry.categoryLabel,
         title: entry.title,
+        keywords: [],
       });
+    }
+
+    const group = groups.get(key);
+    for (const keyword of entry.keywords ?? []) {
+      if (!group.keywords.includes(keyword)) group.keywords.push(keyword);
     }
   }
 
@@ -264,7 +320,12 @@ function applyResolved(entries, resolved) {
   for (const entry of entries) {
     if (entry.dataId || !entry.title) continue;
 
-    const mapped = cleanTitle(resolved[entry.category]?.[entry.title]);
+    const mapped = findMappedDataId(
+      resolved,
+      entry.category,
+      entry.title,
+      entry.keywords ?? [],
+    );
     if (!mapped) continue;
 
     const parsed = parseBeanDataId(mapped);
@@ -322,9 +383,21 @@ function lineForDataId(entry) {
   return `[${entry.categoryLabel}] ${entry.dataId}`;
 }
 
+function candidateLabel(candidate, group) {
+  const label = formatCandidateLabel(candidate);
+  if (
+    group.keywords?.length > 0 &&
+    candidate.matchedQuery &&
+    candidate.matchedQuery !== group.title
+  ) {
+    return `${label} · 关键词「${candidate.matchedQuery}」`;
+  }
+  return label;
+}
+
 async function promptCandidate(group, candidates) {
   const choices = candidates.map((candidate, index) => ({
-    name: formatCandidateLabel(candidate),
+    name: candidateLabel(candidate, group),
     value: index,
     description: candidate.description || undefined,
   }));
@@ -367,8 +440,14 @@ async function resolveUnresolved(entries, resolved) {
 
   for (const group of groups) {
     console.log(`\n正在搜索「${group.title}」（${group.categoryLabel}）...`);
+    if (group.keywords.length > 0) {
+      console.log(`  关键词：${group.keywords.join('、')}`);
+    }
 
-    const { candidates, warnings } = await searchCandidates(group.category, group.title);
+    const { candidates, warnings } = await searchCandidates(group.category, [
+      group.title,
+      ...group.keywords,
+    ]);
     for (const warning of warnings) {
       if (shownWarnings.has(warning)) continue;
       shownWarnings.add(warning);
@@ -376,11 +455,7 @@ async function resolveUnresolved(entries, resolved) {
     }
 
     if (candidates.length === 0) {
-      if (group.category === 'show') {
-        console.log('  演出没有可搜索的数据源，请在记录里填 work 或 dataId。');
-      } else {
-        console.log('  没有找到候选。');
-      }
+      console.log('  没有找到候选。可以补充/修改 keywords，或在记录里填 work / dataId。');
       continue;
     }
 
@@ -475,9 +550,11 @@ async function fetchEntry(entry) {
 
 function summaryText(entries, unresolved, missing) {
   const manualCount = entries.filter((entry) => entry.source === 'manual' || entry.manualWork).length;
+  const doneCount = entries.filter((entry) => entry.done).length;
   return (
     `记录 ${entries.length} 条；待解析标题 ${unresolved.length} 个；未转储作品 ${missing.length} 个` +
-    (manualCount > 0 ? `；手动记录 ${manualCount} 条（无需抓取）` : '')
+    (manualCount > 0 ? `；手动记录 ${manualCount} 条（无需抓取）` : '') +
+    (doneCount > 0 ? `；done 跳过 ${doneCount} 条` : '')
   );
 }
 
@@ -485,7 +562,9 @@ function printLists(unresolved, missing) {
   if (unresolved.length > 0) {
     console.log('\n待解析标题：');
     for (const group of unresolved) {
-      console.log(`  - [${group.categoryLabel}] ${group.title}`);
+      const keywordText =
+        group.keywords?.length > 0 ? `（关键词：${group.keywords.join('、')}）` : '';
+      console.log(`  - [${group.categoryLabel}] ${group.title}${keywordText}`);
     }
   }
 

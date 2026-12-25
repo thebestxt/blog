@@ -28,5 +28,58 @@
     "sourceUrl": "https://play.google.com/store/books/details?id=1754oAEACAAJ&source=gbs_api",
     "image": null,
     "fetchedAt": "2026-12-15T08:38:24.811Z"
+  },
+  {
+    "dataId": "googlebooks:71o9tAEACAAJ",
+    "title": "檀香刑",
+    "year": 2013,
+    "company": [
+      "作家出版社"
+    ],
+    "companyLabel": "出版社",
+    "info": [
+      {
+        "label": "ISBN",
+        "value": "9787506368247"
+      },
+      {
+        "label": "语言",
+        "value": "zh"
+      }
+    ],
+    "sourceUrl": "https://play.google.com/store/books/details?id=71o9tAEACAAJ&source=gbs_api",
+    "image": null,
+    "fetchedAt": "2026-12-25T14:12:10.269Z"
+  },
+  {
+    "dataId": "googlebooks:VJTpjgEACAAJ",
+    "title": "24个比利",
+    "year": 2015,
+    "company": [
+      "外语教学与研究出版社"
+    ],
+    "companyLabel": "出版社",
+    "info": [
+      {
+        "label": "作者",
+        "value": "Daniel Keyes"
+      },
+      {
+        "label": "页数",
+        "value": "432 页"
+      },
+      {
+        "label": "ISBN",
+        "value": "9787513559263"
+      },
+      {
+        "label": "语言",
+        "value": "zh"
+      }
+    ],
+    "overview": "1977年, 美国俄亥俄州连续强暴案嫌犯比利64米利根被警方逮捕.但是他对自己犯下的罪行居然毫无记忆.事实上, 在他体内总共有24个人格存在, 这些人格不仅在性格上, 甚至连智商, 年龄, 国籍, 语言, 性别等方面也都不尽相同.这些不可思议的人格, 到底是如何产生的呢他到底是个欺骗公众的骗子, 或只是个不幸的受害者父亲自杀, 继父百般虐待, 这让比利一方面迫切地渴望逃避这个世界--多次自杀, 另一方面求生的本能又来安慰, 保护自己, 这两种力量纽结在一起, 将比利撕成碎片 ...",
+    "sourceUrl": "https://play.google.com/store/books/details?id=VJTpjgEACAAJ&source=gbs_api",
+    "image": null,
+    "fetchedAt": "2026-12-25T14:12:11.119Z"
   }
 ]
