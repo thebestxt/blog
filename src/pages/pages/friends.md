@@ -8,18 +8,21 @@ description: 一些朋友的站点。
 
 虽然我很菜，但是也希望可以和更多人交换友链。
 
-## 友链
-
 - **SickGirl_病女** — https://sickgirl.xyz/
-- **尘の个人博客** — https://blog.mcxiaochen.top/link/
-- **0xJacky** — https://jackyu.cn/
-- **Patrick Jun's Blog** — https://www.zzboy.cn/
-- **Sliver** — https://blog.iret.xyz/
-- **茶壶** — https://www.cnblogs.com/teapotpot/
-- **Hermit小新** — https://blog.csdn.net/j326214730
-- **jadger** — https://deimo.github.io/
 
-## 收藏夹
+- **尘の个人博客** — https://blog.mcxiaochen.top/link/
+
+- **0xJacky** — https://jackyu.cn/
+
+- **Patrick Jun's Blog** — https://www.zzboy.cn/
+
+- **Sliver** — https://blog.iret.xyz/
+
+- **茶壶** — https://www.cnblogs.com/teapotpot/
+
+- **Hermit小新** — https://blog.csdn.net/j326214730
+
+- **jadger** — https://deimo.github.io/
 
 - **AW - Creative Developer Freelance - France** — https://wodniack.dev/
 
